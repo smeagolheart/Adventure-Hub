@@ -1,23 +1,35 @@
 # Adventure Hub
 
 A WeiDU mod for Baldur's Gate II: Enhanced Edition with EET. You come in out of the
-rain to an inn where quest givers offer standalone adventures based on your level.
-Finish one, come back, and new offers open up. The long-term aim is a toolbox that
-other adventures, including mod-added ones, can plug into.
+fog to an inn that sits in a domain of its own, outside time, and nobody leaves by the
+front door. The people inside open the way to other places: Elminster, trapped here
+like everyone else, can part the mist and open a portal to the start of Baldur's Gate
+or of either Icewind Dale campaign. The long-term aim is a toolbox that other
+adventures, including mod-added ones, can plug into.
 
 Filename prefix: `S9`.
 
 ## Status
 
-Milestone 1 (in progress): the inn and the opening cutscene.
+Milestone 1: the inn and the opening cutscene.
 
-- `S9YARD`: the Friendly Arm Inn's exterior, night and rain, used only in the opening cutscene.
-- `S9HUB` and `S9HUB2`: the inn's two floors, emptied of their original cast. The front
-  door no longer leads outside.
-- `S9CUT01`: the cutscene that walks the party in out of the rain.
+- `S9YARD`: the Friendly Arm Inn's exterior, night and fog, used only in the opening cutscene.
+- `S9HUB` and `S9HUB2`: the inn's two floors, emptied of their original cast and with
+  empty containers. The front door no longer leads outside.
+- `S9CUT01`: the cutscene that walks the party in out of the fog.
+
+Milestone 2 (in progress): the three-way opening.
+
+- `S9ELMIN`: Elminster, waiting on the ground floor. He offers Candlekeep (BG1),
+  Easthaven (IWD1) and Targos (IWD2), and opens a portal to the one you choose.
+- `S9PORT`: the portal. Stepping through runs `S9CUTGO`, which switches the save to that
+  campaign with `MoveToCampaign` and moves the party to its start point.
+- Easthaven and Targos are offered only when their campaigns (`ID1`, `ID2`) exist,
+  which IWD_EET_Integration's "Add IWD Campaigns to the EET Menu" adds.
 
 Not yet built: the separate campaign entry on the new-game screen (see
-`docs/testing.md`), quest givers, and the adventure registry.
+`docs/testing.md`), the XP rules for each path, more people in the inn, and the
+adventure registry.
 
 ## Install
 
@@ -31,7 +43,9 @@ adventurehub/
   adventurehub.tp2       installer
   lib/s9_area.tpa        area cloning and patching helpers
   hub/areas.tpa          builds the three inn areas
-  hub/baf/               area scripts and the opening cutscene
+  hub/people.tpa         Elminster, the portal, and where each destination starts
+  hub/baf/               area scripts and cutscenes
+  hub/dlg/               dialogues
   tra/english/           all player-facing text
 docs/testing.md          how to test each milestone in game
 ```

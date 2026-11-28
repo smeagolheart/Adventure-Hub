@@ -29,8 +29,16 @@ COPY_EXISTING ~%yard_src%.ARE~ ~override~
     RET yard_found = found yard_x = x yard_y = y END
   BUT_ONLY_IF_IT_CHANGES
 
-ACTION_IF NOT (door_found AND out_found AND hub_found AND yard_found) BEGIN
-  FAIL ~Adventure Hub: could not read the Friendly Arm Inn layout (door %door_found%, exit %out_found%, inside %hub_found%, outside %yard_found%).~
+// Where our people stand: spots where the original inn had someone standing,
+// so they are walkable. Elminster takes Nessie's place, his portal opens where
+// the Whelp stood.
+COPY_EXISTING ~%hub_src%.ARE~ ~override~
+  LPF S9_FIND_ACTOR STR_VAR cre = ~NESSIE~ RET elm_found = found elm_x = x elm_y = y END
+  LPF S9_FIND_ACTOR STR_VAR cre = ~WHELP~  RET port_found = found port_x = x port_y = y END
+  BUT_ONLY_IF_IT_CHANGES
+
+ACTION_IF NOT (door_found AND out_found AND hub_found AND yard_found AND elm_found AND port_found) BEGIN
+  FAIL ~Adventure Hub: could not read the Friendly Arm Inn layout (door %door_found%, exit %out_found%, inside %hub_found%, outside %yard_found%, Elminster's spot %elm_found%, portal spot %port_found%).~
 END
 
 // The cutscene starts the party at the arrival point just outside the door and
@@ -50,26 +58,36 @@ END ELSE BEGIN
   OUTER_SET step_y = door_y
 END
 
-PRINT ~Adventure Hub: inn door at [%door_x%.%door_y%], outside [%yard_x%.%yard_y%], walk to [%step_x%.%step_y%], inside [%hub_x%.%hub_y%].~
+PRINT ~Adventure Hub: inn door at [%door_x%.%door_y%], outside [%yard_x%.%yard_y%], walk to [%step_x%.%step_y%], inside [%hub_x%.%hub_y%], Elminster [%elm_x%.%elm_y%], portal [%port_x%.%port_y%].~
 
 LAF S9_CLONE_AREA STR_VAR source = EVAL ~%yard_src%~ target = ~S9YARD~ END
 LAF S9_CLONE_AREA STR_VAR source = EVAL ~%hub_src%~  target = ~S9HUB~  END
 LAF S9_CLONE_AREA STR_VAR source = EVAL ~%up_src%~   target = ~S9HUB2~ END
 
-OUTER_SET rain_text = RESOLVE_STR_REF (@200)
+OUTER_SET door_text = RESOLVE_STR_REF (@200)
 
-// The yard is only ever seen in the opening cutscene: no exits, always raining.
+// The yard is only ever seen in the opening cutscene: no exits, always fog.
+// The inn sits in a domain of its own, and the mist outside is its border.
 COPY_EXISTING ~S9YARD.ARE~ ~override~
   WRITE_SHORT 0x5a 0                 // no regions, so no exits
   WRITE_SHORT 0x48 (THIS BOR 0x4)    // weather enabled
-  WRITE_SHORT 0x4a 100               // rain chance
+  WRITE_SHORT 0x4a 0                 // no rain
+  WRITE_SHORT 0x4c 0                 // no snow
+  WRITE_SHORT 0x4e 100               // fog chance (EE only)
+  WRITE_SHORT 0x50 0                 // no lightning
+
+// The fog's look for the yard: thick, pale gray-blue. Columns are ALPHA, CONTRAST,
+// OUTER and INNER color (the RED and BLUE columns are swapped by the engine), and
+// PRE_DISPERSE_SECONDS. Compare the BD* rows SoD added for other foggy areas.
+APPEND ~fogarea.2da~ ~S9YARD               0.80                 120                  190                  175                  165                  200                  190                  185                  60~
+  UNLESS ~^S9YARD~
 
 // Ground floor: the stairs lead to our upper floor; the front door goes nowhere.
 COPY_EXISTING ~S9HUB.ARE~ ~override~
   LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%up_src%~ new_dest = ~S9HUB2~ END
-  LPF S9_TRAVEL_TO_INFO INT_VAR strref = rain_text STR_VAR dest_area = EVAL ~%yard_src%~ END
+  LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
 
 // Upper floor: the stairs lead back to our ground floor.
 COPY_EXISTING ~S9HUB2.ARE~ ~override~
   LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%hub_src%~ new_dest = ~S9HUB~ END
-  LPF S9_TRAVEL_TO_INFO INT_VAR strref = rain_text STR_VAR dest_area = EVAL ~%yard_src%~ END
+  LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END

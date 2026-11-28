@@ -1,5 +1,41 @@
 // Front door of the inn, once you are inside.
-@200 = ~Rain hammers the door. Nobody with any sense is going back out there tonight.~
+@200 = ~Gray mist presses against the door, silent and thick. Whatever lies out there, it is not the road you came by.~
 
 // Opening cutscene narration.
-@300 = ~Cold, soaked and tired, you see the lamps of an inn through the rain.~
+@300 = ~The road vanished into the fog behind you some time ago. Ahead, the lamps of an inn glow through the mist.~
+
+// Elminster's name, for his creature.
+@400 = ~Elminster~
+
+// The portal's name, for its creature.
+@410 = ~Portal~
+
+// Elminster: first meeting.
+@500 = ~Ah. More guests. Come in, come in, and don't bother with the door. The mist sees to it that nobody leaves the way they came.~
+@501 = ~Who are you?~
+@502 = ~Where is this place?~
+@503 = ~Never mind.~
+
+@510 = ~Elminster of Shadowdale, though out here the name counts for less than it ought to. I came in out of the fog much as ye did, and I've been trying the door ever since.~
+@511 = ~An inn that sits nowhere and nowhen. Something old made this place and keeps it, and that mist is its border. Time doesn't run here the way ye're used to.~
+@512 = ~Can you get us out?~
+
+@520 = ~Out? No. Not even me, and I've tried. Away, though... that I can manage. I can part the mist long enough to open one door, and only to places I know well. Three come to mind. Choose, and I'll open the way.~
+@521 = ~Candlekeep, on the Sword Coast.~
+@522 = ~Easthaven, in Icewind Dale.~
+@523 = ~Targos, in the Ten Towns of Icewind Dale.~
+@524 = ~Not yet. We'll think on it.~
+
+@530 = ~There. Step through when ye're ready. And should we meet on the other side, don't expect me to know ye. Out there I won't have met ye yet.~
+
+// Elminster: once a door is open.
+@540 = ~The way is open. Step through when ye're ready, or tell me if ye've changed your mind.~
+@541 = ~We'd like to go somewhere else.~
+@542 = ~We're going.~
+
+// The portal.
+@600 = ~The portal ripples. Through it you glimpse a great library fortress on a cliff above the sea.~
+@601 = ~The portal ripples. Through it you glimpse a huddle of snowbound huts on the shore of a frozen lake.~
+@602 = ~The portal ripples. Through it you glimpse a walled town and a palisade, black against the snow.~
+@603 = ~Step through.~
+@604 = ~Not yet.~

@@ -1,7 +1,22 @@
 # Testing
 
-Nothing here has been run in a real game yet. The installer was parse-checked with
-WeiDU 249 and its area patching was run against stand-in area files, not EET's.
+Nothing here has been run in a real game yet. Milestone 2 was test-installed with WeiDU
+246 into a scratch folder holding copies of EET's own files (the Friendly Arm Inn
+areas, CAMPAIGN.2DA and the start files, every IDS and 2DA, ELMIND.CRE, BPORTAL1.CRE),
+so every script and dialogue compiled against the real IDS files. It installed
+cleanly with and without the IWD campaigns present.
+
+Before testing weather or fog:
+
+- Turn weather on in the game's graphics options, and turn fog on. A7's Hidden
+  Gameplay Options adds an "Enable Fog" switch.
+- Use a save that has never visited `S9YARD`, `S9HUB` or `S9HUB2`. A save keeps its own
+  copy of every area it has visited, so after a reinstall an old save still shows the
+  old version.
+- Start the opening by going to the yard (`C:MoveToArea("S9YARD")`), not with
+  `C:StartCutScene("S9CUT01")`. The cutscene moves the party with JumpToPoint, so it
+  plays in whatever area you are in: started in Candlekeep, the weather and the walk
+  happen in Candlekeep.
 
 ## Milestone 1: the inn and the opening
 
@@ -19,17 +34,19 @@ WeiDU 249 and its area patching was run against stand-in area files, not EET's.
    `C:Eval('SetGlobal("S9_OPENING_STARTED","GLOBAL",0)')` and move to the yard again.
 
 4. Check:
-   - [ ] The yard is dark and raining.
+   - [ ] The yard is dark and foggy.
    - [ ] The party is placed just outside the inn door, with the camera on Player1.
    - [ ] The narration line shows, the party takes a few steps toward the door, and the screen fades.
    - [ ] The party ends up inside `S9HUB` with no original inn characters.
    - [ ] The stairs go to `S9HUB2` and back.
-   - [ ] Clicking the front door shows the rain message and does not leave.
+   - [ ] Clicking the front door shows the mist message and does not leave.
+   - [ ] The inn's containers are empty, downstairs and up.
 
 Things most likely to need fixing:
 
-- `DayNight(MIDNIGHT)` and `Weather(RAIN)` in `S9CUT01.baf`: if they fail to compile,
-  check `TIMEODAY.IDS` and `WEATHER.IDS` for the right values.
+- `DayNight(MIDNIGHT)` and `Weather(FOG)`: both compile (`DayNight` reads `TIME.IDS`,
+  `Weather` reads `WEATHER.IDS`). If the fog still does not show with fog turned on,
+  try a denser `S9YARD` row in `fogarea.2da`, or `Weather(FOG)` from the console.
 - The area names. `S9_BG1_AREA` assumes EET renamed `AR2300`/`AR2301`/`AR2302` to
   `BG2300`/`BG2301`/`BG2302`. If the install fails to find them, look up the Friendly Arm
   Inn's names in Near Infinity.
@@ -37,7 +54,40 @@ Things most likely to need fixing:
   walks at most 60 pixels toward the door. If it starts in the wrong place, send the
   `Adventure Hub: inn door at ...` line from `setup-adventurehub.debug`.
 
-## Still to build in milestone 1: the campaign entry
+## Milestone 2: Elminster and the portal
+
+The install log prints where each destination starts, for example
+`Adventure Hub: Candlekeep BG2600 [1080.530] (True()), Easthaven ID0000 [320.320] (True()) ...`.
+`False()` means that campaign is not installed, and Elminster will not offer it.
+
+1. Go to the yard as above and let the opening play, or `C:MoveToArea("S9HUB")`.
+2. Check:
+   - [ ] Elminster stands where Nessie used to, on the ground floor.
+   - [ ] Talking to him: the greeting, "Who are you?" and "Where is this place?" lead to his
+         offer, and only installed destinations are listed.
+   - [ ] Choosing one opens a portal where the Whelp used to stand, and the portal
+         creature looks like a portal. If it does not, try another source creature in
+         `hub/people.tpa` (`OHDPORTL`, `PORTAL`).
+   - [ ] Talking to Elminster again offers "somewhere else", which closes the portal and
+         lets you choose again.
+   - [ ] Clicking the portal shows what lies beyond; "Step through" fades out and the
+         party arrives at that campaign's start point.
+3. After arriving, check the campaign really switched. Open the journal and the world map
+   and check they belong to that campaign.
+   - [ ] Candlekeep: does the BG1 prologue start (Gorion, Imoen, Candlekeep Revisited's
+         opening), or does it need a nudge?
+   - [ ] Easthaven / Targos: does IWD_EET_End's arrival script in `ID0000` / `IW0000` run
+         as it does for a new IWD game?
+
+Things most likely to need fixing:
+
+- What each campaign sets up for a new game. The portal switches campaign and moves the
+  party, but a new game also runs start-of-game setup that arriving by portal may skip.
+  Note anything missing at each start.
+- The party's XP is left as it is for now (the IWD starts expect 1,000 and 2,500 XP).
+  The XP rules for each path come later.
+
+## Still to build: the campaign entry
 
 A new campaign on EET needs more than a `CAMPAIGN.2DA` row. The new-game screen is
 driven by EET's Lua campaign table, so the mod must also add a campaign record there

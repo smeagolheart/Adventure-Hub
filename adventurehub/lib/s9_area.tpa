@@ -4,8 +4,12 @@
 // open it in Near Infinity and compare against the offsets named here.
 //   Header:   0x08 WED resref, 0x48 area type flags, 0x4a rain chance,
 //             0x58 actor count, 0x5a region count, 0x5c region offset,
+//             0x4e fog chance, 0x54 actor offset,
 //             0x64 spawn point count, 0x68 entrance offset, 0x6c entrance count,
+//             0x70 container offset, 0x74 container count, 0x76 item count,
 //             0x94 area script
+//   Actor (0x110 bytes): 0x20 x, 0x22 y, 0x80 CRE resref
+//   Container (0xc0 bytes): 0x40 first item index, 0x44 item count
 //   Region (0xc4 bytes): 0x20 type (1 info, 2 travel), 0x22 bounding box,
 //             0x34 cursor, 0x38 destination area, 0x40 destination entrance,
 //             0x64 info text strref
@@ -31,7 +35,8 @@ END
 
 // Copy an area under a new resref: ARE, WED (and night WED), light/search/height
 // maps and minimap. Tiles (TIS/PVRZ) stay shared with the original.
-// The copy has no creatures and no spawn points, and runs the script named after it.
+// The copy has no creatures, no spawn points and empty containers, and runs the
+// script named after it. The original area is not touched.
 DEFINE_ACTION_FUNCTION S9_CLONE_AREA
   STR_VAR source = "" target = ""
 BEGIN
@@ -40,6 +45,15 @@ BEGIN
     WRITE_ASCIIE 0x94 ~%target%~ #8   // area script
     WRITE_SHORT  0x58 0               // no creatures
     WRITE_LONG   0x64 0               // no spawn points
+    // Empty every container: each one points at no items, and the area lists none.
+    // The item records stay in the file but nothing refers to them.
+    READ_LONG  0x70 cont_off
+    READ_SHORT 0x74 cont_cnt
+    FOR (i = 0; i < cont_cnt; ++i) BEGIN
+      WRITE_LONG (cont_off + i * 0xc0 + 0x40) 0   // first item index
+      WRITE_LONG (cont_off + i * 0xc0 + 0x44) 0   // item count
+    END
+    WRITE_SHORT 0x76 0                // item count for the whole area
 
   COPY_EXISTING ~%source%.WED~ ~override/%target%.WED~
   ACTION_IF FILE_EXISTS_IN_GAME ~%source%N.WED~ BEGIN
@@ -141,6 +155,65 @@ BEGIN
       WRITE_LONG  (r + 0x38) 0        // clear destination area
       WRITE_LONG  (r + 0x3c) 0
       WRITE_LONG  (r + 0x64) strref
+    END
+  END
+END
+
+// Find the first actor in the area that uses the given CRE file. Returns its point.
+// Used to place our people where the original inn had someone standing, so we
+// know the spot is walkable.
+DEFINE_PATCH_FUNCTION S9_FIND_ACTOR
+  STR_VAR cre = ""
+  RET found x y
+BEGIN
+  SET found = 0
+  SET x = 0
+  SET y = 0
+  READ_LONG  0x54 act_off
+  READ_SHORT 0x58 act_cnt
+  FOR (i = 0; i < act_cnt; ++i) BEGIN
+    SET a = act_off + i * 0x110
+    READ_ASCII (a + 0x80) act_cre (8) NULL
+    PATCH_IF (found = 0) AND ("%act_cre%" STRING_EQUAL_CASE "%cre%") BEGIN
+      READ_SHORT (a + 0x20) x
+      READ_SHORT (a + 0x22) y
+      SET found = 1
+    END
+  END
+END
+
+// Look up a campaign in CAMPAIGN.2DA and read where a new game in it starts.
+// Returns found = 0 if the campaign or its start file is missing.
+// CAMPAIGN.2DA columns, counting the row name as 0: 13 = STARTARE (the start 2DA).
+DEFINE_ACTION_FUNCTION S9_CAMPAIGN_START
+  STR_VAR campaign = ""
+  RET found area x y
+BEGIN
+  OUTER_SET found = 0
+  OUTER_SET x = 0
+  OUTER_SET y = 0
+  OUTER_TEXT_SPRINT area ~~
+  OUTER_TEXT_SPRINT start_2da ~~
+  COPY_EXISTING - ~campaign.2da~ ~override~
+    READ_2DA_ENTRIES_NOW s9_camp 14
+    FOR (r = 0; r < s9_camp; ++r) BEGIN
+      READ_2DA_ENTRY_FORMER s9_camp r 0 row_name
+      PATCH_IF ("%row_name%" STRING_EQUAL_CASE "%campaign%") BEGIN
+        READ_2DA_ENTRY_FORMER s9_camp r 13 start_2da
+      END
+    END
+  ACTION_IF (NOT ~%start_2da%~ STRING_EQUAL ~~) AND (FILE_EXISTS_IN_GAME ~%start_2da%.2da~) BEGIN
+    COPY_EXISTING - ~%start_2da%.2da~ ~override~
+      READ_2DA_ENTRIES_NOW s9_start 2
+      FOR (r = 0; r < s9_start; ++r) BEGIN
+        READ_2DA_ENTRY_FORMER s9_start r 0 key
+        READ_2DA_ENTRY_FORMER s9_start r 1 val
+        PATCH_IF ("%key%" STRING_EQUAL_CASE "START_AREA") BEGIN TEXT_SPRINT area ~%val%~ END
+        PATCH_IF ("%key%" STRING_EQUAL_CASE "START_XPOS") BEGIN SET x = val END
+        PATCH_IF ("%key%" STRING_EQUAL_CASE "START_YPOS") BEGIN SET y = val END
+      END
+    ACTION_IF (NOT ~%area%~ STRING_EQUAL ~~) AND (FILE_EXISTS_IN_GAME ~%area%.ARE~) BEGIN
+      OUTER_SET found = 1
     END
   END
 END

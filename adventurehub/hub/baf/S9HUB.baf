@@ -1,9 +1,19 @@
-// Inn ground floor. Quest givers and their checks arrive in milestone 2.
+// Inn ground floor. Elminster arrives with the first guests and waits where
+// Nessie used to stand ([%elm_x%.%elm_y%], worked out by areas.tpa).
 
 IF
   Global("S9_HUB_ENTERED","GLOBAL",0)
 THEN
   RESPONSE #100
     SetGlobal("S9_HUB_ENTERED","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("S9_ELMIN_SPAWNED","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_ELMIN_SPAWNED","GLOBAL",1)
+    CreateCreature("S9ELMIN",[%elm_x%.%elm_y%],S)
     Continue()
 END
