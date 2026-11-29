@@ -44,6 +44,8 @@
 @603 = ~Step through.~
 @604 = ~Not yet.~
 
-// The new-game screen (no double quotes: these go into Lua).
-@700 = ~Adventure Hub~
-@701 = ~An inn that sits nowhere and nowhen, wrapped in mist. Whoever you are and wherever you were bound, the road ended here. The way out is through the people inside: Elminster can open a portal to the start of other tales.~
+// The mist, at the start of a new game.
+@800 = ~The road you were on is gone, swallowed by a gray mist that presses in from every side. Ahead, the lamps of an inn glow warm through the murk. Behind you, faint and far, you can still just make out the road.~
+@801 = ~Follow the lamps.~
+@802 = ~Keep to the road. (Skip the inn and begin in Candlekeep.)~
+@810 = ~Mist~

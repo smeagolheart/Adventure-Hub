@@ -20,7 +20,7 @@ REQUIRE_PREDICATE FILE_EXISTS ~EEex.dll~ @3
 
 INCLUDE ~adventurehub/hub/areas.tpa~
 INCLUDE ~adventurehub/hub/people.tpa~
-INCLUDE ~adventurehub/hub/campaign.tpa~
+INCLUDE ~adventurehub/hub/start.tpa~
 // The .baf files use %yard_x%, %hub_x%, %elm_x%, %bg1_area% etc. worked out above.
 COMPILE EVALUATE_BUFFER ~adventurehub/hub/baf~
 

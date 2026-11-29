@@ -5,8 +5,10 @@
 //            sends the party through.
 // Destinations, with where each party member lands (Player1 first). A destination
 // whose area is not in the game is not offered.
-//   BG1  Candlekeep, just outside Winthrop's inn. BG1's own start point is in the
-//        inn's doorway, which leaves the party stuck behind a closed door.
+//   BG1  Candlekeep, exactly where a new BG1 game starts: BG1's start files
+//        (BGSTARTA for the area, BGSTARTP for each party member), read here before
+//        start.tpa points them at the hub, so other mods' changes to the start
+//        (Candlekeep Revisited's, say) are kept. "Keep to the road" uses them too.
 //   ID1  Easthaven, the Winter's Cradle tavern, where IWD itself begins.
 //   ID2  Targos, where IWD2 itself begins.
 // The IWD points are the ones IWD_EET_Integration's own arrival cutscenes use
@@ -16,8 +18,26 @@
 // character should not get.
 // A party list is a Lua table; M_S9HUB.lua gets these at install (S9_Dest).
 
-LAF S9_BG1_AREA STR_VAR area = ~AR2600~ RET bg1_area = resref END
-OUTER_TEXT_SPRINT bg1_pts ~{{1140,600},{1180,615},{1100,615},{1140,640},{1180,655},{1100,655}}~
+OUTER_TEXT_SPRINT bg1_area ~~
+COPY_EXISTING - ~BGSTARTA.2DA~ ~override~
+  READ_2DA_ENTRIES_NOW s9_bga 2
+  FOR (r = 0; r < s9_bga; ++r) BEGIN
+    READ_2DA_ENTRY_FORMER s9_bga r 0 key
+    PATCH_IF ("%key%" STRING_EQUAL_CASE "START_AREA") BEGIN READ_2DA_ENTRY_FORMER s9_bga r 1 bg1_area END
+  END
+OUTER_TEXT_SPRINT bg1_pts ~~
+COPY_EXISTING - ~BGSTARTP.2DA~ ~override~
+  READ_2DA_ENTRIES_NOW s9_bgp 7
+  FOR (r = 0; r < s9_bgp; ++r) BEGIN
+    READ_2DA_ENTRY_FORMER s9_bgp r 0 key
+    PATCH_IF ("%key%" STRING_EQUAL_CASE "START_XPOS") BEGIN
+      FOR (c = 1; c <= 6; ++c) BEGIN READ_2DA_ENTRY_FORMER s9_bgp r c v SET $s9_x(~%c%~) = v END
+    END
+    PATCH_IF ("%key%" STRING_EQUAL_CASE "START_YPOS") BEGIN
+      FOR (c = 1; c <= 6; ++c) BEGIN READ_2DA_ENTRY_FORMER s9_bgp r c v SET $s9_y(~%c%~) = v END
+    END
+  END
+OUTER_TEXT_SPRINT bg1_pts ~{{%s9_x_1%,%s9_y_1%},{%s9_x_2%,%s9_y_2%},{%s9_x_3%,%s9_y_3%},{%s9_x_4%,%s9_y_4%},{%s9_x_5%,%s9_y_5%},{%s9_x_6%,%s9_y_6%}}~
 OUTER_TEXT_SPRINT id1_area ~ID1006~
 OUTER_TEXT_SPRINT id1_pts ~{{490,400},{487,507},{419,427},{580,442},{564,415},{449,492}}~
 OUTER_TEXT_SPRINT id2_area ~IW1000~
@@ -32,7 +52,7 @@ OUTER_TEXT_SPRINT bg1_ok ~True()~
 ACTION_IF FILE_EXISTS_IN_GAME ~%id1_area%.ARE~ BEGIN OUTER_TEXT_SPRINT id1_ok ~True()~ END ELSE BEGIN OUTER_TEXT_SPRINT id1_ok ~False()~ END
 ACTION_IF FILE_EXISTS_IN_GAME ~%id2_area%.ARE~ BEGIN OUTER_TEXT_SPRINT id2_ok ~True()~ END ELSE BEGIN OUTER_TEXT_SPRINT id2_ok ~False()~ END
 
-PRINT ~Adventure Hub: Candlekeep %bg1_area% (%bg1_ok%), Easthaven %id1_area% (%id1_ok%), Targos %id2_area% (%id2_ok%).~
+PRINT ~Adventure Hub: Candlekeep %bg1_area% %bg1_pts% (%bg1_ok%), Easthaven %id1_area% (%id1_ok%), Targos %id2_area% (%id2_ok%).~
 
 // Clear a creature's scripts and permanent states, and make it a neutral bystander
 // with a dialogue and a script name (the same as the dialogue unless given).
@@ -65,5 +85,12 @@ COPY_EXISTING ~BPORTAL1.CRE~ ~override/S9PORT.CRE~
   SAY NAME1 @410
   SAY NAME2 @410
   LPF S9_PREP_CRE STR_VAR dialog = ~S9PORT~ END
+
+// The mist: an invisible speaker (BG2's cutscene creature CUTSPY) for the choice at the
+// very start, follow the lamps into the inn or keep to the road to Candlekeep.
+COPY_EXISTING ~CUTSPY.CRE~ ~override/S9MIST.CRE~
+  SAY NAME1 @810
+  SAY NAME2 @810
+  LPF S9_PREP_CRE STR_VAR dialog = ~S9MIST~ END
 
 COMPILE EVALUATE_BUFFER ~adventurehub/hub/dlg~

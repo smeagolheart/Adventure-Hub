@@ -31,9 +31,10 @@ Milestone 2 (in progress): the three-way opening.
   start by itself), and it skips IWD_EET_Integration's launcher areas.
 - Easthaven and Targos are offered only when their areas (`ID1006`, `IW1000`) exist,
   which IWD_EET_Integration adds.
-- A new-game entry, "Adventure Hub" (campaign `S9HUB`, `hub/campaign.tpa`): chargen, then
-  the opening in the yard. It shows in EET's own campaign list and in Infinity UI++'s.
-  It uses BG1's campaign settings otherwise, and BG1's logo for now.
+- A new Baldur's Gate game starts in the hub (`hub/start.tpa` points BG1's start files at
+  the yard). The mist asks: follow the lamps into the inn, or keep to the road and begin
+  in Candlekeep as usual (where BG1's start files pointed before, other mods' changes
+  included). A separate campaign entry crashed the engine at Venture forth.
 - The hub has no music or tavern chatter, and the yard is always night without touching
   the game clock.
 

@@ -59,14 +59,15 @@ Things most likely to need fixing:
 - The opening's route: its points are set in `hub/baf/S9CUT01.baf` (checked against the
   yard's search map). If someone gets stuck, note where.
 
-## The new-game entry
+## The new game
 
-1. Start a new game and pick "Adventure Hub" from the campaign list (last in the list,
-   with BG1's logo for now). The title and text come from `tra/english/hub.tra` (@700, @701).
-2. Make a character. The game should start in the yard and play the opening.
-   - [ ] The entry shows, with its title and text.
-   - [ ] No intro movie plays, and the opening starts on its own.
-   - [ ] After the portal, Candlekeep, Easthaven and Targos start as they do from a BG1 game.
+1. Start a new Baldur's Gate game and make a character.
+   - [ ] After BG1's intro movie, the game starts in the hub's yard, at night, and the
+         mist speaks (@800): "Follow the lamps" or "Keep to the road".
+   - [ ] Follow the lamps: the opening plays and the party ends up in the inn.
+   - [ ] Keep to the road: the party arrives in Candlekeep where BG1 normally starts
+         (with Candlekeep Revisited's start, if installed), and BG1 carries on as usual.
+   - [ ] The install log line `Adventure Hub: Candlekeep ...` shows BG1's original start.
 
 ## Milestone 2: Elminster and the portal
 

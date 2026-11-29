@@ -1,5 +1,6 @@
-// Yard outside the inn. Arriving here (the campaign start, or C:MoveToArea("S9YARD")
-// while testing) plays the opening cutscene once.
+// Yard outside the inn, where a new BG1 game now starts (start.tpa). On the first
+// arrival the mist asks: follow the lamps (the opening, S9CUT01) or keep to the road
+// to Candlekeep (S9MIST.d). C:MoveToArea("S9YARD") with the opening unplayed asks too.
 // The yard always looks like night because areas.tpa gives it its night graphics
 // for good. The game clock is not touched: DayNight() moved the clock forward (the
 // party arrived fatigued) and Weather() is global (the fog followed the party out).
@@ -10,8 +11,6 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("S9_OPENING_STARTED","GLOBAL",1)
-    ClearAllActions()
-    StartCutSceneMode()
-    StartCutScene("S9CUT01")
+    CreateCreature("S9MIST",[3120.2410],S)
+    ActionOverride("S9MIST",StartDialogNoSet(Player1))
 END
-
