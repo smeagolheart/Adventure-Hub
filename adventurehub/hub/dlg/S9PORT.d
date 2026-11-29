@@ -2,11 +2,12 @@
 // through it, and "Step through" takes the party there. Talk to it again to choose again.
 // %id1_ok% etc. are True() or False() at install, depending on which areas exist.
 //
-// Stepping through is done by the portal itself, here, not by a cutscene run on
-// Player1: the portal fades out, ends cutscene mode, and has M_S9HUB.lua queue the
-// move on each party member (first clearing anything left in their action lists).
-// Queuing after EndCutSceneMode matters: ending cutscene mode drops what is queued
-// on party members. S9_DEPARTED records the last destination (1, 2 or 3).
+// Stepping through is done by the portal itself, the way ModronMaze's engineer sends
+// the party home: fade out, have M_S9HUB.lua queue the move on each party member
+// (S9_Go, with the destination as a plain number: the engine compiles these actions
+// when they run and drops braces), wait while everyone leaves, fade back in, and only
+// then end cutscene mode, which would drop moves still queued.
+// S9_DEPARTED records the last destination (1, 2 or 3).
 // No MoveToCampaign: it moves the party to the campaign's own start by itself.
 // Weather(NOWEATHER) clears weather carried over from the hub (weather is global).
 // For Icewind Dale we set what IWD_EET_Integration sets for a new start
@@ -27,8 +28,10 @@ IF ~~ THEN BEGIN s9_candlekeep
   IF ~~ THEN REPLY @603 DO ~SetGlobal("S9_DEPARTED","GLOBAL",1)
     StartCutSceneMode() FadeToColor([20.0],0) Wait(1)
     Weather(NOWEATHER)
-    EndCutSceneMode()
-    EEex_LuaAction("S9_MoveParty('%bg1_area%',%bg1_pts%,1)")~ EXIT
+    EEex_LuaAction("S9_Go(1)")
+    Wait(1)
+    FadeFromColor([15.0],0)
+    EndCutSceneMode()~ EXIT
   IF ~~ THEN REPLY @604 EXIT
 END
 
@@ -43,8 +46,10 @@ IF ~~ THEN BEGIN s9_easthaven
     SetGlobal("Iwd1CheckWorldDays","GLOBAL",0)
     SetMasterArea("ID1000")
     RevealAreaOnMap("ID1000")
-    EndCutSceneMode()
-    EEex_LuaAction("S9_MoveParty('%id1_area%',%id1_pts%,1)")~ EXIT
+    EEex_LuaAction("S9_Go(2)")
+    Wait(1)
+    FadeFromColor([15.0],0)
+    EndCutSceneMode()~ EXIT
   IF ~~ THEN REPLY @604 EXIT
 END
 
@@ -58,7 +63,9 @@ IF ~~ THEN BEGIN s9_targos
     SetGlobal("Iwd1WorldDays","GLOBAL",0)
     SetGlobal("Iwd1CheckWorldDays","GLOBAL",0)
     SetMasterArea("IW1000")
-    EndCutSceneMode()
-    EEex_LuaAction("S9_MoveParty('%id2_area%',%id2_pts%,1)")~ EXIT
+    EEex_LuaAction("S9_Go(3)")
+    Wait(1)
+    FadeFromColor([15.0],0)
+    EndCutSceneMode()~ EXIT
   IF ~~ THEN REPLY @604 EXIT
 END

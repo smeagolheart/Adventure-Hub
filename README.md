@@ -24,7 +24,7 @@ Milestone 2 (in progress): the three-way opening.
 - `S9ELMIN`: Elminster, waiting on the ground floor. He opens a portal.
 - `S9PORT`: the portal. Talking to it offers Candlekeep (BG1), Easthaven (IWD1) and
   Targos (IWD2) and shows the view through it. Stepping through moves the party (the
-  portal's own dialogue does it, through `S9_MoveParty` in `lua/M_S9HUB.lua`) to where
+  portal's own dialogue does it, through `S9_Go` in `lua/M_S9HUB.lua`) to where
   that story begins: outside Winthrop's inn, the Winter's
   Cradle in Easthaven, or Targos.
   It does not switch campaigns (`MoveToCampaign` moves the party to the campaign's own

@@ -27,3 +27,14 @@ THEN
     CreateCreature("S9ELMIN",[%elm_x%.%elm_y%],S)
     Continue()
 END
+
+// Arriving at the end of the opening: center on Player1 and fade back in.
+IF
+  Global("S9_FADE_IN","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_FADE_IN","GLOBAL",0)
+    MoveViewObject(Player1,INSTANT)
+    FadeFromColor([15.0],0)
+    Continue()
+END

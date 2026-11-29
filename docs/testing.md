@@ -89,6 +89,9 @@ The install log prints the destinations, for example
 
 Things most likely to need fixing:
 
+- To move the party by hand, type into the console (it takes Lua): `S9_Go(0)` for the
+  inn, `S9_Go(1)` Candlekeep, `S9_Go(2)` Easthaven, `S9_Go(3)` Targos. Lua errors go to
+  the game's log.
 - What each story sets up for a new game. The portal only moves the party (it does not
   switch campaigns), and a new game also runs start-of-game setup that arriving by portal
   may skip.

@@ -14,7 +14,7 @@
 // IW0000): those are made for bringing a finished BG1 party over, so they take
 // fragile gear and gold and mark BG1 as over (ENDOFBG1), which a new level 1
 // character should not get.
-// A party list is a Lua table for S9_MoveParty in M_S9HUB.lua.
+// A party list is a Lua table; M_S9HUB.lua gets these at install (S9_Dest).
 
 LAF S9_BG1_AREA STR_VAR area = ~AR2600~ RET bg1_area = resref END
 OUTER_TEXT_SPRINT bg1_pts ~{{1140,600},{1180,615},{1100,615},{1140,640},{1180,655},{1100,655}}~

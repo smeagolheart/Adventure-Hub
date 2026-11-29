@@ -1,34 +1,52 @@
 -- Adventure Hub (prefix S9): Lua helpers, loaded by the game at startup. Needs EEex.
+-- Installed with EVALUATE_BUFFER: the %..% values below are filled in at install time.
+-- (So no string.format here: its % codes would get in the way.)
 
--- Move the whole party into an area, and optionally fade back in on arrival.
--- pts lists where each party member lands, Player1 first, as {{x,y},{x,y},...}.
--- With fewer than six points, the rest stand in a small block behind Player1.
+-- Where each trip lands: the area and each party member's point, Player1 first.
+--   0 the inn (the end of the opening), 1 Candlekeep, 2 Easthaven, 3 Targos.
+S9_Dest = {
+	[0] = { area = "S9HUB1", pts = { {%hub_x%,%hub_y%} } },
+	[1] = { area = "%bg1_area%", pts = %bg1_pts% },
+	[2] = { area = "%id1_area%", pts = %id1_pts% },
+	[3] = { area = "%id2_area%", pts = %id2_pts% },
+}
+
+-- Move the whole party to destination n (see S9_Dest).
+-- Called from scripts and dialogues as  EEex_LuaAction("S9_Go(1)")  or typed
+-- straight into the console (it takes Lua) as  S9_Go(1).
+-- Keep script calls to plain numbers: the engine compiles dialogue actions itself
+-- when they run, and drops braces inside the string.
+function S9_Go(n)
+	local d = S9_Dest[n]
+	if d then S9_MoveParty(d.area, d.pts) end
+end
+
+-- Move the whole party into an area. pts lists where each party member lands, Player1
+-- first, as {{x,y},{x,y},...}; with fewer than six, the rest stand in a small block
+-- behind Player1.
 -- Each party member gets its own LeaveAreaLUA queued, the way ModronMaze's MZ_Return
 -- does it: no ActionOverride, so empty party slots are skipped. Anything already in a
 -- party member's action list is cleared first (ClearActions is an instant action), so
 -- a leftover move cannot run before or after ours. The party member running this
 -- (EEex_LuaAction_Object, when it is one) is not cleared, or it would wipe its own
 -- move. A failed clear is ignored: the move still goes ahead.
--- Player1 then centers the view on its landing point before fading in, so the
--- screen does not open on the area's top left corner.
--- Called from scripts as
---   EEex_LuaAction("S9_MoveParty('S9HUB1',{{1035,919}},1)")
--- or typed straight into the console (it takes Lua) as
---   S9_MoveParty("S9HUB1",{{1035,919}},1)
-function S9_MoveParty(area, pts, fadeIn)
+-- As in ModronMaze, the caller stays in cutscene mode and waits a moment after this,
+-- so everyone has left before cutscene mode ends (ending it drops queued moves).
+-- The caller (or the arrival area) fades back in; Player1 centers the view on arrival.
+function S9_MoveParty(area, pts)
 	local off = { {0,0}, {40,15}, {-40,15}, {0,40}, {40,55}, {-40,55} }
 	local x0, y0 = pts[1][1], pts[1][2]
+	local caller = EEex_LuaAction_Object
 	for p = 0, 5 do
 		local pc = EEex_Sprite_GetInPortrait(p)
 		if pc then
-			local caller = EEex_LuaAction_Object
 			if not (caller and caller.m_id == pc.m_id) then
 				pcall(EEex_Action_ExecuteResponseStringOnAIBaseInstantly, 'ClearActions(Myself)', pc)
 			end
 			local pt = pts[p + 1] or { x0 + off[p + 1][1], y0 + off[p + 1][2] }
-			local act = string.format('LeaveAreaLUA("%s","",[%d.%d],S)', area, pt[1], pt[2])
-			if p == 0 and fadeIn == 1 then
-				act = act .. string.format(' MoveViewPoint([%d.%d],INSTANT) FadeFromColor([15.0],0)', x0, y0)
+			local act = 'LeaveAreaLUA("' .. area .. '","",[' .. pt[1] .. '.' .. pt[2] .. '],S)'
+			if p == 0 then
+				act = act .. ' MoveViewPoint([' .. x0 .. '.' .. y0 .. '],INSTANT)'
 			end
 			EEex_Action_QueueResponseStringOnAIBase(act, pc)
 		end
