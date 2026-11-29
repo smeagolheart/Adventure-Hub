@@ -35,6 +35,7 @@ END
 IF ~Global("S9_NAJIM_MET","GLOBAL",1) Global("S9_PORTAL","GLOBAL",0)~ THEN BEGIN s9_offer
   SAY @520
   IF ~~ THEN REPLY @525 DO ~SetGlobal("S9_PORTAL","GLOBAL",1) CreateCreature("S9PORT",[%port_x%.%port_y%],S)~ GOTO s9_opened
+  IF ~~ THEN REPLY @545 GOTO s9_self
   IF ~~ THEN REPLY @524 EXIT
 END
 
@@ -49,7 +50,26 @@ IF ~Global("S9_NAJIM_MET","GLOBAL",1) Global("S9_PORTAL","GLOBAL",1)~ THEN BEGIN
   IF ~~ THEN REPLY @501 GOTO s9_who
   IF ~~ THEN REPLY @502 GOTO s9_where
   IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @700 GOTO s9_tno
+  IF ~~ THEN REPLY @545 GOTO s9_self
   IF ~~ THEN REPLY @542 EXIT
+END
+
+// Why the portal doesn't get him out, or anyone else the inn keeps: it opens only
+// onto the paths of those who came in with somewhere still to go. Everyone in the inn
+// gets a line like this (the Nameless One's is in his dialogue).
+IF ~~ THEN BEGIN s9_self
+  SAY @546
+  IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @547 GOTO s9_self_tno
+  IF ~Global("S9_PORTAL","GLOBAL",0)~ THEN REPLY @525 DO ~SetGlobal("S9_PORTAL","GLOBAL",1) CreateCreature("S9PORT",[%port_x%.%port_y%],S)~ GOTO s9_opened
+  IF ~~ THEN REPLY @501 GOTO s9_who
+  IF ~~ THEN REPLY @503 EXIT
+END
+
+IF ~~ THEN BEGIN s9_self_tno
+  SAY @548
+  IF ~Global("S9_PORTAL","GLOBAL",0)~ THEN REPLY @525 DO ~SetGlobal("S9_PORTAL","GLOBAL",1) CreateCreature("S9PORT",[%port_x%.%port_y%],S)~ GOTO s9_opened
+  IF ~~ THEN REPLY @501 GOTO s9_who
+  IF ~~ THEN REPLY @503 EXIT
 END
 
 // The Nameless One (see above).

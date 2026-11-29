@@ -15,6 +15,7 @@ IF ~NumTimesTalkedTo(0)~ THEN BEGIN tno_hello
   + ~Global("S9TNOTattoo","LOCALS",0)~ + @1013 + tno_tattoos
   + ~Global("S9TNOTattoo","LOCALS",1)~ + @1013 + tno_tattoos_again
   ++ @1014 + tno_how
+  ++ @1025 + tno_portal
   ++ @1015 + tno_enemies
   ++ @1016 + tno_cantdie
   ++ @1018 + tno_bhaal
@@ -30,6 +31,7 @@ IF ~NumTimesTalkedToGT(0)~ THEN BEGIN tno_back
   + ~Global("S9TNOTattoo","LOCALS",0)~ + @1013 + tno_tattoos
   + ~Global("S9TNOTattoo","LOCALS",1)~ + @1013 + tno_tattoos_again
   ++ @1014 + tno_how
+  ++ @1025 + tno_portal
   ++ @1015 + tno_enemies
   ++ @1016 + tno_cantdie
   ++ @1018 + tno_bhaal
@@ -45,6 +47,7 @@ IF ~~ THEN BEGIN tno_more
   + ~Global("S9TNOTattoo","LOCALS",0)~ + @1013 + tno_tattoos
   + ~Global("S9TNOTattoo","LOCALS",1)~ + @1013 + tno_tattoos_again
   ++ @1014 + tno_how
+  ++ @1025 + tno_portal
   ++ @1015 + tno_enemies
   ++ @1016 + tno_cantdie
   ++ @1018 + tno_bhaal
@@ -130,4 +133,10 @@ END
 IF ~~ THEN BEGIN tno_luck
   SAY @1042
   IF ~~ THEN EXIT
+END
+
+// Why the djinni's portal doesn't get him out either (Najim's side is in S9NAJIM.d).
+IF ~~ THEN BEGIN tno_portal
+  SAY @1044
+  IF ~~ THEN GOTO tno_more
 END

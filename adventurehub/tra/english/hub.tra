@@ -30,6 +30,11 @@
 // Najim: once the portal is open.
 @540 = ~The way is open. Look into the portal; it can lead you down many paths.~
 @542 = ~We're going.~
+// Why the portal can't take him (or anyone the inn keeps).
+@545 = ~Why don't you go through it yourself?~
+@546 = ~Believe me, I've tried. The portal opens onto your paths, not mine. When I look into it, I see only mist, and when I step through, I step out right here again. The inn keeps what it has, it seems, and it has me.~
+@547 = ~What about him over there? Could it take him?~
+@548 = ~I tried that too, for his sake. He walked in one side and out the other, and then asked me who I was. The mist has him as surely as it has me. You, though, still have somewhere to go.~
 
 // The portal: choosing where to go.
 @605 = ~The portal ripples, its surface as blank as the mist. It waits for a destination.~
