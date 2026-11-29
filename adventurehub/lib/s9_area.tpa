@@ -201,3 +201,25 @@ BEGIN
     WRITE_LONG (amb_off + i * 0xd4 + 0x90) (THIS BAND (BNOT 1))
   END
 END
+
+// Four uppercase hex digits for a number below 0x10000 (animation numbers, INI names).
+DEFINE_ACTION_FUNCTION S9_HEX4
+  INT_VAR value = 0
+  RET hex
+BEGIN
+  OUTER_TEXT_SPRINT hex ~~
+  OUTER_FOR (k = 3; k >= 0; --k) BEGIN
+    OUTER_SET d = (value BLSR (k * 4)) BAND 15
+    ACTION_IF d < 10 BEGIN OUTER_TEXT_SPRINT hex ~%hex%%d%~ END
+    ELSE BEGIN
+      ACTION_MATCH d WITH
+        10 BEGIN OUTER_TEXT_SPRINT hex ~%hex%A~ END
+        11 BEGIN OUTER_TEXT_SPRINT hex ~%hex%B~ END
+        12 BEGIN OUTER_TEXT_SPRINT hex ~%hex%C~ END
+        13 BEGIN OUTER_TEXT_SPRINT hex ~%hex%D~ END
+        14 BEGIN OUTER_TEXT_SPRINT hex ~%hex%E~ END
+        DEFAULT OUTER_TEXT_SPRINT hex ~%hex%F~
+      END
+    END
+  END
+END

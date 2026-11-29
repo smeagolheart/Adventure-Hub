@@ -2,7 +2,7 @@
 
 Nothing here has been run in a real game yet. Milestone 2 was test-installed with WeiDU
 246 into a scratch folder holding copies of EET's own files (the Friendly Arm Inn
-areas, CAMPAIGN.2DA and the start files, every IDS and 2DA, ELMIND.CRE, BPORTAL1.CRE),
+areas, CAMPAIGN.2DA and the start files, every IDS and 2DA, OHBNAJIM.CRE, BPORTAL1.CRE, 7F39.INI),
 so every script and dialogue compiled against the real IDS files. It installed
 cleanly with and without the IWD campaigns present.
 
@@ -69,16 +69,18 @@ Things most likely to need fixing:
          (with Candlekeep Revisited's start, if installed), and BG1 carries on as usual.
    - [ ] The install log line `Adventure Hub: Candlekeep ...` shows BG1's original start.
 
-## Milestone 2: Elminster and the portal
+## Milestone 2: Najim and the portal
 
 The install log prints the destinations, for example
 `Adventure Hub: Candlekeep BG2600 (True()), Easthaven ID1006 (True()), Targos IW1000 (True()).`
-`False()` means that area is not in the game, and Elminster will not offer it.
+`False()` means that area is not in the game, and the portal will not offer it.
 
 1. Go to the yard as above and let the opening play, or `C:MoveToArea("S9HUB1")`.
 2. Check:
-   - [ ] Elminster stands where Nessie used to, on the ground floor, and moves like a
-         living creature (BG2's ELMIND is a petrified statue; the copy clears that).
+   - [ ] Najim stands where Nessie used to on the Friendly Arm's ground floor, or by
+         the back wall of the Black Pits II tavern ([641.313]), and moves normally.
+   - [ ] Clicking or talking to the portal makes no sound.
+   - [ ] Black Pits II tavern: the way out (around [1059.738]) shows the mist's words.
    - [ ] Talking to him: the greeting, "Who are you?" and "Where is this place?" lead to his
          offer to open a portal. "Open it" opens one at [812.557].
    - [ ] Talking to the portal asks where to go, listing only installed destinations.

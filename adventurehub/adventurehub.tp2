@@ -13,7 +13,7 @@ LANGUAGE ~English~ ~english~
   ~adventurehub/tra/english/setup.tra~
   ~adventurehub/tra/english/hub.tra~
 
-// The hub itself (inn, opening cutscene, Elminster and his portal). Two versions of
+// The hub itself (inn, opening cutscene, Najim and his portal). Two versions of
 // the inn's inside; install one. Both share the same yard and opening outside.
 //   0  the Friendly Arm Inn's three floors
 //   1  the tavern from Black Pits II (OH8000): one room

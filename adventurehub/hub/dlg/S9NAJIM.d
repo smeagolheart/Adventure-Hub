@@ -1,13 +1,14 @@
-// Elminster: trapped in the inn like everyone else. He can part the mist and opens
-// a portal (S9PORT); where it leads is chosen by talking to the portal itself.
+// Najim, the djinni from the Black Pits: free of every geas now, yet held by the inn
+// like everyone else. He can part the mist and opens a portal (S9PORT); where it
+// leads is chosen by talking to the portal itself.
 // S9_PORTAL: 1 once he has opened it.
 
-BEGIN S9ELMIN
+BEGIN S9NAJIM
 
-IF ~Global("S9_ELMIN_MET","GLOBAL",0)~ THEN BEGIN s9_hello
+IF ~Global("S9_NAJIM_MET","GLOBAL",0)~ THEN BEGIN s9_hello
   SAY @500
-  IF ~~ THEN REPLY @501 DO ~SetGlobal("S9_ELMIN_MET","GLOBAL",1)~ GOTO s9_who
-  IF ~~ THEN REPLY @502 DO ~SetGlobal("S9_ELMIN_MET","GLOBAL",1)~ GOTO s9_where
+  IF ~~ THEN REPLY @501 DO ~SetGlobal("S9_NAJIM_MET","GLOBAL",1)~ GOTO s9_who
+  IF ~~ THEN REPLY @502 DO ~SetGlobal("S9_NAJIM_MET","GLOBAL",1)~ GOTO s9_where
   IF ~~ THEN REPLY @503 EXIT
 END
 
@@ -26,7 +27,7 @@ IF ~~ THEN BEGIN s9_where
 END
 
 // Also where the conversation starts once you have met him and the portal is closed.
-IF ~Global("S9_ELMIN_MET","GLOBAL",1) Global("S9_PORTAL","GLOBAL",0)~ THEN BEGIN s9_offer
+IF ~Global("S9_NAJIM_MET","GLOBAL",1) Global("S9_PORTAL","GLOBAL",0)~ THEN BEGIN s9_offer
   SAY @520
   IF ~~ THEN REPLY @525 DO ~SetGlobal("S9_PORTAL","GLOBAL",1) CreateCreature("S9PORT",[%port_x%.%port_y%],S)~ GOTO s9_opened
   IF ~~ THEN REPLY @524 EXIT
@@ -38,7 +39,7 @@ IF ~~ THEN BEGIN s9_opened
 END
 
 // The portal is open.
-IF ~Global("S9_ELMIN_MET","GLOBAL",1) Global("S9_PORTAL","GLOBAL",1)~ THEN BEGIN s9_open
+IF ~Global("S9_NAJIM_MET","GLOBAL",1) Global("S9_PORTAL","GLOBAL",1)~ THEN BEGIN s9_open
   SAY @540
   IF ~~ THEN REPLY @501 GOTO s9_who
   IF ~~ THEN REPLY @502 GOTO s9_where

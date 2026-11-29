@@ -37,10 +37,10 @@ COPY_EXISTING ~%yard_src%.ARE~ ~override~
     RET yard_found = found yard_x = x yard_y = y END
   BUT_ONLY_IF_IT_CHANGES
 
-// Where our people stand. Elminster takes Nessie's place (a spot where the original
+// Where our people stand. Najim takes Nessie's place (a spot where the original
 // inn had someone standing, so it is walkable).
 COPY_EXISTING ~%hub_src%.ARE~ ~override~
-  LPF S9_FIND_ACTOR STR_VAR cre = ~NESSIE~ RET elm_found = found elm_x = x elm_y = y END
+  LPF S9_FIND_ACTOR STR_VAR cre = ~NESSIE~ RET najim_found = found najim_x = x najim_y = y END
   BUT_ONLY_IF_IT_CHANGES
 // The portal opens here, beside him.
 OUTER_SET port_x = 812
@@ -50,26 +50,26 @@ OUTER_SET port_y = 557
 OUTER_TEXT_SPRINT hub_pts ~{{%hub_x%,%hub_y%}}~
 
 // The Black Pits II tavern instead: a single room with no way out. The party lands
-// where Black Pits II itself places it (OHBCUT00); Elminster stands at the far end of
-// the room and the portal opens between him and the party. All checked against
-// OH8000's search map (walkable, with room around them).
+// where Black Pits II itself places it (OHBCUT00); Najim stands by the back wall and
+// the portal opens beside him. All checked against OH8000's search map (walkable,
+// with room around them).
 ACTION_IF ~%hub_map%~ STRING_EQUAL ~bp2~ BEGIN
   OUTER_SET hub_x = 697
   OUTER_SET hub_y = 458
   OUTER_TEXT_SPRINT hub_pts ~{{697,458},{766,482},{592,533},{653,577},{701,596},{744,557}}~
-  OUTER_SET elm_x = 1000
-  OUTER_SET elm_y = 480
-  OUTER_SET port_x = 900
-  OUTER_SET port_y = 440
+  OUTER_SET najim_x = 641
+  OUTER_SET najim_y = 313
+  OUTER_SET port_x = 717
+  OUTER_SET port_y = 308
 END
 
-ACTION_IF NOT (door_found AND out_found AND hub_found AND yard_found AND elm_found) BEGIN
-  FAIL ~Adventure Hub: could not read the Friendly Arm Inn layout (door %door_found%, exit %out_found%, inside %hub_found%, outside %yard_found%, Elminster's spot %elm_found%).~
+ACTION_IF NOT (door_found AND out_found AND hub_found AND yard_found AND najim_found) BEGIN
+  FAIL ~Adventure Hub: could not read the Friendly Arm Inn layout (door %door_found%, exit %out_found%, inside %hub_found%, outside %yard_found%, Najim's spot %najim_found%).~
 END
 
 // The opening cutscene (S9CUT01) has its own route through the yard; see its notes.
 
-PRINT ~Adventure Hub (%hub_map%): inn door at [%door_x%.%door_y%], outside [%yard_x%.%yard_y%], inside [%hub_x%.%hub_y%], Elminster [%elm_x%.%elm_y%], portal [%port_x%.%port_y%].~
+PRINT ~Adventure Hub (%hub_map%): inn door at [%door_x%.%door_y%], outside [%yard_x%.%yard_y%], inside [%hub_x%.%hub_y%], Najim [%najim_x%.%najim_y%], portal [%port_x%.%port_y%].~
 
 LAF S9_CLONE_AREA STR_VAR source = EVAL ~%yard_src%~ target = ~S9YARD~ END
 ACTION_IF ~%hub_map%~ STRING_EQUAL ~bp2~ BEGIN
@@ -116,11 +116,22 @@ APPEND ~mastarea.2da~ ~S9YARD value~
 APPEND ~fogarea.2da~ ~S9YARD               0.80                 120                  190                  175                  165                  200                  190                  185                  60~
   UNLESS ~^S9YARD~
 
-// The Black Pits II tavern: its one trigger region (OHBSUZA's) goes. It has no doors
-// or exits to deal with.
+// The Black Pits II tavern: its one region is the way out (around [1059.738]), which
+// only says a magical force keeps you in. It stays, with the mist's words instead,
+// and without its script (OHBSUZA, part of Black Pits II's own story).
 ACTION_IF ~%hub_map%~ STRING_EQUAL ~bp2~ BEGIN
   COPY_EXISTING ~S9HUB1.ARE~ ~override~
-    WRITE_SHORT 0x5a 0               // no regions
+    READ_LONG  0x5c reg_off
+    READ_SHORT 0x5a reg_cnt
+    FOR (i = 0; i < reg_cnt; ++i) BEGIN
+      SET r = reg_off + i * 0xc4
+      READ_SHORT (r + 0x20) type
+      PATCH_IF type = 1 BEGIN              // info point
+        WRITE_LONG (r + 0x64) door_text
+        WRITE_LONG (r + 0x7c) 0            // no script
+        WRITE_LONG (r + 0x80) 0
+      END
+    END
 END ELSE BEGIN
   // Ground floor: the stairs lead to our upper floor; the front door goes nowhere.
   COPY_EXISTING ~S9HUB1.ARE~ ~override~

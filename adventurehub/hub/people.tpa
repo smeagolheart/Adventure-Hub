@@ -1,5 +1,5 @@
 // The people in the inn, and the doors they open.
-//   S9ELMIN  Elminster, trapped here like everyone else. He can part the mist
+//   S9NAJIM  Najim, the djinni from the Black Pits, held here like everyone else. He can part the mist
 //            for one destination at a time and opens a portal there.
 //   S9PORT   the portal he opens. Talking to it (clicking it) picks where it leads and
 //            sends the party through.
@@ -93,27 +93,44 @@ BEGIN
     WRITE_LONG o 0
     WRITE_LONG (o + 4) 0
   END
-  WRITE_LONG   0x20 0                        // no permanent states: BG2's ELMIND is a petrified statue (STATE_STONE_DEATH)
+  WRITE_LONG   0x20 0                        // no permanent states
   WRITE_BYTE   0x270 128                     // EA: NEUTRAL
   WRITE_ASCIIE 0x280 ~%name%~ #32            // script name (death variable)
   WRITE_ASCIIE 0x2cc ~%dialog%~ #8           // dialogue
 END
 
-// Elminster, from BG2's own Elminster.
-COPY_EXISTING ~ELMIND.CRE~ ~override/S9ELMIN.CRE~
+// Najim, from Black Pits II's Najim (OHBNAJIM).
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~OHBNAJIM.CRE~ BEGIN
+  FAIL ~Adventure Hub: found no Najim to copy (OHBNAJIM).~
+END
+COPY_EXISTING ~OHBNAJIM.CRE~ ~override/S9NAJIM.CRE~
   SAY NAME1 @400
   SAY NAME2 @400
-  LPF S9_PREP_CRE STR_VAR dialog = ~S9ELMIN~ END
+  LPF S9_PREP_CRE STR_VAR dialog = ~S9NAJIM~ END
 
 // The portal: a copy of BG2's Mysterious Portal (BPORTAL1). Tried and passed over:
 // OHDPORTL shows nothing, and BPORTAL2 only a shadow.
 ACTION_IF NOT FILE_EXISTS_IN_GAME ~BPORTAL1.CRE~ BEGIN
   FAIL ~Adventure Hub: found no portal creature to copy (BPORTAL1).~
 END
+// Its look is BG2's mist creature animation (0x7F39), which plays a mist creature's
+// sound when clicked. The portal gets its own copy of that animation with every
+// sound silenced, under the first animation number no other file uses.
+OUTER_SET s9_anim = 0
+OUTER_FOR (i = 0x7f75; i < 0x8000 AND s9_anim = 0; ++i) BEGIN
+  LAF S9_HEX4 INT_VAR value = i RET hex END
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%hex%.INI~ BEGIN OUTER_SET s9_anim = i OUTER_TEXT_SPRINT s9_anim_hex ~%hex%~ END
+END
+ACTION_IF s9_anim = 0 BEGIN FAIL ~Adventure Hub: found no free animation number for the portal.~ END
+COPY_EXISTING ~7F39.INI~ ~override/%s9_anim_hex%.INI~
+  REPLACE_TEXTUALLY ~mist[0-9][0-9]~ ~blank~
+APPEND ~ANIMATE.IDS~ ~0x%s9_anim_hex% S9_PORTAL_MIST~
 COPY_EXISTING ~BPORTAL1.CRE~ ~override/S9PORT.CRE~
   SAY NAME1 @410
   SAY NAME2 @410
   LPF S9_PREP_CRE STR_VAR dialog = ~S9PORT~ END
+  WRITE_LONG 0x28 s9_anim
+PRINT ~Adventure Hub: the portal's silent animation is 0x%s9_anim_hex%.~
 
 // The mist: an invisible speaker (BG2's cutscene creature CUTSPY) for the choice at the
 // very start, follow the lamps into the inn or keep to the road to Candlekeep.

@@ -1,5 +1,5 @@
-// Inn ground floor (or the Black Pits II tavern). Elminster arrives with the first
-// guests and waits at [%elm_x%.%elm_y%] (worked out by areas.tpa: Nessie's spot in
+// Inn ground floor (or the Black Pits II tavern). Najim arrives with the first
+// guests and waits at [%najim_x%.%najim_y%] (worked out by areas.tpa: Nessie's spot in
 // the Friendly Arm).
 // The whole floor is revealed on the first visit: there is no fog of war in the inn.
 
@@ -21,11 +21,11 @@ THEN
 END
 
 IF
-  Global("S9_ELMIN_SPAWNED","GLOBAL",0)
+  Global("S9_NAJIM_SPAWNED","GLOBAL",0)
 THEN
   RESPONSE #100
-    SetGlobal("S9_ELMIN_SPAWNED","GLOBAL",1)
-    CreateCreature("S9ELMIN",[%elm_x%.%elm_y%],S)
+    SetGlobal("S9_NAJIM_SPAWNED","GLOBAL",1)
+    CreateCreature("S9NAJIM",[%najim_x%.%najim_y%],S)
     Continue()
 END
 

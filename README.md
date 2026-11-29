@@ -2,8 +2,8 @@
 
 A WeiDU mod for Baldur's Gate II: Enhanced Edition with EET. You come in out of the
 fog to an inn that sits in a domain of its own, outside time, and nobody leaves by the
-front door. The people inside open the way to other places: Elminster, trapped here
-like everyone else, can part the mist and open a portal to the start of Baldur's Gate
+front door. The people inside open the way to other places: Najim, the djinni from
+the Black Pits, held here like everyone else, can part the mist and open a portal to the start of Baldur's Gate
 or of either Icewind Dale campaign. The long-term aim is a toolbox that other
 adventures, including mod-added ones, can plug into.
 
@@ -21,7 +21,7 @@ Milestone 1: the inn and the opening cutscene.
 
 Milestone 2 (in progress): the three-way opening.
 
-- `S9ELMIN`: Elminster, waiting on the ground floor. He opens a portal.
+- `S9NAJIM`: Najim, the djinni from the Black Pits (a copy of `OHBNAJIM`). He opens a portal.
 - `S9PORT`: the portal. Talking to it offers Candlekeep (BG1), Easthaven (IWD1) and
   Targos (IWD2) and shows the view through it. Stepping through moves the party (the
   portal's own dialogue does it, through `S9_Go` in `lua/M_S9HUB.lua`) to where
@@ -58,7 +58,7 @@ adventurehub/
   adventurehub.tp2       installer
   lib/s9_area.tpa        area cloning and patching helpers
   hub/areas.tpa          builds the three inn areas
-  hub/people.tpa         Elminster, the portal, and where each destination starts
+  hub/people.tpa         Najim, the portal, and where each destination starts
   hub/baf/               area scripts and cutscenes
   hub/dlg/               dialogues
   tra/english/           all player-facing text

@@ -1,4 +1,4 @@
-// The portal Elminster opens. Talking to it asks where to go; choosing shows the view
+// The portal Najim opens. Talking to it asks where to go; choosing shows the view
 // through it, and "Step through" takes the party there. Talk to it again to choose again.
 // %id1_ok% etc. are True() or False() at install, depending on which areas exist.
 //

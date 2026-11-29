@@ -4,31 +4,31 @@
 // Opening cutscene narration.
 @300 = ~The road vanished into the fog behind you some time ago. Ahead, the lamps of an inn glow through the mist.~
 
-// Elminster's name, for his creature.
-@400 = ~Elminster~
+// Najim's name, for his creature.
+@400 = ~Najim~
 
 // The portal's name, for its creature.
 @410 = ~Portal~
 
-// Elminster: first meeting.
-@500 = ~Ho there, stranger. Come in, come in, and don't bother with the door. The mist sees to it that nobody leaves back the way they came.~
+// Najim: first meeting.
+@500 = ~Ah, guests! Welcome, welcome. Don't trouble yourselves with the door. The mist sees to it that nobody leaves the way they came.~
 @501 = ~Who are you?~
 @502 = ~Where is this place?~
 @503 = ~Never mind.~
 
-@510 = ~Elminster of Shadowdale, though out here the name counts for less than it ought to. I came in out of the fog much as ye did, and I've been stuck here ever since.~
-@511 = ~An inn that sits nowhere and nowhen. Something old made this place and keeps it, and the mist is its border. Time doesn't run here the way ye're used to.~
+@510 = ~Najim, a djinni of the Plane of Air, at your service. Not at your command, mind you: I have worn a geas before, and I don't care to again. I drifted in on the fog much as you did. Making an exit is practically what djinn do, yet this place has me well and truly bottled.~
+@511 = ~An inn that sits nowhere and nowhen. Something old made this place and keeps it, and the mist is its border. Time doesn't run here the way you're used to.~
 @512 = ~Can you get us out?~
 
-// Elminster: his offer (also where he starts once you have met him).
-@520 = ~Out? No. Not even me, and I've tried. Away, though... that I can manage. I can part the mist long enough to open a portal. Look into it, and it will show ye the paths it can lead ye down. Shall I open it?~
+// Najim: his offer (also where he starts once you have met him).
+@520 = ~Out? No. I've tried, believe me, and leaving is rather my specialty. Away, though... that I can manage. I can part the mist long enough to open a portal. Look into it, and it will show you the paths it can lead you down. Shall I open it?~
 @524 = ~Not yet. We'll think on it.~
 @525 = ~Open it.~
 
-@530 = ~There. Look into the portal; it can lead ye down many paths. Step through when ye're ready. Know this: if we meet on the other side, don't expect me to know ye. Time flows differently through these portals. Out there I might not have met ye yet.~
+@530 = ~There. Look into the portal; it can lead you down many paths. Step through when you're ready. And should we meet on the other side, don't expect me to know you. Time flows strangely through these portals. Out there, I may not have met you yet.~
 
-// Elminster: once the portal is open.
-@540 = ~The way is open. Look into the portal; it can lead ye down many paths.~
+// Najim: once the portal is open.
+@540 = ~The way is open. Look into the portal; it can lead you down many paths.~
 @542 = ~We're going.~
 
 // The portal: choosing where to go.
