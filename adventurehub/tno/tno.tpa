@@ -58,6 +58,9 @@ END
 COMPILE ~adventurehub/tno/S9TNO.d~
         ~adventurehub/tno/S9TNO.baf~
 
+// His portrait, shown when he talks (adventurehub/portrait).
+COPY ~adventurehub/portrait/S9TNO.bmp~ ~override~
+
 // The creature, built on Noober (BG1) or Minsc for a complete body to start from.
 OUTER_TEXT_SPRINT base_cre ~~
 ACTION_IF FILE_EXISTS_IN_GAME ~NOOBER.CRE~ BEGIN
@@ -82,6 +85,8 @@ COPY_EXISTING ~%base_cre%~ ~override/S9TNO.CRE~
   WRITE_ASCII 0x268 ~~ #8            // default script
   WRITE_ASCII 0x280 ~S9TNO~ #32      // death variable
   WRITE_ASCII 0x2cc ~S9TNO~ #8       // dialog
+  WRITE_ASCII 0x34  ~S9TNO~ #8       // small portrait
+  WRITE_ASCII 0x3c  ~S9TNO~ #8       // large portrait (shown in dialogue)
   WRITE_BYTE  0x23f 20               // morale: max
   WRITE_BYTE  0x240 0                // morale break: never flees
   // Can't die: HP never drops below 1 ...
