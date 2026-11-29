@@ -34,7 +34,7 @@
 @545 = ~Why don't you go through it yourself?~
 @546 = ~Believe me, I've tried. When I step through the portal, I step out right here again. The inn keeps what it has, it seems, and it has me.~
 @547 = ~What about him over there? Could it take him?~
-@548 = ~I tried that too, for his sake. He walked in one side and out the other, and then asked me who I was. The mist has him as surely as it has me. You, though, you might still have somewhere to go.~
+@548 = ~The mist has him as surely as it has me. I made a portal for him, he walked in and then appeared over there by the bar. Then he asked me who I was. You, though, you might still have somewhere to go.~
 
 // The portal: choosing where to go.
 @605 = ~The portal ripples, its surface as blank as the mist. It waits for a destination.~
@@ -58,5 +58,5 @@
 @810 = ~Mist~
 
 // Najim on the Nameless One (shown only with component 1).
-@700 = ~Who's that green guy over there?~
+@700 = ~Who's that scar covered guy over there?~
 @701 = ~Him? Harmless, as far as I can tell. He's been here longer than I have. Talk to him if you like, but don't expect him to know much. Least of all about himself.~
