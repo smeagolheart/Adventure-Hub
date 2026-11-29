@@ -1,0 +1,54 @@
+// Trip cutscene: moves the whole party to Candlekeep, where a new BG1 game starts
+// (BG1's start files, read at install).
+// Every trip works the way EET's own transitions do (C#STCUT1, C#EBG122): Player1
+// runs the cutscene, sends each of the others with ActionOverride, then leaves itself,
+// and the cutscene carries on in the new area. Empty party slots are skipped. Started
+// with StartCutSceneMode() StartCutSceneEx("<name>",TRUE) from a dialogue or script.
+// While Candlekeep Revisited's opening is still to come, the screen stays black on
+// arrival: that opening moves the party and fades in itself (%cr_opening% is False()
+// when Candlekeep Revisited is not installed).
+
+IF
+  %cr_opening%
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    FadeToColor([20.0],0)
+    Wait(1)
+    ActionOverride("S9MIST",DestroySelf())   // the mist, if this is its "Keep to the road"
+    Weather(NOWEATHER)   // weather is global: the yard's fog would follow
+    ActionOverride(Player2,LeaveAreaLUA("%bg1_area%","",[%bg1_x2%.%bg1_y2%],S))
+    ActionOverride(Player3,LeaveAreaLUA("%bg1_area%","",[%bg1_x3%.%bg1_y3%],S))
+    ActionOverride(Player4,LeaveAreaLUA("%bg1_area%","",[%bg1_x4%.%bg1_y4%],S))
+    ActionOverride(Player5,LeaveAreaLUA("%bg1_area%","",[%bg1_x5%.%bg1_y5%],S))
+    ActionOverride(Player6,LeaveAreaLUA("%bg1_area%","",[%bg1_x6%.%bg1_y6%],S))
+    LeaveAreaLUAPanic("%bg1_area%","",[%bg1_x1%.%bg1_y1%],S)
+    LeaveAreaLUA("%bg1_area%","",[%bg1_x1%.%bg1_y1%],S)
+    MultiPlayerSync()
+    Wait(1)
+    MoveViewObject(Player1,INSTANT)
+    EndCutSceneMode()
+END
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    FadeToColor([20.0],0)
+    Wait(1)
+    ActionOverride("S9MIST",DestroySelf())   // the mist, if this is its "Keep to the road"
+    Weather(NOWEATHER)   // weather is global: the yard's fog would follow
+    ActionOverride(Player2,LeaveAreaLUA("%bg1_area%","",[%bg1_x2%.%bg1_y2%],S))
+    ActionOverride(Player3,LeaveAreaLUA("%bg1_area%","",[%bg1_x3%.%bg1_y3%],S))
+    ActionOverride(Player4,LeaveAreaLUA("%bg1_area%","",[%bg1_x4%.%bg1_y4%],S))
+    ActionOverride(Player5,LeaveAreaLUA("%bg1_area%","",[%bg1_x5%.%bg1_y5%],S))
+    ActionOverride(Player6,LeaveAreaLUA("%bg1_area%","",[%bg1_x6%.%bg1_y6%],S))
+    LeaveAreaLUAPanic("%bg1_area%","",[%bg1_x1%.%bg1_y1%],S)
+    LeaveAreaLUA("%bg1_area%","",[%bg1_x1%.%bg1_y1%],S)
+    MultiPlayerSync()
+    Wait(1)
+    MoveViewObject(Player1,INSTANT)
+    FadeFromColor([20.0],0)
+    EndCutSceneMode()
+END

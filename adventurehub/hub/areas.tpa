@@ -45,9 +45,14 @@ COPY_EXISTING ~%hub_src%.ARE~ ~override~
 // The portal opens here, beside him.
 OUTER_SET port_x = 812
 OUTER_SET port_y = 557
-// Where the party lands inside at the end of the opening (Player1 first; with one
-// point the others stand in a block behind Player1, see M_S9HUB.lua).
-OUTER_TEXT_SPRINT hub_pts ~{{%hub_x%,%hub_y%}}~
+// Where the party lands inside at the end of the opening, Player1 first (S9GO0):
+// Player1 at the inn's own arrival point, the others in a small block around it.
+OUTER_SET hub_x1 = hub_x        OUTER_SET hub_y1 = hub_y
+OUTER_SET hub_x2 = hub_x + 40   OUTER_SET hub_y2 = hub_y + 15
+OUTER_SET hub_x3 = hub_x - 40   OUTER_SET hub_y3 = hub_y + 15
+OUTER_SET hub_x4 = hub_x        OUTER_SET hub_y4 = hub_y + 40
+OUTER_SET hub_x5 = hub_x + 40   OUTER_SET hub_y5 = hub_y + 55
+OUTER_SET hub_x6 = hub_x - 40   OUTER_SET hub_y6 = hub_y + 55
 
 // The Black Pits II tavern instead: a single room with no way out. The party lands
 // where Black Pits II itself places it (OHBCUT00); Najim stands by the back wall and
@@ -56,7 +61,12 @@ OUTER_TEXT_SPRINT hub_pts ~{{%hub_x%,%hub_y%}}~
 ACTION_IF ~%hub_map%~ STRING_EQUAL ~bp2~ BEGIN
   OUTER_SET hub_x = 697
   OUTER_SET hub_y = 458
-  OUTER_TEXT_SPRINT hub_pts ~{{697,458},{766,482},{592,533},{653,577},{701,596},{744,557}}~
+  OUTER_SET hub_x1 = 697   OUTER_SET hub_y1 = 458
+  OUTER_SET hub_x2 = 766   OUTER_SET hub_y2 = 482
+  OUTER_SET hub_x3 = 592   OUTER_SET hub_y3 = 533
+  OUTER_SET hub_x4 = 653   OUTER_SET hub_y4 = 577
+  OUTER_SET hub_x5 = 701   OUTER_SET hub_y5 = 596
+  OUTER_SET hub_x6 = 744   OUTER_SET hub_y6 = 557
   OUTER_SET najim_x = 641
   OUTER_SET najim_y = 313
   OUTER_SET port_x = 717

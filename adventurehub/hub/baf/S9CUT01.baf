@@ -64,12 +64,6 @@ THEN
     FadeToColor([20.0],0)
     Wait(1)
     SetGlobal("S9_OPENING_DONE","GLOBAL",1)
-    // Into the inn: M_S9HUB.lua moves the others at once (moves merely queued on them
-    // during a cutscene never run; that left Imoen outside) and queues Player1's own
-    // move, which runs after the end of the cutscene. The inn's script centers the
-    // view and fades back in.
-    SetGlobal("S9_FADE_IN","GLOBAL",1)
-    EEex_LuaAction("S9_Go(0)")
-    Wait(1)
-    EndCutSceneMode()
+    // Into the inn: the trip cutscene moves the whole party and fades back in.
+    StartCutSceneEx("S9GO0",TRUE)
 END

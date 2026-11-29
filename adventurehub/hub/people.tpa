@@ -16,7 +16,8 @@
 // IW0000): those are made for bringing a finished BG1 party over, so they take
 // fragile gear and gold and mark BG1 as over (ENDOFBG1), which a new level 1
 // character should not get.
-// A party list is a Lua table; M_S9HUB.lua gets these at install (S9_Dest).
+// Each destination's six points become %bg1_x1%..%bg1_y6% and so on, for its trip
+// cutscene (hub/baf/S9GO*.baf).
 
 OUTER_TEXT_SPRINT bg1_area ~~
 COPY_EXISTING - ~BGSTARTA.2DA~ ~override~
@@ -37,11 +38,27 @@ COPY_EXISTING - ~BGSTARTP.2DA~ ~override~
       FOR (c = 1; c <= 6; ++c) BEGIN READ_2DA_ENTRY_FORMER s9_bgp r c v SET $s9_y(~%c%~) = v END
     END
   END
-OUTER_TEXT_SPRINT bg1_pts ~{{%s9_x_1%,%s9_y_1%},{%s9_x_2%,%s9_y_2%},{%s9_x_3%,%s9_y_3%},{%s9_x_4%,%s9_y_4%},{%s9_x_5%,%s9_y_5%},{%s9_x_6%,%s9_y_6%}}~
+OUTER_SET bg1_x1 = s9_x_1   OUTER_SET bg1_y1 = s9_y_1
+OUTER_SET bg1_x2 = s9_x_2   OUTER_SET bg1_y2 = s9_y_2
+OUTER_SET bg1_x3 = s9_x_3   OUTER_SET bg1_y3 = s9_y_3
+OUTER_SET bg1_x4 = s9_x_4   OUTER_SET bg1_y4 = s9_y_4
+OUTER_SET bg1_x5 = s9_x_5   OUTER_SET bg1_y5 = s9_y_5
+OUTER_SET bg1_x6 = s9_x_6   OUTER_SET bg1_y6 = s9_y_6
+OUTER_TEXT_SPRINT bg1_pts ~(%s9_x_1%,%s9_y_1%) (%s9_x_2%,%s9_y_2%) (%s9_x_3%,%s9_y_3%) (%s9_x_4%,%s9_y_4%) (%s9_x_5%,%s9_y_5%) (%s9_x_6%,%s9_y_6%)~
 OUTER_TEXT_SPRINT id1_area ~ID1006~
-OUTER_TEXT_SPRINT id1_pts ~{{490,400},{487,507},{419,427},{580,442},{564,415},{449,492}}~
+OUTER_SET id1_x1 = 490   OUTER_SET id1_y1 = 400
+OUTER_SET id1_x2 = 487   OUTER_SET id1_y2 = 507
+OUTER_SET id1_x3 = 419   OUTER_SET id1_y3 = 427
+OUTER_SET id1_x4 = 580   OUTER_SET id1_y4 = 442
+OUTER_SET id1_x5 = 564   OUTER_SET id1_y5 = 415
+OUTER_SET id1_x6 = 449   OUTER_SET id1_y6 = 492
 OUTER_TEXT_SPRINT id2_area ~IW1000~
-OUTER_TEXT_SPRINT id2_pts ~{{2414,897},{2321,926},{2383,931},{2383,867},{2351,894},{2330,851}}~
+OUTER_SET id2_x1 = 2414  OUTER_SET id2_y1 = 897
+OUTER_SET id2_x2 = 2321  OUTER_SET id2_y2 = 926
+OUTER_SET id2_x3 = 2383  OUTER_SET id2_y3 = 931
+OUTER_SET id2_x4 = 2383  OUTER_SET id2_y4 = 867
+OUTER_SET id2_x5 = 2351  OUTER_SET id2_y5 = 894
+OUTER_SET id2_x6 = 2330  OUTER_SET id2_y6 = 851
 
 ACTION_IF NOT FILE_EXISTS_IN_GAME ~%bg1_area%.ARE~ BEGIN
   FAIL ~Adventure Hub: could not find Candlekeep (%bg1_area%).~
@@ -51,8 +68,8 @@ END
 OUTER_TEXT_SPRINT bg1_ok ~True()~
 // Candlekeep Revisited plays its own opening when the party first reaches Candlekeep:
 // it moves everyone, fades to black and fades back in itself. While it is still to
-// come, stepping out to Candlekeep stays black on arrival, or the party is seen
-// arriving and then jumping (S9PORT.d, S9MIST.d).
+// come, the trip to Candlekeep stays black on arrival, or the party is seen
+// arriving and then jumping (S9GO1.baf).
 ACTION_IF FILE_EXISTS_IN_GAME ~C0CR#000.BCS~ BEGIN
   OUTER_TEXT_SPRINT cr_opening ~Global("C0CandleReClassStart","GLOBAL",0)~
 END ELSE BEGIN

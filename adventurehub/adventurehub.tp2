@@ -1,5 +1,5 @@
 // Adventure Hub: a tavern where quest givers send you on standalone adventures.
-// Filename prefix: S9. Installs on BG2EE with EET and needs EEex; plays as its own campaign.
+// Filename prefix: S9. Installs on BG2EE with EET.
 
 BACKUP ~weidu_external/backup/adventurehub~
 AUTHOR ~https://github.com/smeagolheart/Adventure-Hub/issues~
@@ -20,14 +20,12 @@ LANGUAGE ~English~ ~english~
 BEGIN @1 DESIGNATED 0
 SUBCOMPONENT @4
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
-REQUIRE_PREDICATE FILE_EXISTS ~EEex.dll~ @3
 OUTER_TEXT_SPRINT hub_map ~fai~
 INCLUDE ~adventurehub/hub/install.tpa~
 
 BEGIN @5 DESIGNATED 1
 SUBCOMPONENT @4
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
-REQUIRE_PREDICATE FILE_EXISTS ~EEex.dll~ @3
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~OH8000.ARE~ @6
 OUTER_TEXT_SPRINT hub_map ~bp2~
 INCLUDE ~adventurehub/hub/install.tpa~

@@ -1,0 +1,27 @@
+// Trip cutscene: moves the whole party to the inn (S9HUB1), at the end of the
+// opening (S9CUT01).
+// Every trip works the way EET's own transitions do (C#STCUT1, C#EBG122): Player1
+// runs the cutscene, sends each of the others with ActionOverride, then leaves itself,
+// and the cutscene carries on in the new area. Empty party slots are skipped. Started
+// with StartCutSceneMode() StartCutSceneEx("<name>",TRUE) from a dialogue or script.
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    FadeToColor([20.0],0)
+    Wait(1)
+    ActionOverride(Player2,LeaveAreaLUA("S9HUB1","",[%hub_x2%.%hub_y2%],S))
+    ActionOverride(Player3,LeaveAreaLUA("S9HUB1","",[%hub_x3%.%hub_y3%],S))
+    ActionOverride(Player4,LeaveAreaLUA("S9HUB1","",[%hub_x4%.%hub_y4%],S))
+    ActionOverride(Player5,LeaveAreaLUA("S9HUB1","",[%hub_x5%.%hub_y5%],S))
+    ActionOverride(Player6,LeaveAreaLUA("S9HUB1","",[%hub_x6%.%hub_y6%],S))
+    LeaveAreaLUAPanic("S9HUB1","",[%hub_x1%.%hub_y1%],S)
+    LeaveAreaLUA("S9HUB1","",[%hub_x1%.%hub_y1%],S)
+    MultiPlayerSync()
+    Wait(1)
+    MoveViewObject(Player1,INSTANT)
+    FadeFromColor([20.0],0)
+    EndCutSceneMode()
+END

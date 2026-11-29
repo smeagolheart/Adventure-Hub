@@ -107,9 +107,10 @@ The install log prints the destinations, for example
 
 Things most likely to need fixing:
 
-- To move the party by hand, type into the console (it takes Lua): `S9_Go(0)` for the
-  inn, `S9_Go(1)` Candlekeep, `S9_Go(2)` Easthaven, `S9_Go(3)` Targos. Lua errors go to
-  the game's log.
+- Each trip is a cutscene: `S9GO0` the inn, `S9GO1` Candlekeep, `S9GO2` Easthaven,
+  `S9GO3` Targos. Player1 sends the others with `ActionOverride(PlayerN,
+  LeaveAreaLUA(...))` and then leaves itself. If anyone is left behind, note who and
+  from where.
 - What each story sets up for a new game. The portal only moves the party (it does not
   switch campaigns), and a new game also runs start-of-game setup that arriving by portal
   may skip.

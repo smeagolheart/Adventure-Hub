@@ -29,13 +29,73 @@ THEN
     Continue()
 END
 
-// Arriving at the end of the opening: center on Player1 and fade back in.
+// The portal's Amn door (S9PORT.d sets S9_TO_AMN and fades out). First everyone in
+// the party is raised to a new SoA character's XP (%bg2_xp%, STARTARE's START_XP);
+// anyone with more keeps theirs. Then EET's own way from the end of BG1 straight to
+// SoA takes over, as its farewell talks start it: Irenicus' dungeon, the SoA intro.
+
 IF
-  Global("S9_FADE_IN","GLOBAL",1)
+  Global("S9_TO_AMN","GLOBAL",1)
+  XPLT(Player1,%bg2_xp%)
 THEN
   RESPONSE #100
-    SetGlobal("S9_FADE_IN","GLOBAL",0)
-    MoveViewObject(Player1,INSTANT)
-    FadeFromColor([15.0],0)
+    ChangeStat(Player1,XP,%bg2_xp%,SET)
     Continue()
+END
+
+IF
+  Global("S9_TO_AMN","GLOBAL",1)
+  XPLT(Player2,%bg2_xp%)
+THEN
+  RESPONSE #100
+    ChangeStat(Player2,XP,%bg2_xp%,SET)
+    Continue()
+END
+
+IF
+  Global("S9_TO_AMN","GLOBAL",1)
+  XPLT(Player3,%bg2_xp%)
+THEN
+  RESPONSE #100
+    ChangeStat(Player3,XP,%bg2_xp%,SET)
+    Continue()
+END
+
+IF
+  Global("S9_TO_AMN","GLOBAL",1)
+  XPLT(Player4,%bg2_xp%)
+THEN
+  RESPONSE #100
+    ChangeStat(Player4,XP,%bg2_xp%,SET)
+    Continue()
+END
+
+IF
+  Global("S9_TO_AMN","GLOBAL",1)
+  XPLT(Player5,%bg2_xp%)
+THEN
+  RESPONSE #100
+    ChangeStat(Player5,XP,%bg2_xp%,SET)
+    Continue()
+END
+
+IF
+  Global("S9_TO_AMN","GLOBAL",1)
+  XPLT(Player6,%bg2_xp%)
+THEN
+  RESPONSE #100
+    ChangeStat(Player6,XP,%bg2_xp%,SET)
+    Continue()
+END
+
+IF
+  Global("S9_TO_AMN","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_TO_AMN","GLOBAL",2)
+    SetGlobal("ENDOFBG1","GLOBAL",1)
+    SetGlobal("C#EBG1_DirectBG2Transition","GLOBAL",1)
+    ClearAllActions()
+    StartCutSceneMode()
+    StartCutSceneEx("c#ebg122",TRUE)
 END

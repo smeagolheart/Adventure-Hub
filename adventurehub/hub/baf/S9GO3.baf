@@ -1,0 +1,36 @@
+// Trip cutscene: moves the whole party to Targos, where IWD2 begins.
+// Every trip works the way EET's own transitions do (C#STCUT1, C#EBG122): Player1
+// runs the cutscene, sends each of the others with ActionOverride, then leaves itself,
+// and the cutscene carries on in the new area. Empty party slots are skipped. Started
+// with StartCutSceneMode() StartCutSceneEx("<name>",TRUE) from a dialogue or script.
+// The globals and master area are what IWD_EET_Integration sets for a new start
+// (IW0000.BCS) and its arrival cutscene (IWTO1000). Targos is also revealed on the
+// world map, which otherwise would not open there.
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    FadeToColor([20.0],0)
+    Wait(1)
+    Weather(NOWEATHER)
+    SetGlobal("PARTY_IN_ICEWIND_DALE","GLOBAL",1)
+    SetGlobal("IWD_CHAPTER","GLOBAL",-1)
+    SetGlobal("Iwd1WorldDays","GLOBAL",0)
+    SetGlobal("Iwd1CheckWorldDays","GLOBAL",0)
+    SetMasterArea("IW1000")
+    RevealAreaOnMap("IW1000")
+    ActionOverride(Player2,LeaveAreaLUA("%id2_area%","",[%id2_x2%.%id2_y2%],S))
+    ActionOverride(Player3,LeaveAreaLUA("%id2_area%","",[%id2_x3%.%id2_y3%],S))
+    ActionOverride(Player4,LeaveAreaLUA("%id2_area%","",[%id2_x4%.%id2_y4%],S))
+    ActionOverride(Player5,LeaveAreaLUA("%id2_area%","",[%id2_x5%.%id2_y5%],S))
+    ActionOverride(Player6,LeaveAreaLUA("%id2_area%","",[%id2_x6%.%id2_y6%],S))
+    LeaveAreaLUAPanic("%id2_area%","",[%id2_x1%.%id2_y1%],S)
+    LeaveAreaLUA("%id2_area%","",[%id2_x1%.%id2_y1%],S)
+    MultiPlayerSync()
+    Wait(1)
+    MoveViewObject(Player1,INSTANT)
+    FadeFromColor([20.0],0)
+    EndCutSceneMode()
+END

@@ -23,10 +23,10 @@ Milestone 2 (in progress): the three-way opening.
 
 - `S9NAJIM`: Najim, the djinni from the Black Pits (a copy of `OHBNAJIM`). He opens a portal.
 - `S9PORT`: the portal. Talking to it offers Candlekeep (BG1), Easthaven (IWD1) and
-  Targos (IWD2) and shows the view through it. Stepping through moves the party (the
-  portal's own dialogue does it, through `S9_Go` in `lua/M_S9HUB.lua`) to where
-  that story begins: outside Winthrop's inn, the Winter's
-  Cradle in Easthaven, or Targos.
+  Targos (IWD2) and shows the view through it. Stepping through starts a trip
+  cutscene (`hub/baf/S9GO1.baf` to `S9GO3.baf`) that moves the whole party, the way
+  EET's own transitions do, to where that story begins: outside Winthrop's inn, the
+  Winter's Cradle in Easthaven, or Targos. No EEex needed.
   It does not switch campaigns (`MoveToCampaign` moves the party to the campaign's own
   start by itself), and it skips IWD_EET_Integration's launcher areas.
 - Easthaven and Targos are offered only when their areas (`ID1006`, `IW1000`) exist,
@@ -57,9 +57,10 @@ to `setup-adventurehub` into the game folder, then run `setup-adventurehub`.
 adventurehub/
   adventurehub.tp2       installer
   lib/s9_area.tpa        area cloning and patching helpers
-  hub/areas.tpa          builds the three inn areas
+  hub/install.tpa        the install steps, shared by both versions of the inn
+  hub/areas.tpa          builds the inn areas (Friendly Arm or Black Pits II tavern)
   hub/people.tpa         Najim, the portal, and where each destination starts
-  hub/baf/               area scripts and cutscenes
+  hub/baf/               area scripts and cutscenes (S9GO*: the trips)
   hub/dlg/               dialogues
   tra/english/           all player-facing text
 docs/testing.md          how to test each milestone in game
