@@ -7,7 +7,7 @@ like everyone else, can part the mist and open a portal to the start of Baldur's
 or of either Icewind Dale campaign. The long-term aim is a toolbox that other
 adventures, including mod-added ones, can plug into.
 
-Filename prefix: `S9`.
+Filename prefix: `S9`. The plan, what is decided and what is open: [docs/design.md](docs/design.md).
 
 ## Status
 
