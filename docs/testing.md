@@ -69,11 +69,13 @@ The install log prints the destinations, for example
          living creature (BG2's ELMIND is a petrified statue; the copy clears that).
    - [ ] Talking to him: the greeting, "Who are you?" and "Where is this place?" lead to his
          offer, and only installed destinations are listed.
-   - [ ] Choosing one opens a portal at [911.555], beside him. To compare other portal
+   - [ ] Choosing one opens a portal at [812.557], with its own look per destination
+         (`S9PORT1` Candlekeep, `S9PORT2` Easthaven, `S9PORT3` Targos). To compare other
          looks, point at the floor and type `C:CreateCreature("BPORTAL2")` (or
-         `OHDPORTL`, `OHRSGATE`, `PORTAL`); put the favorite first in `hub/people.tpa`.
+         `BPORTAL1`, `OHDPORTL`, `OHRSGATE`, `PORTAL`); set them in `hub/people.tpa`.
+   - [ ] With two or more in the party, everyone goes through, not just Player1.
    - [ ] Talking to Elminster again offers "somewhere else", which closes the portal and
-         lets you choose again.
+         lets you choose again; the new portal leads to the new choice.
    - [ ] Clicking the portal shows what lies beyond; "Step through" fades out and the
          party arrives, view centered, at the right place: outside Winthrop's inn,
          inside the Winter's Cradle, or in Targos. It is daytime if it was day before,

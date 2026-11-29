@@ -34,7 +34,8 @@ THEN
     Wait(1)
     SetGlobal("S9_OPENING_DONE","GLOBAL",1)
     // The move itself is queued on each party member by M_S9HUB.lua, which also
-    // fades back in once Player1 arrives.
-    EEex_LuaAction("S9_MoveParty('S9HUB1',{{%hub_x%,%hub_y%}},1)")
+    // fades back in once Player1 arrives. It comes after EndCutSceneMode, which
+    // would drop it for everyone but Player1.
     EndCutSceneMode()
+    EEex_LuaAction("S9_MoveParty('S9HUB1',{{%hub_x%,%hub_y%}},1)")
 END

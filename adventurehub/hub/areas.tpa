@@ -39,8 +39,8 @@ COPY_EXISTING ~%hub_src%.ARE~ ~override~
   LPF S9_FIND_ACTOR STR_VAR cre = ~NESSIE~ RET elm_found = found elm_x = x elm_y = y END
   BUT_ONLY_IF_IT_CHANGES
 // The portal opens here, beside him.
-OUTER_SET port_x = 911
-OUTER_SET port_y = 555
+OUTER_SET port_x = 812
+OUTER_SET port_y = 557
 
 ACTION_IF NOT (door_found AND out_found AND hub_found AND yard_found AND elm_found) BEGIN
   FAIL ~Adventure Hub: could not read the Friendly Arm Inn layout (door %door_found%, exit %out_found%, inside %hub_found%, outside %yard_found%, Elminster's spot %elm_found%).~

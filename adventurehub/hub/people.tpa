@@ -34,17 +34,18 @@ ACTION_IF FILE_EXISTS_IN_GAME ~%id2_area%.ARE~ BEGIN OUTER_TEXT_SPRINT id2_ok ~T
 PRINT ~Adventure Hub: Candlekeep %bg1_area% (%bg1_ok%), Easthaven %id1_area% (%id1_ok%), Targos %id2_area% (%id2_ok%).~
 
 // Clear a creature's scripts and permanent states, and make it a neutral bystander
-// with a dialogue and a script name of its own.
+// with a dialogue and a script name (the same as the dialogue unless given).
 DEFINE_PATCH_FUNCTION S9_PREP_CRE
-  STR_VAR dialog = ""
+  STR_VAR dialog = "" name = ""
 BEGIN
+  PATCH_IF ~%name%~ STRING_EQUAL ~~ BEGIN TEXT_SPRINT name ~%dialog%~ END
   FOR (SET o = 0x248; o < 0x270; SET o = o + 8) BEGIN   // override, class, race, general, default scripts
     WRITE_LONG o 0
     WRITE_LONG (o + 4) 0
   END
   WRITE_LONG   0x20 0                        // no permanent states: BG2's ELMIND is a petrified statue (STATE_STONE_DEATH)
   WRITE_BYTE   0x270 128                     // EA: NEUTRAL
-  WRITE_ASCIIE 0x280 ~%dialog%~ #32          // script name (death variable)
+  WRITE_ASCIIE 0x280 ~%name%~ #32            // script name (death variable)
   WRITE_ASCIIE 0x2cc ~%dialog%~ #8           // dialogue
 END
 
@@ -54,22 +55,25 @@ COPY_EXISTING ~ELMIND.CRE~ ~override/S9ELMIN.CRE~
   SAY NAME2 @400
   LPF S9_PREP_CRE STR_VAR dialog = ~S9ELMIN~ END
 
-// The portal: the first of these that exists. Other looks in the game to try:
-// BPORTAL2 (Mysterious Portal), OHDPORTL (Glowing Portal), OHRSGATE (Shadow Portal),
-// PORTAL. Put the one you like first.
-OUTER_TEXT_SPRINT port_src ~~
-ACTION_FOR_EACH cre IN BPORTAL1 OHDPORTL PORTAL BEGIN
-  ACTION_IF (~%port_src%~ STRING_EQUAL ~~) AND (FILE_EXISTS_IN_GAME ~%cre%.CRE~) BEGIN
-    OUTER_TEXT_SPRINT port_src ~%cre%~
+// The portals, one per destination, so each can have its own look:
+//   S9PORT1 Candlekeep, S9PORT2 Easthaven, S9PORT3 Targos.
+// All three share the S9PORT dialogue, which shows the view for S9_PATH.
+// Portal creatures in the game to choose from (spawn one at the cursor with
+// C:CreateCreature("BPORTAL2") to see it): BPORTAL1 and BPORTAL2 (Mysterious Portal),
+// OHDPORTL (Glowing Portal), OHRSGATE (Shadow Portal), PORTAL.
+// A missing source falls back to BPORTAL1.
+ACTION_FOR_EACH pair IN ~1 BPORTAL1~ ~2 OHDPORTL~ ~3 BPORTAL2~ BEGIN
+  OUTER_PATCH_SAVE n   ~%pair%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
+  OUTER_PATCH_SAVE src ~%pair%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%src%.CRE~ BEGIN OUTER_TEXT_SPRINT src ~BPORTAL1~ END
+  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%src%.CRE~ BEGIN
+    FAIL ~Adventure Hub: found no portal creature to copy (%src%).~
   END
+  PRINT ~Adventure Hub: portal %n% is a copy of %src%.CRE.~
+  COPY_EXISTING ~%src%.CRE~ ~override/S9PORT%n%.CRE~
+    SAY NAME1 @410
+    SAY NAME2 @410
+    LPF S9_PREP_CRE STR_VAR dialog = ~S9PORT~ name = EVAL ~S9PORT%n%~ END
 END
-ACTION_IF ~%port_src%~ STRING_EQUAL ~~ BEGIN
-  FAIL ~Adventure Hub: found no portal creature to copy (BPORTAL1, OHDPORTL, PORTAL).~
-END
-PRINT ~Adventure Hub: the portal is a copy of %port_src%.CRE.~
-COPY_EXISTING ~%port_src%.CRE~ ~override/S9PORT.CRE~
-  SAY NAME1 @410
-  SAY NAME2 @410
-  LPF S9_PREP_CRE STR_VAR dialog = ~S9PORT~ END
 
 COMPILE EVALUATE_BUFFER ~adventurehub/hub/dlg~
