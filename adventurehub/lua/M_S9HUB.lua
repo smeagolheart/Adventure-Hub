@@ -21,6 +21,21 @@ function S9_Go(n)
 	if d then S9_MoveParty(d.area, d.pts) end
 end
 
+-- Raise each party member to at least xp experience (the start of a later campaign,
+-- as a new game there would begin). Anyone who already has more keeps it. The
+-- level-ups are left to the player, as with any XP. AddXPObject is an instant action.
+function S9_RaiseXP(xp)
+	for p = 0, 5 do
+		local pc = EEex_Sprite_GetInPortrait(p)
+		if pc then
+			local have = EEex_Sprite_GetStat(pc, 44)   -- STATS.IDS 44: XP
+			if have < xp then
+				EEex_Action_ExecuteResponseStringOnAIBaseInstantly('AddXPObject(Myself,' .. (xp - have) .. ')', pc)
+			end
+		end
+	end
+end
+
 -- Move the whole party into an area. pts lists where each party member lands, Player1
 -- first, as {{x,y},{x,y},...}; with fewer than six, the rest stand in a small block
 -- behind Player1.

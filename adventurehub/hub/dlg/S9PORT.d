@@ -7,7 +7,7 @@
 // as a plain number: the engine compiles these actions when they run and drops
 // braces), and fade back in as they go. Cutscene mode ends first because once the
 // party has left, the empty inn may stop running the portal's actions.
-// S9_DEPARTED records the last destination (1, 2 or 3).
+// S9_DEPARTED records the last destination (1, 2, 3, or 4 for Amn).
 // No MoveToCampaign: it moves the party to the campaign's own start by itself.
 // Weather(NOWEATHER) clears weather carried over from the hub (weather is global).
 // For Icewind Dale we set what IWD_EET_Integration sets for a new start
@@ -20,6 +20,7 @@ IF ~True()~ THEN BEGIN s9_ask
   IF ~%bg1_ok%~ THEN REPLY @521 GOTO s9_candlekeep
   IF ~%id1_ok%~ THEN REPLY @522 GOTO s9_easthaven
   IF ~%id2_ok%~ THEN REPLY @523 GOTO s9_targos
+  IF ~%bg2_ok%~ THEN REPLY @526 GOTO s9_amn
   IF ~~ THEN REPLY @604 EXIT
 END
 
@@ -70,5 +71,22 @@ IF ~~ THEN BEGIN s9_targos
     EndCutSceneMode()
     EEex_LuaAction("S9_Go(3)")
     FadeFromColor([20.0],0)~ EXIT
+  IF ~~ THEN REPLY @604 EXIT
+END
+
+// Shadows of Amn, the way EET goes there from the end of BG1 without SoD: the farewell
+// talks set these two globals and start C#EBG122 (see people.tpa). The party is raised
+// to SoA's starting XP first (S9_RaiseXP). EET's scripts move the party, fade and play
+// the movie; Irenicus takes the gear, as in any SoA start.
+IF ~~ THEN BEGIN s9_amn
+  SAY @607
+  IF ~~ THEN REPLY @603 DO ~SetGlobal("S9_DEPARTED","GLOBAL",4)
+    StartCutSceneMode() FadeToColor([20.0],0) Wait(1)
+    Weather(NOWEATHER)
+    EEex_LuaAction("S9_RaiseXP(%bg2_xp%)")
+    SetGlobal("ENDOFBG1","GLOBAL",1)
+    SetGlobal("C#EBG1_DirectBG2Transition","GLOBAL",1)
+    ClearAllActions()
+    StartCutSceneEx("c#ebg122",TRUE)~ EXIT
   IF ~~ THEN REPLY @604 EXIT
 END

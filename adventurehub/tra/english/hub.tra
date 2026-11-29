@@ -36,11 +36,13 @@
 @521 = ~Candlekeep, on the Sword Coast.~
 @522 = ~Easthaven, in Icewind Dale.~
 @523 = ~Targos, in the Ten Towns of Icewind Dale, too.~
+@526 = ~Amn, where the shadows are long.~
 
 // The portal: the view through it.
 @600 = ~The portal ripples. You see a great library fortress, and the smell of the sea fills the air.~
 @601 = ~The portal ripples. Ice and wind swirl as one and howl within the portal.~
 @602 = ~The portal ripples. Ice (and wind too) blasts out of the portal.~
+@607 = ~The portal ripples. Cold stone, a cage, and a voice that does not care if you scream. Whoever steps through wakes there, seasoned enough for what waits, and without their gear.~
 @603 = ~Step through.~
 @604 = ~Not yet.~
 

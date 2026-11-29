@@ -31,6 +31,10 @@ Milestone 2 (in progress): the three-way opening.
   start by itself), and it skips IWD_EET_Integration's launcher areas.
 - Easthaven and Targos are offered only when their areas (`ID1006`, `IW1000`) exist,
   which IWD_EET_Integration adds.
+- Amn (Shadows of Amn) uses EET's own way from the end of BG1 straight to SoA, skipping
+  SoD (`C#EBG122`, then `K#TELBGT`): Irenicus' dungeon, the SoA intro, the gear gone.
+  The party is first raised to a new SoA character's XP (`STARTARE.2DA` `START_XP`,
+  89000); anyone with more keeps theirs, and the level-ups are left to the player.
 - A new Baldur's Gate game starts in the hub (`hub/start.tpa` points BG1's start files at
   the yard). The mist asks: follow the lamps into the inn, or keep to the road and begin
   in Candlekeep as usual (where BG1's start files pointed before, other mods' changes

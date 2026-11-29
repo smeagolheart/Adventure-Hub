@@ -61,6 +61,26 @@ END
 ACTION_IF FILE_EXISTS_IN_GAME ~%id1_area%.ARE~ BEGIN OUTER_TEXT_SPRINT id1_ok ~True()~ END ELSE BEGIN OUTER_TEXT_SPRINT id1_ok ~False()~ END
 ACTION_IF FILE_EXISTS_IN_GAME ~%id2_area%.ARE~ BEGIN OUTER_TEXT_SPRINT id2_ok ~True()~ END ELSE BEGIN OUTER_TEXT_SPRINT id2_ok ~False()~ END
 
+// BG2: EET's own way from the end of BG1 straight to Shadows of Amn, skipping SoD
+// (the farewell talks at the end of BG1 start it): C#EBG122 moves the party to SoD's
+// last area, where K#TELBGT keeps BG1's plot items for later, plays the SoA intro
+// and moves to the SoA campaign (Irenicus' dungeon, AR0602). Before that the party is
+// raised to the XP a new SoA character starts with (STARTARE's START_XP), the way a
+// new BG2 game starts; anyone with more keeps theirs.
+OUTER_SET bg2_xp = 89000
+COPY_EXISTING - ~STARTARE.2DA~ ~override~
+  READ_2DA_ENTRIES_NOW s9_soa 2
+  FOR (r = 0; r < s9_soa; ++r) BEGIN
+    READ_2DA_ENTRY_FORMER s9_soa r 0 key
+    PATCH_IF ("%key%" STRING_EQUAL_CASE "START_XP") BEGIN READ_2DA_ENTRY_FORMER s9_soa r 1 bg2_xp END
+  END
+ACTION_IF FILE_EXISTS_IN_GAME ~C#EBG122.BCS~ AND FILE_EXISTS_IN_GAME ~K#TELBGT.CRE~ BEGIN
+  OUTER_TEXT_SPRINT bg2_ok ~True()~
+END ELSE BEGIN
+  OUTER_TEXT_SPRINT bg2_ok ~False()~
+END
+PRINT ~Adventure Hub: Shadows of Amn (%bg2_ok%), starting XP %bg2_xp%.~
+
 PRINT ~Adventure Hub: Candlekeep %bg1_area% %bg1_pts% (%bg1_ok%), Easthaven %id1_area% (%id1_ok%), Targos %id2_area% (%id2_ok%).~
 
 // Clear a creature's scripts and permanent states, and make it a neutral bystander

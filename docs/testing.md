@@ -95,6 +95,10 @@ The install log prints the destinations, for example
 3. After arriving, open the world map and check it belongs to that story.
    - [ ] Candlekeep: does the BG1 prologue start (Gorion, Imoen, Candlekeep Revisited's
          opening), or does it need a nudge?
+   - [ ] Amn: the party reaches at least 89000 XP (level-ups waiting), EET's transition
+         plays (SoA intro movie) and the party wakes in Irenicus' dungeon (AR0602).
+         Check the world map, the journal, and that Imoen and the others are where SoA
+         expects them.
    - [ ] Easthaven / Targos: does the start play as it does for a new IWD game (intro,
          chapter text)? The portal skips the integration's launcher areas (`ID0000`,
          `IW0000`).
