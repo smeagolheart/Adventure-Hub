@@ -1,4 +1,8 @@
-// Build the hub's three areas from the Friendly Arm Inn.
+// Build the hub's areas. The yard is always the Friendly Arm Inn's; the inside
+// depends on hub_map (set by adventurehub.tp2):
+//   fai  the Friendly Arm Inn's three floors, S9HUB1 to S9HUB3
+//   bp2  the tavern Black Pits II starts in (OH8000), one room, as S9HUB1 only
+// The Friendly Arm's floors:
 //   S9YARD  exterior, seen only in the opening cutscene (always night, fog, no exits)
 //   S9HUB1  inn ground floor, where play begins
 // Area names must be exactly six characters: the engine would not move the party
@@ -41,6 +45,23 @@ COPY_EXISTING ~%hub_src%.ARE~ ~override~
 // The portal opens here, beside him.
 OUTER_SET port_x = 812
 OUTER_SET port_y = 557
+// Where the party lands inside at the end of the opening (Player1 first; with one
+// point the others stand in a block behind Player1, see M_S9HUB.lua).
+OUTER_TEXT_SPRINT hub_pts ~{{%hub_x%,%hub_y%}}~
+
+// The Black Pits II tavern instead: a single room with no way out. The party lands
+// where Black Pits II itself places it (OHBCUT00); Elminster stands at the far end of
+// the room and the portal opens between him and the party. All checked against
+// OH8000's search map (walkable, with room around them).
+ACTION_IF ~%hub_map%~ STRING_EQUAL ~bp2~ BEGIN
+  OUTER_SET hub_x = 697
+  OUTER_SET hub_y = 458
+  OUTER_TEXT_SPRINT hub_pts ~{{697,458},{766,482},{592,533},{653,577},{701,596},{744,557}}~
+  OUTER_SET elm_x = 1000
+  OUTER_SET elm_y = 480
+  OUTER_SET port_x = 900
+  OUTER_SET port_y = 440
+END
 
 ACTION_IF NOT (door_found AND out_found AND hub_found AND yard_found AND elm_found) BEGIN
   FAIL ~Adventure Hub: could not read the Friendly Arm Inn layout (door %door_found%, exit %out_found%, inside %hub_found%, outside %yard_found%, Elminster's spot %elm_found%).~
@@ -48,12 +69,18 @@ END
 
 // The opening cutscene (S9CUT01) has its own route through the yard; see its notes.
 
-PRINT ~Adventure Hub: inn door at [%door_x%.%door_y%], outside [%yard_x%.%yard_y%], inside [%hub_x%.%hub_y%], Elminster [%elm_x%.%elm_y%], portal [%port_x%.%port_y%].~
+PRINT ~Adventure Hub (%hub_map%): inn door at [%door_x%.%door_y%], outside [%yard_x%.%yard_y%], inside [%hub_x%.%hub_y%], Elminster [%elm_x%.%elm_y%], portal [%port_x%.%port_y%].~
 
 LAF S9_CLONE_AREA STR_VAR source = EVAL ~%yard_src%~ target = ~S9YARD~ END
-LAF S9_CLONE_AREA STR_VAR source = EVAL ~%hub_src%~  target = ~S9HUB1~  END
-LAF S9_CLONE_AREA STR_VAR source = EVAL ~%up_src%~   target = ~S9HUB2~ END
-LAF S9_CLONE_AREA STR_VAR source = EVAL ~%top_src%~  target = ~S9HUB3~ END
+ACTION_IF ~%hub_map%~ STRING_EQUAL ~bp2~ BEGIN
+  LAF S9_CLONE_AREA STR_VAR source = ~OH8000~ target = ~S9HUB1~ END
+  OUTER_TEXT_SPRINT hub_areas ~S9HUB1~
+END ELSE BEGIN
+  LAF S9_CLONE_AREA STR_VAR source = EVAL ~%hub_src%~  target = ~S9HUB1~  END
+  LAF S9_CLONE_AREA STR_VAR source = EVAL ~%up_src%~   target = ~S9HUB2~ END
+  LAF S9_CLONE_AREA STR_VAR source = EVAL ~%top_src%~  target = ~S9HUB3~ END
+  OUTER_TEXT_SPRINT hub_areas ~S9HUB1 S9HUB2 S9HUB3~
+END
 
 OUTER_SET door_text = RESOLVE_STR_REF (@200)
 
@@ -89,35 +116,39 @@ APPEND ~mastarea.2da~ ~S9YARD value~
 APPEND ~fogarea.2da~ ~S9YARD               0.80                 120                  190                  175                  165                  200                  190                  185                  60~
   UNLESS ~^S9YARD~
 
-// Ground floor: the stairs lead to our upper floor; the front door goes nowhere.
-COPY_EXISTING ~S9HUB1.ARE~ ~override~
-  LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%up_src%~ new_dest = ~S9HUB2~ END
-  LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
-  // Some of the mist seeps in: the ground floor gets fog too, thinner than outside
-  // (fogarea row below). The hub never clears the weather on the way in, only on the
-  // way out (Weather(NOWEATHER) in S9PORT.d), so the yard's fog follows the party in.
-  WRITE_SHORT 0x48 (THIS BOR 0x4)    // weather enabled
-  WRITE_SHORT 0x4a 0                 // no rain
-  WRITE_SHORT 0x4c 0                 // no snow
-  WRITE_SHORT 0x4e 100               // fog chance (EE only)
-  WRITE_SHORT 0x50 0                 // no lightning
-APPEND ~fogarea.2da~ ~S9HUB1               0.25                 100                  190                  175                  165                  200                  190                  185                  60~
-  UNLESS ~^S9HUB1~
+// The Black Pits II tavern: its one trigger region (OHBSUZA's) goes. It has no doors
+// or exits to deal with.
+ACTION_IF ~%hub_map%~ STRING_EQUAL ~bp2~ BEGIN
+  COPY_EXISTING ~S9HUB1.ARE~ ~override~
+    WRITE_SHORT 0x5a 0               // no regions
+END ELSE BEGIN
+  // Ground floor: the stairs lead to our upper floor; the front door goes nowhere.
+  COPY_EXISTING ~S9HUB1.ARE~ ~override~
+    LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%up_src%~ new_dest = ~S9HUB2~ END
+    LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
 
-// Upper floor: the stairs lead down to our ground floor and up to our top floor.
-COPY_EXISTING ~S9HUB2.ARE~ ~override~
-  LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%hub_src%~ new_dest = ~S9HUB1~ END
-  LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%top_src%~ new_dest = ~S9HUB3~ END
-  LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
+  // Upper floor: the stairs lead down to our ground floor and up to our top floor.
+  COPY_EXISTING ~S9HUB2.ARE~ ~override~
+    LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%hub_src%~ new_dest = ~S9HUB1~ END
+    LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%top_src%~ new_dest = ~S9HUB3~ END
+    LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
 
-// Top floor: the stairs lead back down to our upper floor.
-COPY_EXISTING ~S9HUB3.ARE~ ~override~
-  LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%up_src%~ new_dest = ~S9HUB2~ END
-  LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
+  // Top floor: the stairs lead back down to our upper floor.
+  COPY_EXISTING ~S9HUB3.ARE~ ~override~
+    LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%up_src%~ new_dest = ~S9HUB2~ END
+    LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
+END
 
 // No music and no tavern chatter anywhere in the hub: the inn is mostly empty, and the
 // Friendly Arm's jolly tune would play on into the next area.
-ACTION_FOR_EACH area IN S9YARD S9HUB1 S9HUB2 S9HUB3 BEGIN
-  COPY_EXISTING ~%area%.ARE~ ~override~
+COPY_EXISTING ~S9YARD.ARE~ ~override~
+  LPF S9_NO_MUSIC END
+ACTION_IF ~%hub_map%~ STRING_EQUAL ~bp2~ BEGIN
+  COPY_EXISTING ~S9HUB1.ARE~ ~override~
     LPF S9_NO_MUSIC END
+END ELSE BEGIN
+  ACTION_FOR_EACH area IN S9HUB1 S9HUB2 S9HUB3 BEGIN
+    COPY_EXISTING ~%area%.ARE~ ~override~
+      LPF S9_NO_MUSIC END
+  END
 END

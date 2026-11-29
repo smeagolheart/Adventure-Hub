@@ -13,16 +13,21 @@ LANGUAGE ~English~ ~english~
   ~adventurehub/tra/english/setup.tra~
   ~adventurehub/tra/english/hub.tra~
 
-// Component 0: the hub itself (inn, opening cutscene, Elminster and his portal).
+// The hub itself (inn, opening cutscene, Elminster and his portal). Two versions of
+// the inn's inside; install one. Both share the same yard and opening outside.
+//   0  the Friendly Arm Inn's three floors
+//   1  the tavern from Black Pits II (OH8000): one room
 BEGIN @1 DESIGNATED 0
+SUBCOMPONENT @4
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS ~EEex.dll~ @3
+OUTER_TEXT_SPRINT hub_map ~fai~
+INCLUDE ~adventurehub/hub/install.tpa~
 
-INCLUDE ~adventurehub/hub/areas.tpa~
-INCLUDE ~adventurehub/hub/people.tpa~
-INCLUDE ~adventurehub/hub/start.tpa~
-// The .baf files use %yard_x%, %hub_x%, %elm_x%, %bg1_area% etc. worked out above.
-COMPILE EVALUATE_BUFFER ~adventurehub/hub/baf~
-
-// Lua helpers (party moves), loaded by the game at startup.
-COPY ~adventurehub/lua/M_S9HUB.lua~ ~override/M_S9HUB.lua~ EVALUATE_BUFFER   // fills in S9_Dest
+BEGIN @5 DESIGNATED 1
+SUBCOMPONENT @4
+REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~EEex.dll~ @3
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~OH8000.ARE~ @6
+OUTER_TEXT_SPRINT hub_map ~bp2~
+INCLUDE ~adventurehub/hub/install.tpa~

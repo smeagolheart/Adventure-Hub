@@ -1,0 +1,10 @@
+// Installs the hub. adventurehub.tp2 sets hub_map first: fai or bp2 (see areas.tpa).
+
+INCLUDE ~adventurehub/hub/areas.tpa~
+INCLUDE ~adventurehub/hub/people.tpa~
+INCLUDE ~adventurehub/hub/start.tpa~
+// The .baf files use %yard_x%, %hub_x%, %elm_x%, %bg1_area% etc. worked out above.
+COMPILE EVALUATE_BUFFER ~adventurehub/hub/baf~
+
+// Lua helpers (party moves), loaded by the game at startup.
+COPY ~adventurehub/lua/M_S9HUB.lua~ ~override/M_S9HUB.lua~ EVALUATE_BUFFER   // fills in S9_Dest

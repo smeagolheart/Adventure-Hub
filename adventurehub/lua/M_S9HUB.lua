@@ -5,7 +5,7 @@
 -- Where each trip lands: the area and each party member's point, Player1 first.
 --   0 the inn (the end of the opening), 1 Candlekeep, 2 Easthaven, 3 Targos.
 S9_Dest = {
-	[0] = { area = "S9HUB1", pts = { {%hub_x%,%hub_y%} } },
+	[0] = { area = "S9HUB1", pts = %hub_pts% },
 	[1] = { area = "%bg1_area%", pts = %bg1_pts% },
 	[2] = { area = "%id1_area%", pts = %id1_pts% },
 	[3] = { area = "%id2_area%", pts = %id2_pts% },

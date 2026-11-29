@@ -1,5 +1,6 @@
-// Inn ground floor. Elminster arrives with the first guests and waits where
-// Nessie used to stand ([%elm_x%.%elm_y%], worked out by areas.tpa).
+// Inn ground floor (or the Black Pits II tavern). Elminster arrives with the first
+// guests and waits at [%elm_x%.%elm_y%] (worked out by areas.tpa: Nessie's spot in
+// the Friendly Arm).
 // The whole floor is revealed on the first visit: there is no fog of war in the inn.
 
 IF
