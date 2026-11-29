@@ -5,7 +5,9 @@
 //
 // Pieces, the way IWD_EET_Integration adds its IWD campaigns:
 //   S9STARTA.2DA, S9STARTP.2DA  start point and party positions (from BG1's)
-//   CAMPAIGN.2DA                an S9HUB row (BG1's, with our start files, no intro movie)
+//   CAMPAIGN.2DA                an S9HUB row (BG1's, with our start files, and DAYNITE,
+//                               the short day-to-night clip, as its intro: the game
+//                               crashed at Venture forth with no movie, "*")
 //   M_K#TBL.LUA (EET)           an entry in startCampaignData, and its title and text
 //                               in eetStrings
 //   BGEE.LUA                    const.START_CAMPAIGN_S9HUB (its place in startCampaignData)
@@ -40,7 +42,7 @@ OUTER_PATCH_SAVE s9_row ~%bg1_row%~ BEGIN
   REPLACE_TEXTUALLY ~^BG1~ ~S9HUB~
   REPLACE_TEXTUALLY ~[ %TAB%]BGSTARTA[ %TAB%]~ ~ S9STARTA ~
   REPLACE_TEXTUALLY ~[ %TAB%]BGSTARTP[ %TAB%]~ ~ S9STARTP ~
-  REPLACE_TEXTUALLY ~[ %TAB%]BGINTRO[ %TAB%]~ ~ * ~
+  REPLACE_TEXTUALLY ~[ %TAB%]BGINTRO[ %TAB%]~ ~ DAYNITE ~
 END
 COPY_EXISTING ~campaign.2da~ ~override~
   PATCH_IF (INDEX_BUFFER (~^S9HUB[ %TAB%]~) < 0) BEGIN
