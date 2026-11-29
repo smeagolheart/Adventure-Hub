@@ -1,0 +1,42 @@
+// The Nameless One, an easter egg in the tavern (component 1). Strings @1000 and up.
+
+// Greetings
+@1000 = ~Hm. Have we met? If we have, I've forgotten, and if we haven't, I'll forget soon enough.~
+@1001 = ~Back again? Good. That makes one of us who remembers.~
+@1002 = ~You again. Last time we met, you killed me. No hard feelings. I've died of worse. I've died of better, too.~
+@1003 = ~Anything else? Ask quickly, while I still remember the question.~
+
+// Player replies
+@1010 = ~Who are you?~
+@1011 = ~How do you lose a name?~
+@1012 = ~What happened to you? You're covered in scars.~
+@1013 = ~Those tattoos... what do they say?~
+@1014 = ~How did you get here?~
+@1015 = ~Do you have any enemies?~
+@1016 = ~You can't die?~
+@1017 = ~Is that a curse or a blessing?~
+@1018 = ~I'm a child of a dead god. Any advice?~
+@1019 = ~Ever met a talking skull?~
+@1020 = ~Farewell.~
+@1021 = ~Let me ask you something else.~
+
+// Answers
+@1030 = ~That's the question, isn't it? I've lost my name. Misplaced it somewhere between my last death and this one. If you find one lying about, scarred and slightly used, it's probably mine.~
+@1031 = ~Carelessly, and over and over. Every time I die, I wake up a little emptier. My memory has more holes than a Sigil cutpurse's alibi.~
+@1032 = ~Each scar is a story. Most of them end the same way: badly, and with me getting back up. I'd tell you all of them, but we'd be here until one of us died. Probably me. Possibly several times.~
+@1033 = ~Notes to myself. When your memory won't stay put, you keep the journal somewhere you can't lose it. Mostly they say who not to trust. It's a long list. I'm on it.~
+@1034 = ~Through a portal. Sigil has doors to everywhere, and I have a gift for finding the ones that lead somewhere worse. So: here, wherever here is. It could be worse. It could be Baator.~
+@1035 = ~Mortal ones? Plenty. The trouble is they keep dying of old age, while I keep dying of everything else.~
+@1036 = ~Oh, I can die. I'm very good at it. I've had a lot of practice. It's staying dead I can't manage. A grave inconvenience, really.~
+@1037 = ~Ask me after the next time. I'll have a fresh perspective. Or no perspective at all. It varies.~
+@1038 = ~From one walking corpse to another? Death is less final than people think, and that's not the comfort it sounds like. Whatever you're running from will remember you even when you've forgotten it. Choose carefully. My choices have a way of waiting for me.~
+@1039 = ~Morte? Floating skull, mouth bigger than his brain, never stops talking? If you see him, tell him I've moved on. He'll laugh. He laughs at everything about me, especially my funerals.~
+@1040 = ~Farewell. If we meet again and I don't know you, don't take it personally. I don't know me, either.~
+
+// Quips when he gets back up
+@1050 = ~*cough* That's another one. I'd keep count, but I'd only forget the number.~
+@1051 = ~Ow. Dying is a minor setback. Dying repeatedly is a major annoyance.~
+@1052 = ~Was that meant to be fatal? Better people have tried for longer. They're dead now. I'm not.~
+
+// His name.
+@1100 = ~The Nameless One~

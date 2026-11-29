@@ -1,0 +1,44 @@
+// The Nameless One easter egg NPC - can't die, doesn't hold a grudge
+
+// "Killed": drop, lie there a while, heal and get back up with a quip
+IF
+  HPPercentLT(Myself,25)
+  !GlobalTimerNotExpired("S9TNOUp","LOCALS")
+THEN
+  RESPONSE #34
+    ClearAllActions()
+    ChangeEnemyAlly(Myself,NEUTRAL)
+    SetGlobalTimer("S9TNOUp","LOCALS",12)
+    IncrementGlobal("S9TNODeaths","LOCALS",1)
+    SetGlobal("S9TNOSore","LOCALS",1)
+    PlayDead(90)
+    ApplySpellRES("SPPR607",Myself)
+    DisplayStringHead(Myself,@1050)
+  RESPONSE #33
+    ClearAllActions()
+    ChangeEnemyAlly(Myself,NEUTRAL)
+    SetGlobalTimer("S9TNOUp","LOCALS",12)
+    IncrementGlobal("S9TNODeaths","LOCALS",1)
+    SetGlobal("S9TNOSore","LOCALS",1)
+    PlayDead(90)
+    ApplySpellRES("SPPR607",Myself)
+    DisplayStringHead(Myself,@1051)
+  RESPONSE #33
+    ClearAllActions()
+    ChangeEnemyAlly(Myself,NEUTRAL)
+    SetGlobalTimer("S9TNOUp","LOCALS",12)
+    IncrementGlobal("S9TNODeaths","LOCALS",1)
+    SetGlobal("S9TNOSore","LOCALS",1)
+    PlayDead(90)
+    ApplySpellRES("SPPR607",Myself)
+    DisplayStringHead(Myself,@1052)
+END
+
+// Never fight back: if attacked, calm down again
+IF
+  Allegiance(Myself,ENEMY)
+THEN
+  RESPONSE #100
+    ClearAllActions()
+    ChangeEnemyAlly(Myself,NEUTRAL)
+END

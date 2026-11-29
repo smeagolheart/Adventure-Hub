@@ -1,8 +1,9 @@
 # Testing
 
 Nothing here has been run in a real game yet. Milestone 2 was test-installed with WeiDU
-246 into a scratch folder holding copies of EET's own files (the Friendly Arm Inn
-areas, CAMPAIGN.2DA and the start files, every IDS and 2DA, OHBNAJIM.CRE, BPORTAL1.CRE, 7F39.INI),
+246 into a scratch folder holding copies of EET's own files (the Friendly Arm Inn's
+yard, the Black Pits II tavern OH8000, CAMPAIGN.2DA and the start files, every IDS
+and 2DA, OHBNAJIM.CRE, BPORTAL1.CRE, 7F39.INI, NOOBER.CRE),
 so every script and dialogue compiled against the real IDS files. It installed
 cleanly with and without the IWD campaigns present.
 
@@ -10,7 +11,7 @@ Before testing weather or fog:
 
 - Turn weather on in the game's graphics options, and turn fog on. A7's Hidden
   Gameplay Options adds an "Enable Fog" switch.
-- Use a save that has never visited `S9YARD`, `S9HUB1`, `S9HUB2` or `S9HUB3`. A save keeps its own
+- Use a save that has never visited `S9YARD` or `S9HUB1`. A save keeps its own
   copy of every area it has visited, so after a reinstall an old save still shows the
   old version.
 - Start the opening by going to the yard (`C:MoveToArea("S9YARD")`), not with
@@ -21,8 +22,8 @@ Before testing weather or fog:
 ## Milestone 1: the inn and the opening
 
 1. Install component 0 on a BG2EE + EET game.
-2. The install log prints the points it read from the Friendly Arm Inn, for example
-   `inn door at [x.y], outside [x.y], inside [x.y]`. Note them.
+2. The install log prints where the party lands inside and where Najim and the
+   portal stand, for example `inside [697.458], Najim [641.313], portal [717.308]`.
 3. Start or load any game, open the console (enable `Debug Mode=1` in `Baldur.lua`,
    then Ctrl+Space) and run:
 
@@ -39,23 +40,18 @@ Before testing weather or fog:
          walks in from the left straight away, with the narration over Player1's head.
    - [ ] At the foot of the walkway Player1 stops, looks back left, then leads everyone
          up to the door; nobody gets stuck. The whole walk stays on screen.
-   - [ ] The screen fades, and the whole party ends up inside `S9HUB1`, view centered,
-         with no original inn characters.
-   - [ ] The stairs go to `S9HUB2` and back.
-   - [ ] Clicking the front door shows the mist message and does not leave.
-   - [ ] The inn's containers are empty on all three floors.
-   - [ ] Each floor's map is fully revealed on arrival.
-   - [ ] The stairs go ground floor -> upper -> top and back, never to the real
-         Friendly Arm Inn.
+   - [ ] The screen fades, and the whole party ends up inside the tavern (`S9HUB1`),
+         view centered, with none of Black Pits II's own characters.
+   - [ ] The tavern's way out shows the mist message and does not leave.
+   - [ ] The tavern's map is fully revealed on arrival.
 
 Things most likely to need fixing:
 
 - The fog: the yard relies on its own fog chance and its `fogarea.2da` row. Do not use
   `DayNight()` or `Weather()` for the look: `DayNight()` moves the game clock forward
   (fatigue, night in the next area) and `Weather()` is global (the fog follows the party).
-- The area names. `S9_BG1_AREA` assumes EET renamed `AR2300`/`AR2301`/`AR2302` to
-  `BG2300`/`BG2301`/`BG2302`. If the install fails to find them, look up the Friendly Arm
-  Inn's names in Near Infinity.
+- The yard's name. `S9_BG1_AREA` assumes EET renamed `AR2300` to `BG2300`. If the
+  install fails to find it, look up the Friendly Arm Inn's exterior in Near Infinity.
 - The opening's route: its points are set in `hub/baf/S9CUT01.baf` (checked against the
   yard's search map). If someone gets stuck, note where.
 
@@ -77,10 +73,9 @@ The install log prints the destinations, for example
 
 1. Go to the yard as above and let the opening play, or `C:MoveToArea("S9HUB1")`.
 2. Check:
-   - [ ] Najim stands where Nessie used to on the Friendly Arm's ground floor, or by
-         the back wall of the Black Pits II tavern ([641.313]), and moves normally.
+   - [ ] Najim stands by the back wall of the tavern ([641.313]) and moves normally.
    - [ ] Clicking or talking to the portal makes no sound.
-   - [ ] Black Pits II tavern: the way out (around [1059.738]) shows the mist's words.
+   - [ ] The tavern's way out (around [1059.738]) shows the mist's words.
    - [ ] Talking to him: the greeting, "Who are you?" and "Where is this place?" lead to his
          offer to open a portal. "Open it" opens one at [812.557].
    - [ ] Talking to the portal asks where to go, listing only installed destinations.
@@ -126,14 +121,13 @@ driven by EET's Lua campaign table, so the mod must also add a campaign record t
 and the art for its button. Research notes:
 https://www.gibberlings3.net/forums/topic/28824-adding-new-campaigns/
 
-## Component 2: the Nameless One
+## Component 1: the Nameless One
 
-Install NamelessOneAnim (both components) first, then the tavern (0 or 1), then
-component 2. The install log prints where he stands.
+Install the tavern (component 0), then component 1. The install log prints his
+animation number.
 
-- [ ] He is in the tavern on the first visit: across the room from Najim
-      (Black Pits II tavern [1060.560]; Friendly Arm, where Surrey stood).
+- [ ] He is in the tavern on the first visit, across the room from Najim ([1060.560]),
+      and looks and walks like himself (PST sprites, animation `S9_NAMELESS_ONE`).
 - [ ] Najim offers "Who's that over there?" (from the greeting, both questions, and
-      once the portal is open), and only with component 2 installed.
-- [ ] His own dialogue and his get-back-up script work as in NamelessOneAnim.
-
+      once the portal is open), and only with component 1 installed.
+- [ ] His dialogue works; "killed", he lies there a while and gets up with a quip.

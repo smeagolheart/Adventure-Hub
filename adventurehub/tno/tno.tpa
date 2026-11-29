@@ -1,0 +1,96 @@
+// The Nameless One in the tavern, an easter egg (component 1). Planescape: Torment's
+// hero, made for the hub (from the NamelessOneAnim work): his own animation, a
+// creature that can't be killed for long, his dialogue and his get-back-up script.
+// Najim's "Who's that over there?" is in S9NAJIM.d and shows once he is here
+// (S9_TNO_SPAWNED).
+
+// His animation: PST's sprites redrawn in Icewind Dale's layout ([resref][seq].BAM
+// with directions 0-4, [resref][seq]E.BAM with 5-7), so animation type E000
+// (monster_icewind; PST's own type F000 only works in PST). Only the bare-fisted set
+// (NOFB) is used: the animation never changes with what he holds. It goes under the
+// first E000-range number that no INI and no ANIMATE.IDS entry uses.
+COPY ~adventurehub/tno/anim~ ~override~
+
+OUTER_SET tno_anim = 0
+OUTER_FOR (i = 0xE000; i <= 0xEFFF AND tno_anim = 0; ++i) BEGIN
+  LAF S9_HEX4 INT_VAR value = i RET hex END
+  OUTER_SET in_ids = 0
+  COPY_EXISTING - ~ANIMATE.IDS~ ~override~
+    SET pos = INDEX_BUFFER (CASE_INSENSITIVE EVALUATE_REGEXP ~^0x%hex%[ %TAB%]~)
+    PATCH_IF pos >= 0 BEGIN SET in_ids = 1 END
+  ACTION_IF (in_ids = 0 AND NOT FILE_EXISTS_IN_GAME ~%hex%.INI~) BEGIN
+    OUTER_SET tno_anim = i
+    OUTER_TEXT_SPRINT tno_anim_hex ~%hex%~
+  END
+END
+ACTION_IF tno_anim = 0 BEGIN FAIL ~Adventure Hub: found no free animation number for the Nameless One.~ END
+
+<<<<<<<< .../adventurehub-inlined/s9tno.ini
+[general]
+animation_type=e000
+move_scale=9
+ellipse=16
+color_blood=47
+color_chunks=0
+sound_freq=5
+personal_space=3
+cast_frame=4
+walk_sound=WAL_01
+
+[monster_icewind]
+detected_by_infravision=1
+resref=NOFB
+>>>>>>>>
+COPY ~.../adventurehub-inlined/s9tno.ini~ ~override/%tno_anim_hex%.INI~
+APPEND ~ANIMATE.IDS~ ~0x%tno_anim_hex% S9_NAMELESS_ONE~
+PRINT ~Adventure Hub: the Nameless One's animation is 0x%tno_anim_hex%.~
+
+// His dialogue and his script: he can be "killed", lies there a while, then gets up
+// with a quip and no grudge.
+COMPILE ~adventurehub/tno/S9TNO.d~
+        ~adventurehub/tno/S9TNO.baf~
+
+// The creature, built on Noober (BG1) or Minsc for a complete body to start from.
+OUTER_TEXT_SPRINT base_cre ~~
+ACTION_IF FILE_EXISTS_IN_GAME ~NOOBER.CRE~ BEGIN
+  OUTER_TEXT_SPRINT base_cre ~NOOBER.CRE~
+END ELSE ACTION_IF FILE_EXISTS_IN_GAME ~MINSC.CRE~ BEGIN
+  OUTER_TEXT_SPRINT base_cre ~MINSC.CRE~
+END ELSE BEGIN
+  FAIL ~Adventure Hub: could not find a creature (NOOBER.CRE or MINSC.CRE) to build the Nameless One from.~
+END
+
+COPY_EXISTING ~%base_cre%~ ~override/S9TNO.CRE~
+  SAY NAME1 @1100
+  SAY NAME2 @1100
+  WRITE_LONG  0x28 tno_anim
+  WRITE_SHORT 0x24 100               // current HP
+  WRITE_SHORT 0x26 100               // max HP
+  WRITE_BYTE  0x270 128              // NEUTRAL
+  WRITE_ASCII 0x248 ~S9TNO~ #8       // override script
+  WRITE_ASCII 0x250 ~~ #8            // class script
+  WRITE_ASCII 0x258 ~~ #8            // race script
+  WRITE_ASCII 0x260 ~~ #8            // general script
+  WRITE_ASCII 0x268 ~~ #8            // default script
+  WRITE_ASCII 0x280 ~S9TNO~ #32      // death variable
+  WRITE_ASCII 0x2cc ~S9TNO~ #8       // dialog
+  WRITE_BYTE  0x23f 20               // morale: max
+  WRITE_BYTE  0x240 0                // morale break: never flees
+  // Can't die: HP never drops below 1 ...
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 208 target = 1 timing = 9 parameter1 = 1 END
+  // ... and immune to effects that kill or remove him outright:
+  // 13 kill, 55 slay, 134 petrification, 209 power word kill, 211 imprisonment,
+  // 216 level drain, 238 disintegrate, 24 panic, 106 morale break changes;
+  // mind control: 5 charm/domination, 3 berserk, 76 feeblemind, 128 confusion,
+  // 241 control creature
+  PATCH_FOR_EACH op IN 13 55 134 209 211 216 238 24 106 5 3 76 128 241 BEGIN
+    LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = op END
+  END
+  BUT_ONLY
+
+// He stands on the far side of the tavern from Najim, checked against OH8000's
+// search map (walkable, with room around him), and turns up with everyone else the
+// first time the party is in the tavern.
+OUTER_SET tno_x = 1060
+OUTER_SET tno_y = 560
+EXTEND_BOTTOM ~S9HUB1.BCS~ ~adventurehub/tno/S9TNOHUB.baf~ EVALUATE_BUFFER

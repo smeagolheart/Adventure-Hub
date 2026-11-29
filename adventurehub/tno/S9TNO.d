@@ -1,0 +1,107 @@
+// The Nameless One easter egg NPC
+
+BEGIN S9TNO
+
+// Just got back up after being "killed"
+IF ~Global("S9TNOSore","LOCALS",1)~ THEN BEGIN tno_killed
+  SAY @1002
+  IF ~~ THEN DO ~SetGlobal("S9TNOSore","LOCALS",0)~ GOTO tno_more
+END
+
+IF ~NumTimesTalkedTo(0)~ THEN BEGIN tno_hello
+  SAY @1000
+  ++ @1010 + tno_who
+  ++ @1012 + tno_scars
+  ++ @1013 + tno_tattoos
+  ++ @1014 + tno_how
+  ++ @1015 + tno_enemies
+  ++ @1016 + tno_cantdie
+  ++ @1018 + tno_bhaal
+  ++ @1019 + tno_morte
+  ++ @1020 + tno_bye
+END
+
+IF ~NumTimesTalkedToGT(0)~ THEN BEGIN tno_back
+  SAY @1001
+  ++ @1010 + tno_who
+  ++ @1012 + tno_scars
+  ++ @1013 + tno_tattoos
+  ++ @1014 + tno_how
+  ++ @1015 + tno_enemies
+  ++ @1016 + tno_cantdie
+  ++ @1018 + tno_bhaal
+  ++ @1019 + tno_morte
+  ++ @1020 + tno_bye
+END
+
+IF ~~ THEN BEGIN tno_more
+  SAY @1003
+  ++ @1010 + tno_who
+  ++ @1012 + tno_scars
+  ++ @1013 + tno_tattoos
+  ++ @1014 + tno_how
+  ++ @1015 + tno_enemies
+  ++ @1016 + tno_cantdie
+  ++ @1018 + tno_bhaal
+  ++ @1019 + tno_morte
+  ++ @1020 + tno_bye
+END
+
+IF ~~ THEN BEGIN tno_who
+  SAY @1030
+  ++ @1011 + tno_name
+  ++ @1021 + tno_more
+  ++ @1020 + tno_bye
+END
+
+IF ~~ THEN BEGIN tno_name
+  SAY @1031
+  IF ~~ THEN GOTO tno_more
+END
+
+IF ~~ THEN BEGIN tno_scars
+  SAY @1032
+  IF ~~ THEN GOTO tno_more
+END
+
+IF ~~ THEN BEGIN tno_tattoos
+  SAY @1033
+  IF ~~ THEN GOTO tno_more
+END
+
+IF ~~ THEN BEGIN tno_how
+  SAY @1034
+  IF ~~ THEN GOTO tno_more
+END
+
+IF ~~ THEN BEGIN tno_enemies
+  SAY @1035
+  IF ~~ THEN GOTO tno_more
+END
+
+IF ~~ THEN BEGIN tno_cantdie
+  SAY @1036
+  ++ @1017 + tno_curse
+  ++ @1021 + tno_more
+  ++ @1020 + tno_bye
+END
+
+IF ~~ THEN BEGIN tno_curse
+  SAY @1037
+  IF ~~ THEN GOTO tno_more
+END
+
+IF ~~ THEN BEGIN tno_bhaal
+  SAY @1038
+  IF ~~ THEN GOTO tno_more
+END
+
+IF ~~ THEN BEGIN tno_morte
+  SAY @1039
+  IF ~~ THEN GOTO tno_more
+END
+
+IF ~~ THEN BEGIN tno_bye
+  SAY @1040
+  IF ~~ THEN EXIT
+END

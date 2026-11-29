@@ -1,4 +1,4 @@
-// Added to the tavern's script (S9HUB1.BCS) by tno.tpa.
+// Added to the tavern's script (S9HUB1.BCS) by tno.tpa: the Nameless One arrives.
 IF
   Global("S9_TNO_SPAWNED","GLOBAL",0)
 THEN

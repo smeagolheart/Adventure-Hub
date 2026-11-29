@@ -1,4 +1,4 @@
-// Installs the hub. adventurehub.tp2 sets hub_map first: fai or bp2 (see areas.tpa).
+// Installs the hub (component 0).
 
 INCLUDE ~adventurehub/hub/areas.tpa~
 INCLUDE ~adventurehub/hub/people.tpa~

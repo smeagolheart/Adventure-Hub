@@ -14,9 +14,8 @@ Filename prefix: `S9`. The plan, what is decided and what is open: [docs/design.
 Milestone 1: the inn and the opening cutscene.
 
 - `S9YARD`: the Friendly Arm Inn's exterior, night and fog, used only in the opening cutscene.
-- `S9HUB1`, `S9HUB2` and `S9HUB3`: the inn's three floors, emptied of their original cast,
-  with empty containers and their maps revealed. The stairs only lead between them,
-  and the front door no longer leads outside.
+- `S9HUB1`: the tavern Black Pits II starts in (`OH8000`, part of BG2EE), one room,
+  emptied and revealed. Its way out only shows the mist.
 - `S9CUT01`: the cutscene that walks the party in out of the fog.
 
 Milestone 2 (in progress): the three-way opening.
@@ -42,6 +41,10 @@ Milestone 2 (in progress): the three-way opening.
 - The hub has no music or tavern chatter, and the yard is always night without touching
   the game clock.
 
+Optional component 1: the Nameless One (`S9TNO`), Planescape: Torment's hero, in the
+tavern as an easter egg: his own animation (PST's sprites in Icewind Dale's layout),
+his dialogue, and a body that won't stay dead. Najim can tell you about him.
+
 Not yet built: the separate campaign entry on the new-game screen (see
 `docs/testing.md`), the XP rules for each path, more people in the inn, and the
 adventure registry.
@@ -57,11 +60,12 @@ to `setup-adventurehub` into the game folder, then run `setup-adventurehub`.
 adventurehub/
   adventurehub.tp2       installer
   lib/s9_area.tpa        area cloning and patching helpers
-  hub/install.tpa        the install steps, shared by both versions of the inn
-  hub/areas.tpa          builds the inn areas (Friendly Arm or Black Pits II tavern)
+  hub/install.tpa        the install steps for component 0
+  hub/areas.tpa          builds the yard and the tavern
   hub/people.tpa         Najim, the portal, and where each destination starts
   hub/baf/               area scripts and cutscenes (S9GO*: the trips)
   hub/dlg/               dialogues
+  tno/                   component 1: the Nameless One (animation, creature, dialogue)
   tra/english/           all player-facing text
 docs/testing.md          how to test each milestone in game
 ```

@@ -1,6 +1,5 @@
-// Inn ground floor (or the Black Pits II tavern). Najim arrives with the first
-// guests and waits at [%najim_x%.%najim_y%] (worked out by areas.tpa: Nessie's spot in
-// the Friendly Arm).
+// The tavern (a copy of Black Pits II's). Najim arrives with the first guests and
+// waits by the back wall at [%najim_x%.%najim_y%] (areas.tpa).
 // The whole floor is revealed on the first visit: there is no fog of war in the inn.
 
 IF

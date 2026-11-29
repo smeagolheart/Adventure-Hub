@@ -1,96 +1,38 @@
-// Build the hub's areas. The yard is always the Friendly Arm Inn's; the inside
-// depends on hub_map (set by adventurehub.tp2):
-//   fai  the Friendly Arm Inn's three floors, S9HUB1 to S9HUB3
-//   bp2  the tavern Black Pits II starts in (OH8000), one room, as S9HUB1 only
-// The Friendly Arm's floors:
-//   S9YARD  exterior, seen only in the opening cutscene (always night, fog, no exits)
-//   S9HUB1  inn ground floor, where play begins
+// Build the hub's two areas:
+//   S9YARD  outside: a copy of the Friendly Arm Inn's exterior, seen only in the
+//           opening cutscene (always night, fog, no exits). A stand-in until the hub
+//           has an outdoor area of its own.
+//   S9HUB1  inside: a copy of the tavern Black Pits II starts in (OH8000), one room
+//           with no way out, where play begins. It ships with BG2EE.
 // Area names must be exactly six characters: the engine would not move the party
 // into a five-character S9HUB.
-//   S9HUB2  inn upper floor
-//   S9HUB3  inn top floor
-// Names below are BGEE's; S9_BG1_AREA finds EET's renamed versions.
 
-LAF S9_BG1_AREA STR_VAR area = ~AR2300~ RET yard_src = resref END
-LAF S9_BG1_AREA STR_VAR area = ~AR2301~ RET hub_src  = resref END
-LAF S9_BG1_AREA STR_VAR area = ~AR2302~ RET up_src   = resref END
-LAF S9_BG1_AREA STR_VAR area = ~AR2303~ RET top_src  = resref END
+LAF S9_BG1_AREA STR_VAR area = ~AR2300~ RET yard_src = resref END   // BGEE name; EET's found too
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~OH8000.ARE~ BEGIN
+  FAIL ~Adventure Hub: could not find the Black Pits II tavern (OH8000).~
+END
 
-// Read the original layout before changing anything (nothing is written here).
-// door_*  : centre of the inn door, outside (where the party walks to)
-// yard_*  : where you arrive outside when leaving the inn (cutscene start point)
-// hub_*   : where you arrive inside when entering the inn (where play begins)
-COPY_EXISTING ~%yard_src%.ARE~ ~override~
-  LPF S9_FIND_TRAVEL STR_VAR dest_area = EVAL ~%hub_src%~
-    RET door_found = found door_x = x door_y = y door_entrance = entrance END
-  BUT_ONLY_IF_IT_CHANGES
-
-COPY_EXISTING ~%hub_src%.ARE~ ~override~
-  LPF S9_FIND_TRAVEL STR_VAR dest_area = EVAL ~%yard_src%~
-    RET out_found = found out_entrance = entrance END
-  LPF S9_FIND_ENTRANCE STR_VAR name = EVAL ~%door_entrance%~
-    RET hub_found = found hub_x = x hub_y = y END
-  BUT_ONLY_IF_IT_CHANGES
-
-COPY_EXISTING ~%yard_src%.ARE~ ~override~
-  LPF S9_FIND_ENTRANCE STR_VAR name = EVAL ~%out_entrance%~
-    RET yard_found = found yard_x = x yard_y = y END
-  BUT_ONLY_IF_IT_CHANGES
-
-// Where our people stand. Najim takes Nessie's place (a spot where the original
-// inn had someone standing, so it is walkable).
-COPY_EXISTING ~%hub_src%.ARE~ ~override~
-  LPF S9_FIND_ACTOR STR_VAR cre = ~NESSIE~ RET najim_found = found najim_x = x najim_y = y END
-  BUT_ONLY_IF_IT_CHANGES
-// The portal opens here, beside him.
-OUTER_SET port_x = 812
-OUTER_SET port_y = 557
-// Where the party lands inside at the end of the opening, Player1 first (S9GO0):
-// Player1 at the inn's own arrival point, the others in a small block around it.
-OUTER_SET hub_x1 = hub_x        OUTER_SET hub_y1 = hub_y
-OUTER_SET hub_x2 = hub_x + 40   OUTER_SET hub_y2 = hub_y + 15
-OUTER_SET hub_x3 = hub_x - 40   OUTER_SET hub_y3 = hub_y + 15
-OUTER_SET hub_x4 = hub_x        OUTER_SET hub_y4 = hub_y + 40
-OUTER_SET hub_x5 = hub_x + 40   OUTER_SET hub_y5 = hub_y + 55
-OUTER_SET hub_x6 = hub_x - 40   OUTER_SET hub_y6 = hub_y + 55
-
-// The Black Pits II tavern instead: a single room with no way out. The party lands
-// where Black Pits II itself places it (OHBCUT00); Najim stands by the back wall and
-// the portal opens beside him. All checked against OH8000's search map (walkable,
+// Inside, where things stand. All checked against OH8000's search map (walkable,
 // with room around them).
-ACTION_IF ~%hub_map%~ STRING_EQUAL ~bp2~ BEGIN
-  OUTER_SET hub_x = 697
-  OUTER_SET hub_y = 458
-  OUTER_SET hub_x1 = 697   OUTER_SET hub_y1 = 458
-  OUTER_SET hub_x2 = 766   OUTER_SET hub_y2 = 482
-  OUTER_SET hub_x3 = 592   OUTER_SET hub_y3 = 533
-  OUTER_SET hub_x4 = 653   OUTER_SET hub_y4 = 577
-  OUTER_SET hub_x5 = 701   OUTER_SET hub_y5 = 596
-  OUTER_SET hub_x6 = 744   OUTER_SET hub_y6 = 557
-  OUTER_SET najim_x = 641
-  OUTER_SET najim_y = 313
-  OUTER_SET port_x = 717
-  OUTER_SET port_y = 308
-END
+//   hub_*   the party arrives where Black Pits II itself places it (OHBCUT00),
+//           Player1 first (S9GO0)
+//   najim_* Najim, by the back wall
+//   port_*  the portal he opens, beside him
+OUTER_SET hub_x = 697   OUTER_SET hub_y = 458
+OUTER_SET hub_x1 = 697   OUTER_SET hub_y1 = 458
+OUTER_SET hub_x2 = 766   OUTER_SET hub_y2 = 482
+OUTER_SET hub_x3 = 592   OUTER_SET hub_y3 = 533
+OUTER_SET hub_x4 = 653   OUTER_SET hub_y4 = 577
+OUTER_SET hub_x5 = 701   OUTER_SET hub_y5 = 596
+OUTER_SET hub_x6 = 744   OUTER_SET hub_y6 = 557
+OUTER_SET najim_x = 641  OUTER_SET najim_y = 313
+OUTER_SET port_x = 717   OUTER_SET port_y = 308
 
-ACTION_IF NOT (door_found AND out_found AND hub_found AND yard_found AND najim_found) BEGIN
-  FAIL ~Adventure Hub: could not read the Friendly Arm Inn layout (door %door_found%, exit %out_found%, inside %hub_found%, outside %yard_found%, Najim's spot %najim_found%).~
-END
+PRINT ~Adventure Hub: inside [%hub_x%.%hub_y%], Najim [%najim_x%.%najim_y%], portal [%port_x%.%port_y%].~
 
 // The opening cutscene (S9CUT01) has its own route through the yard; see its notes.
-
-PRINT ~Adventure Hub (%hub_map%): inn door at [%door_x%.%door_y%], outside [%yard_x%.%yard_y%], inside [%hub_x%.%hub_y%], Najim [%najim_x%.%najim_y%], portal [%port_x%.%port_y%].~
-
 LAF S9_CLONE_AREA STR_VAR source = EVAL ~%yard_src%~ target = ~S9YARD~ END
-ACTION_IF ~%hub_map%~ STRING_EQUAL ~bp2~ BEGIN
-  LAF S9_CLONE_AREA STR_VAR source = ~OH8000~ target = ~S9HUB1~ END
-  OUTER_TEXT_SPRINT hub_areas ~S9HUB1~
-END ELSE BEGIN
-  LAF S9_CLONE_AREA STR_VAR source = EVAL ~%hub_src%~  target = ~S9HUB1~  END
-  LAF S9_CLONE_AREA STR_VAR source = EVAL ~%up_src%~   target = ~S9HUB2~ END
-  LAF S9_CLONE_AREA STR_VAR source = EVAL ~%top_src%~  target = ~S9HUB3~ END
-  OUTER_TEXT_SPRINT hub_areas ~S9HUB1 S9HUB2 S9HUB3~
-END
+LAF S9_CLONE_AREA STR_VAR source = ~OH8000~ target = ~S9HUB1~ END
 
 OUTER_SET door_text = RESOLVE_STR_REF (@200)
 
@@ -126,50 +68,25 @@ APPEND ~mastarea.2da~ ~S9YARD value~
 APPEND ~fogarea.2da~ ~S9YARD               0.80                 120                  190                  175                  165                  200                  190                  185                  60~
   UNLESS ~^S9YARD~
 
-// The Black Pits II tavern: its one region is the way out (around [1059.738]), which
-// only says a magical force keeps you in. It stays, with the mist's words instead,
-// and without its script (OHBSUZA, part of Black Pits II's own story).
-ACTION_IF ~%hub_map%~ STRING_EQUAL ~bp2~ BEGIN
-  COPY_EXISTING ~S9HUB1.ARE~ ~override~
-    READ_LONG  0x5c reg_off
-    READ_SHORT 0x5a reg_cnt
-    FOR (i = 0; i < reg_cnt; ++i) BEGIN
-      SET r = reg_off + i * 0xc4
-      READ_SHORT (r + 0x20) type
-      PATCH_IF type = 1 BEGIN              // info point
-        WRITE_LONG (r + 0x64) door_text
-        WRITE_LONG (r + 0x7c) 0            // no script
-        WRITE_LONG (r + 0x80) 0
-      END
+// The tavern's one region is the way out (around [1059.738]), which only says a
+// magical force keeps you in. It stays, with the mist's words instead, and without
+// its script (OHBSUZA, part of Black Pits II's own story).
+COPY_EXISTING ~S9HUB1.ARE~ ~override~
+  READ_LONG  0x5c reg_off
+  READ_SHORT 0x5a reg_cnt
+  FOR (i = 0; i < reg_cnt; ++i) BEGIN
+    SET r = reg_off + i * 0xc4
+    READ_SHORT (r + 0x20) type
+    PATCH_IF type = 1 BEGIN              // info point
+      WRITE_LONG (r + 0x64) door_text
+      WRITE_LONG (r + 0x7c) 0            // no script
+      WRITE_LONG (r + 0x80) 0
     END
-END ELSE BEGIN
-  // Ground floor: the stairs lead to our upper floor; the front door goes nowhere.
-  COPY_EXISTING ~S9HUB1.ARE~ ~override~
-    LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%up_src%~ new_dest = ~S9HUB2~ END
-    LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
-
-  // Upper floor: the stairs lead down to our ground floor and up to our top floor.
-  COPY_EXISTING ~S9HUB2.ARE~ ~override~
-    LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%hub_src%~ new_dest = ~S9HUB1~ END
-    LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%top_src%~ new_dest = ~S9HUB3~ END
-    LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
-
-  // Top floor: the stairs lead back down to our upper floor.
-  COPY_EXISTING ~S9HUB3.ARE~ ~override~
-    LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%up_src%~ new_dest = ~S9HUB2~ END
-    LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
-END
-
-// No music and no tavern chatter anywhere in the hub: the inn is mostly empty, and the
-// Friendly Arm's jolly tune would play on into the next area.
-COPY_EXISTING ~S9YARD.ARE~ ~override~
-  LPF S9_NO_MUSIC END
-ACTION_IF ~%hub_map%~ STRING_EQUAL ~bp2~ BEGIN
-  COPY_EXISTING ~S9HUB1.ARE~ ~override~
-    LPF S9_NO_MUSIC END
-END ELSE BEGIN
-  ACTION_FOR_EACH area IN S9HUB1 S9HUB2 S9HUB3 BEGIN
-    COPY_EXISTING ~%area%.ARE~ ~override~
-      LPF S9_NO_MUSIC END
   END
+
+// No music and no background chatter in the hub: the Friendly Arm's jolly tune and
+// the tavern's crowd would play on into the next area.
+ACTION_FOR_EACH area IN S9YARD S9HUB1 BEGIN
+  COPY_EXISTING ~%area%.ARE~ ~override~
+    LPF S9_NO_MUSIC END
 END

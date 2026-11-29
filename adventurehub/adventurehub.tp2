@@ -12,27 +12,15 @@ END
 LANGUAGE ~English~ ~english~
   ~adventurehub/tra/english/setup.tra~
   ~adventurehub/tra/english/hub.tra~
+  ~adventurehub/tra/english/tno.tra~
 
-// The hub itself (inn, opening cutscene, Najim and his portal). Two versions of
-// the inn's inside; install one. Both share the same yard and opening outside.
-//   0  the Friendly Arm Inn's three floors
-//   1  the tavern from Black Pits II (OH8000): one room
+// Component 0: the hub itself (the yard and the opening, the tavern, Najim and his
+// portal).
 BEGIN @1 DESIGNATED 0
-SUBCOMPONENT @4
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
-OUTER_TEXT_SPRINT hub_map ~fai~
 INCLUDE ~adventurehub/hub/install.tpa~
 
-BEGIN @5 DESIGNATED 1
-SUBCOMPONENT @4
-REQUIRE_PREDICATE GAME_IS ~eet~ @2
-REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~OH8000.ARE~ @6
-OUTER_TEXT_SPRINT hub_map ~bp2~
-INCLUDE ~adventurehub/hub/install.tpa~
-
-// The Nameless One in the tavern: an optional easter egg. Needs the hub (either
-// version) and the S9TNO creature from the NamelessOneAnim mod (its component 1).
-BEGIN @7 DESIGNATED 2
-REQUIRE_PREDICATE (MOD_IS_INSTALLED ~adventurehub.tp2~ ~0~ OR MOD_IS_INSTALLED ~adventurehub.tp2~ ~1~) @8
-REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~S9TNO.CRE~ @9
-INCLUDE ~adventurehub/hub/tno.tpa~
+// Component 1: the Nameless One in the tavern, an optional easter egg.
+BEGIN @7 DESIGNATED 1
+REQUIRE_COMPONENT ~adventurehub.tp2~ ~0~ @8
+INCLUDE ~adventurehub/tno/tno.tpa~
