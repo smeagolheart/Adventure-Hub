@@ -1,9 +1,17 @@
 // Opening cutscene: the party comes in out of the fog.
-// It moves the party with JumpToPoint, so it only works when started in S9YARD:
-// started from the console anywhere else, it plays in that area instead.
-// Started by the S9YARD area script when the party first arrives in the yard.
-// %yard_x% etc. are filled in at install time from the Friendly Arm Inn layout:
-//   yard = just outside the inn door, step = a few steps toward it, hub = inside.
+// Started by the S9YARD area script when the party first arrives in the yard. It moves
+// the party with JumpToPoint, so it only works when started in S9YARD.
+//
+// The party starts in the courtyard below the inn's walkway and walks in from the left.
+// At the foot of the walkway Player1 stops and looks back left, into the fog the road
+// vanished into, then leads everyone up the walkway to the door. The narration shows
+// during the walk. The camera stays put: the whole route fits on one screen.
+// The points are for S9YARD, our copy of the Friendly Arm Inn's yard, and were checked
+// against its search map (all walkable). Player1 first, then Player2 to Player6:
+//   start  (3120,2410) (3070,2395) (3070,2440) (3020,2410) (3020,2455) (2970,2425)
+//   pause  (3340,2395) (3290,2380) (3290,2425) (3240,2395) (3240,2440) (3190,2410)
+//   door   (3443,1938) (3420,1975) (3430,2020) (3400,2010) (3390,2050) (3435,2045)
+// ActionOverride on empty party slots does nothing, so all six are listed.
 
 IF
   True()
@@ -11,26 +19,41 @@ THEN
   RESPONSE #100
     CutSceneId(Player1)
     FadeToColor([1.0],0)
-    ActionOverride(Player2,JumpToPoint([%yard_x%.%yard_y%]))
-    ActionOverride(Player3,JumpToPoint([%yard_x%.%yard_y%]))
-    ActionOverride(Player4,JumpToPoint([%yard_x%.%yard_y%]))
-    ActionOverride(Player5,JumpToPoint([%yard_x%.%yard_y%]))
-    ActionOverride(Player6,JumpToPoint([%yard_x%.%yard_y%]))
-    JumpToPoint([%yard_x%.%yard_y%])
-    MoveViewObject(Player1,INSTANT)
+    // Places, facing right (east), the way they are about to walk.
+    JumpToPoint([3120.2410])
+    ActionOverride(Player2,JumpToPoint([3070.2395]))
+    ActionOverride(Player3,JumpToPoint([3070.2440]))
+    ActionOverride(Player4,JumpToPoint([3020.2410]))
+    ActionOverride(Player5,JumpToPoint([3020.2455]))
+    ActionOverride(Player6,JumpToPoint([2970.2425]))
+    Face(E)
+    ActionOverride(Player2,Face(E))
+    ActionOverride(Player3,Face(E))
+    ActionOverride(Player4,Face(E))
+    ActionOverride(Player5,Face(E))
+    ActionOverride(Player6,Face(E))
+    MoveViewPoint([3260.2180],INSTANT)
     Wait(1)
     FadeFromColor([30.0],0)
-    Wait(1)
-    // The narration gets its full time on screen before the walk and the fade.
+    // In from the left, to the foot of the walkway; the narration shows on the way.
     DisplayStringHead(Player1,@300)
-    Wait(6)
-    ActionOverride(Player2,MoveToPoint([%step_x%.%step_y%]))
-    ActionOverride(Player3,MoveToPoint([%step_x%.%step_y%]))
-    ActionOverride(Player4,MoveToPoint([%step_x%.%step_y%]))
-    ActionOverride(Player5,MoveToPoint([%step_x%.%step_y%]))
-    ActionOverride(Player6,MoveToPoint([%step_x%.%step_y%]))
-    MoveViewPoint([%step_x%.%step_y%],SLOW)
-    MoveToPoint([%step_x%.%step_y%])
+    ActionOverride(Player2,MoveToPoint([3290.2380]))
+    ActionOverride(Player3,MoveToPoint([3290.2425]))
+    ActionOverride(Player4,MoveToPoint([3240.2395]))
+    ActionOverride(Player5,MoveToPoint([3240.2440]))
+    ActionOverride(Player6,MoveToPoint([3190.2410]))
+    MoveToPoint([3340.2395])
+    // A look back, into the fog.
+    Face(W)
+    Wait(2)
+    Face(NE)
+    // Up the walkway to the door.
+    ActionOverride(Player2,MoveToPoint([3420.1975]))
+    ActionOverride(Player3,MoveToPoint([3430.2020]))
+    ActionOverride(Player4,MoveToPoint([3400.2010]))
+    ActionOverride(Player5,MoveToPoint([3390.2050]))
+    ActionOverride(Player6,MoveToPoint([3435.2045]))
+    MoveToPoint([3443.1938])
     FadeToColor([20.0],0)
     Wait(1)
     SetGlobal("S9_OPENING_DONE","GLOBAL",1)

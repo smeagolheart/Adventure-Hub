@@ -35,9 +35,12 @@ Before testing weather or fog:
 
 4. Check:
    - [ ] The yard is dark and foggy.
-   - [ ] The party is placed just outside the inn door, with the camera on Player1.
-   - [ ] The narration line shows, the party takes a few steps toward the door, and the screen fades.
-   - [ ] The party ends up inside `S9HUB1` with no original inn characters.
+   - [ ] The party starts in the courtyard below the inn's walkway, facing right, and
+         walks in from the left straight away, with the narration over Player1's head.
+   - [ ] At the foot of the walkway Player1 stops, looks back left, then leads everyone
+         up to the door; nobody gets stuck. The whole walk stays on screen.
+   - [ ] The screen fades, and the whole party ends up inside `S9HUB1`, view centered,
+         with no original inn characters.
    - [ ] The stairs go to `S9HUB2` and back.
    - [ ] Clicking the front door shows the mist message and does not leave.
    - [ ] The inn's containers are empty on all three floors.
@@ -53,9 +56,8 @@ Things most likely to need fixing:
 - The area names. `S9_BG1_AREA` assumes EET renamed `AR2300`/`AR2301`/`AR2302` to
   `BG2300`/`BG2301`/`BG2302`. If the install fails to find them, look up the Friendly Arm
   Inn's names in Near Infinity.
-- The start point: the party starts at the yard entrance the inn's front exit uses and
-  walks at most 60 pixels toward the door. If it starts in the wrong place, send the
-  `Adventure Hub: inn door at ...` line from `setup-adventurehub.debug`.
+- The opening's route: its points are set in `hub/baf/S9CUT01.baf` (checked against the
+  yard's search map). If someone gets stuck, note where.
 
 ## Milestone 2: Elminster and the portal
 
