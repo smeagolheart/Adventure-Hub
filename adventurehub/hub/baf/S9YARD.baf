@@ -15,14 +15,3 @@ THEN
     StartCutScene("S9CUT01")
 END
 
-// The end of the opening: into the inn. Done by the area, not by a party member, so
-// the move can clear each party member's action list first (M_S9HUB.lua). It comes
-// after the cutscene has ended: ending cutscene mode drops what is queued on party members.
-IF
-  Global("S9_OPENING_DONE","GLOBAL",1)
-  Global("S9_INTO_INN","GLOBAL",0)
-THEN
-  RESPONSE #100
-    SetGlobal("S9_INTO_INN","GLOBAL",1)
-    EEex_LuaAction("S9_MoveParty('S9HUB1',{{%hub_x%,%hub_y%}},1)")
-END

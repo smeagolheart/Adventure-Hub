@@ -20,9 +20,10 @@ THEN
     MoveViewObject(Player1,INSTANT)
     Wait(1)
     FadeFromColor([30.0],0)
-    Wait(2)
+    Wait(1)
+    // The narration gets its full time on screen before the walk and the fade.
     DisplayStringHead(Player1,@300)
-    Wait(3)
+    Wait(6)
     ActionOverride(Player2,MoveToPoint([%step_x%.%step_y%]))
     ActionOverride(Player3,MoveToPoint([%step_x%.%step_y%]))
     ActionOverride(Player4,MoveToPoint([%step_x%.%step_y%]))
@@ -33,6 +34,9 @@ THEN
     FadeToColor([20.0],0)
     Wait(1)
     SetGlobal("S9_OPENING_DONE","GLOBAL",1)
-    // The yard's own script moves the party into the inn (see S9YARD.baf).
+    // The move is queued on each party member by M_S9HUB.lua, which also fades back
+    // in once Player1 arrives. It comes after EndCutSceneMode, which drops what is
+    // queued on party members.
     EndCutSceneMode()
+    EEex_LuaAction("S9_MoveParty('S9HUB1',{{%hub_x%,%hub_y%}},1)")
 END
