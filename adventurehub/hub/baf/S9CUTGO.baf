@@ -4,6 +4,7 @@
 // MoveToCampaign switches the save to that campaign's CAMPAIGN.2DA row (world script,
 // world map and the rest), the way EET moves from BG1 to SoD and from SoA to ToB.
 // The start points (%bg1_area% etc.) are read from each campaign's start file at install.
+// The move is queued on each party member by M_S9HUB.lua, which fades back in on arrival.
 
 IF
   Global("S9_PATH","GLOBAL",1)
@@ -14,15 +15,7 @@ THEN
     Wait(1)
     SetGlobal("S9_DEPARTED","GLOBAL",1)
     MoveToCampaign("BG1")
-    ActionOverride(Player2,LeaveAreaLUAPanic("%bg1_area%","",[%bg1_x%.%bg1_y%],S))
-    ActionOverride(Player3,LeaveAreaLUAPanic("%bg1_area%","",[%bg1_x%.%bg1_y%],S))
-    ActionOverride(Player4,LeaveAreaLUAPanic("%bg1_area%","",[%bg1_x%.%bg1_y%],S))
-    ActionOverride(Player5,LeaveAreaLUAPanic("%bg1_area%","",[%bg1_x%.%bg1_y%],S))
-    ActionOverride(Player6,LeaveAreaLUAPanic("%bg1_area%","",[%bg1_x%.%bg1_y%],S))
-    LeaveAreaLUAPanic("%bg1_area%","",[%bg1_x%.%bg1_y%],S)
-    Wait(1)
-    MoveViewObject(Player1,INSTANT)
-    FadeFromColor([20.0],0)
+    EEex_LuaAction("S9_MoveParty('%bg1_area%',%bg1_x%,%bg1_y%,1)")
     EndCutSceneMode()
 END
 
@@ -35,15 +28,7 @@ THEN
     Wait(1)
     SetGlobal("S9_DEPARTED","GLOBAL",2)
     MoveToCampaign("ID1")
-    ActionOverride(Player2,LeaveAreaLUAPanic("%id1_area%","",[%id1_x%.%id1_y%],S))
-    ActionOverride(Player3,LeaveAreaLUAPanic("%id1_area%","",[%id1_x%.%id1_y%],S))
-    ActionOverride(Player4,LeaveAreaLUAPanic("%id1_area%","",[%id1_x%.%id1_y%],S))
-    ActionOverride(Player5,LeaveAreaLUAPanic("%id1_area%","",[%id1_x%.%id1_y%],S))
-    ActionOverride(Player6,LeaveAreaLUAPanic("%id1_area%","",[%id1_x%.%id1_y%],S))
-    LeaveAreaLUAPanic("%id1_area%","",[%id1_x%.%id1_y%],S)
-    Wait(1)
-    MoveViewObject(Player1,INSTANT)
-    FadeFromColor([20.0],0)
+    EEex_LuaAction("S9_MoveParty('%id1_area%',%id1_x%,%id1_y%,1)")
     EndCutSceneMode()
 END
 
@@ -56,14 +41,6 @@ THEN
     Wait(1)
     SetGlobal("S9_DEPARTED","GLOBAL",3)
     MoveToCampaign("ID2")
-    ActionOverride(Player2,LeaveAreaLUAPanic("%id2_area%","",[%id2_x%.%id2_y%],S))
-    ActionOverride(Player3,LeaveAreaLUAPanic("%id2_area%","",[%id2_x%.%id2_y%],S))
-    ActionOverride(Player4,LeaveAreaLUAPanic("%id2_area%","",[%id2_x%.%id2_y%],S))
-    ActionOverride(Player5,LeaveAreaLUAPanic("%id2_area%","",[%id2_x%.%id2_y%],S))
-    ActionOverride(Player6,LeaveAreaLUAPanic("%id2_area%","",[%id2_x%.%id2_y%],S))
-    LeaveAreaLUAPanic("%id2_area%","",[%id2_x%.%id2_y%],S)
-    Wait(1)
-    MoveViewObject(Player1,INSTANT)
-    FadeFromColor([20.0],0)
+    EEex_LuaAction("S9_MoveParty('%id2_area%',%id2_x%,%id2_y%,1)")
     EndCutSceneMode()
 END

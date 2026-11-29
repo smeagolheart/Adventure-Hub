@@ -1,5 +1,5 @@
 // Adventure Hub: a tavern where quest givers send you on standalone adventures.
-// Filename prefix: S9. Installs on BG2EE with EET; plays as its own campaign.
+// Filename prefix: S9. Installs on BG2EE with EET and needs EEex; plays as its own campaign.
 
 BACKUP ~weidu_external/backup/adventurehub~
 AUTHOR ~https://github.com/smeagolheart/Adventure-Hub/issues~
@@ -16,8 +16,12 @@ LANGUAGE ~English~ ~english~
 // Component 0: the hub itself (inn, opening cutscene, Elminster and his portal).
 BEGIN @1 DESIGNATED 0
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
+REQUIRE_PREDICATE FILE_EXISTS ~EEex.dll~ @3
 
 INCLUDE ~adventurehub/hub/areas.tpa~
 INCLUDE ~adventurehub/hub/people.tpa~
 // The .baf files use %yard_x%, %hub_x%, %elm_x%, %bg1_area% etc. worked out above.
 COMPILE EVALUATE_BUFFER ~adventurehub/hub/baf~
+
+// Lua helpers (party moves), loaded by the game at startup.
+COPY ~adventurehub/lua/M_S9HUB.lua~ ~override/M_S9HUB.lua~
