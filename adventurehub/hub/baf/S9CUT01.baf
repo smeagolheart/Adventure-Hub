@@ -34,10 +34,10 @@ THEN
     FadeToColor([20.0],0)
     Wait(1)
     SetGlobal("S9_OPENING_DONE","GLOBAL",1)
-    // Into the inn, the way ModronMaze moves a party: M_S9HUB.lua queues the move on
-    // each party member, and cutscene mode stays on for a moment while they leave
-    // (ending it drops moves still queued; that left Imoen outside). Player1's own
-    // move comes after the end of the cutscene. The inn's script fades back in.
+    // Into the inn: M_S9HUB.lua sends the others with ActionOverride (moves merely
+    // queued on them during a cutscene never run; that left Imoen outside) and queues
+    // Player1's own move, which runs after the end of the cutscene. The inn's script
+    // centers the view and fades back in.
     SetGlobal("S9_FADE_IN","GLOBAL",1)
     EEex_LuaAction("S9_Go(0)")
     Wait(1)
