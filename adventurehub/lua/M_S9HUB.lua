@@ -4,9 +4,10 @@
 -- pts lists where each party member lands, Player1 first, as {{x,y},{x,y},...}.
 -- With fewer than six points, the rest stand in a small block behind Player1.
 -- Each party member gets its own LeaveAreaLUA queued, the way ModronMaze's MZ_Return
--- does it: no ActionOverride, so empty party slots are skipped and nobody's action
--- queue is wiped (moving the party with ActionOverride from a cutscene left a solo
--- character standing in the yard).
+-- does it: no ActionOverride, so empty party slots are skipped. Anything already in a
+-- party member's action list is cleared first (ClearActions is an instant action), so
+-- a leftover move cannot run before or after ours. So call this from something that
+-- is not a party member (the portal, an area script), or it clears its own caller.
 -- Player1 then centers the view on its landing point before fading in, so the
 -- screen does not open on the area's top left corner.
 -- Called from scripts as
@@ -17,6 +18,7 @@ function S9_MoveParty(area, pts, fadeIn)
 	for p = 0, 5 do
 		local pc = EEex_Sprite_GetInPortrait(p)
 		if pc then
+			EEex_Action_ExecuteResponseStringOnAIBaseInstantly('ClearActions(Myself)', pc)
 			local pt = pts[p + 1] or { x0 + off[p + 1][1], y0 + off[p + 1][2] }
 			local act = string.format('LeaveAreaLUA("%s","",[%d.%d],S)', area, pt[1], pt[2])
 			if p == 0 and fadeIn == 1 then
