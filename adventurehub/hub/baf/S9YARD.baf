@@ -16,11 +16,10 @@ THEN
     // before anything happens; the mist now speaks over the black, a second later.
     // Both choices fade in themselves (S9CUT01, S9MIST.d).
     FadeToColor([0.0],0)
-    // Fog for the opening's walk. The yard's own fog is a roll (fog chance 100) and was
-    // sometimes thin or missing; starting it here gives it the mist's talk to build up
-    // (starting it during the opening reset it). Weather is global: every way out of
-    // the hub clears it (Weather(NOWEATHER) in S9PORT.d and S9MIST.d).
-    Weather(FOG)
+    // No Weather(FOG): the yard's own fog (fog chance 100, areas.tpa) is what shows.
+    // Starting fog by script made it worse: in the opening it wiped the fog already
+    // there, and here, at the start, no fog showed at all. Weather is global: every
+    // way out of the hub clears it (Weather(NOWEATHER) in S9PORT.d and S9MIST.d).
     MultiPlayerSync()
     Wait(1)
     CreateCreature("S9MIST",[3120.2410],S)
