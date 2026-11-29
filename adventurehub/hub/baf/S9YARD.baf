@@ -11,6 +11,13 @@ IF
 THEN
   RESPONSE #100
     SetGlobal("S9_OPENING_STARTED","GLOBAL",1)
+    // A new game left the screen black and stuck when the mist spoke on the very
+    // first tick. Real start areas (ID0000, TU0015) fade to black at once and wait
+    // before anything happens; the mist now speaks over the black, a second later.
+    // Both choices fade in themselves (S9CUT01, S9MIST.d).
+    FadeToColor([0.0],0)
+    MultiPlayerSync()
+    Wait(1)
     CreateCreature("S9MIST",[3120.2410],S)
     ActionOverride("S9MIST",StartDialogNoSet(Player1))
 END
