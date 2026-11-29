@@ -1,6 +1,8 @@
 // Build the hub's three areas from the Friendly Arm Inn.
 //   S9YARD  exterior, seen only in the opening cutscene (night, rain, no exits)
-//   S9HUB   inn ground floor, where play begins
+//   S9HUB1  inn ground floor, where play begins
+// Area names must be exactly six characters: the engine would not move the party
+// into a five-character S9HUB.
 //   S9HUB2  inn upper floor
 // Names below are BGEE's; S9_BG1_AREA finds EET's renamed versions.
 
@@ -61,7 +63,7 @@ END
 PRINT ~Adventure Hub: inn door at [%door_x%.%door_y%], outside [%yard_x%.%yard_y%], walk to [%step_x%.%step_y%], inside [%hub_x%.%hub_y%], Elminster [%elm_x%.%elm_y%], portal [%port_x%.%port_y%].~
 
 LAF S9_CLONE_AREA STR_VAR source = EVAL ~%yard_src%~ target = ~S9YARD~ END
-LAF S9_CLONE_AREA STR_VAR source = EVAL ~%hub_src%~  target = ~S9HUB~  END
+LAF S9_CLONE_AREA STR_VAR source = EVAL ~%hub_src%~  target = ~S9HUB1~  END
 LAF S9_CLONE_AREA STR_VAR source = EVAL ~%up_src%~   target = ~S9HUB2~ END
 
 OUTER_SET door_text = RESOLVE_STR_REF (@200)
@@ -83,11 +85,11 @@ APPEND ~fogarea.2da~ ~S9YARD               0.80                 120             
   UNLESS ~^S9YARD~
 
 // Ground floor: the stairs lead to our upper floor; the front door goes nowhere.
-COPY_EXISTING ~S9HUB.ARE~ ~override~
+COPY_EXISTING ~S9HUB1.ARE~ ~override~
   LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%up_src%~ new_dest = ~S9HUB2~ END
   LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
 
 // Upper floor: the stairs lead back to our ground floor.
 COPY_EXISTING ~S9HUB2.ARE~ ~override~
-  LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%hub_src%~ new_dest = ~S9HUB~ END
+  LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%hub_src%~ new_dest = ~S9HUB1~ END
   LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END

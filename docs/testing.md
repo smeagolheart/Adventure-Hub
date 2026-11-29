@@ -10,7 +10,7 @@ Before testing weather or fog:
 
 - Turn weather on in the game's graphics options, and turn fog on. A7's Hidden
   Gameplay Options adds an "Enable Fog" switch.
-- Use a save that has never visited `S9YARD`, `S9HUB` or `S9HUB2`. A save keeps its own
+- Use a save that has never visited `S9YARD`, `S9HUB1` or `S9HUB2`. A save keeps its own
   copy of every area it has visited, so after a reinstall an old save still shows the
   old version.
 - Start the opening by going to the yard (`C:MoveToArea("S9YARD")`), not with
@@ -37,7 +37,7 @@ Before testing weather or fog:
    - [ ] The yard is dark and foggy.
    - [ ] The party is placed just outside the inn door, with the camera on Player1.
    - [ ] The narration line shows, the party takes a few steps toward the door, and the screen fades.
-   - [ ] The party ends up inside `S9HUB` with no original inn characters.
+   - [ ] The party ends up inside `S9HUB1` with no original inn characters.
    - [ ] The stairs go to `S9HUB2` and back.
    - [ ] Clicking the front door shows the mist message and does not leave.
    - [ ] The inn's containers are empty, downstairs and up.
@@ -60,7 +60,7 @@ The install log prints where each destination starts, for example
 `Adventure Hub: Candlekeep BG2600 [1080.530] (True()), Easthaven ID0000 [320.320] (True()) ...`.
 `False()` means that campaign is not installed, and Elminster will not offer it.
 
-1. Go to the yard as above and let the opening play, or `C:MoveToArea("S9HUB")`.
+1. Go to the yard as above and let the opening play, or `C:MoveToArea("S9HUB1")`.
 2. Check:
    - [ ] Elminster stands where Nessie used to, on the ground floor.
    - [ ] Talking to him: the greeting, "Who are you?" and "Where is this place?" lead to his
