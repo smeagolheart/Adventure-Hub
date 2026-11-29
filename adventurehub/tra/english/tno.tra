@@ -23,30 +23,30 @@
 @1015 = ~Do you have any enemies?~
 @1016 = ~You can't die?~
 @1017 = ~Is that a curse or a blessing?~
-@1018 = ~I'm a child of a dead god. Any advice?~
+@1018 = ~Any advice?~
 @1019 = ~Ever met a talking skull?~
 @1020 = ~Farewell.~
 @1021 = ~Let me ask you something else.~
-@1022 = ~It says you've been through this before. Find Pharod, keep the journal, and don't tell anyone who you are.~
+@1022 = ~It says you've been through this before. Find someone named Pharod, if he's not already dead. Don't tell anyone who you are, and keep your journal.~
 @1023 = ~I can't make it out.~
 @1024 = ~Good luck finding Pharod.~
 @1025 = ~Why not leave through the djinni's portal?~
 
 // Answers
 @1030 = ~I wish I knew. I woke on a slab in a mortuary with no name and no memory of how I got there. If you hear of someone missing a name, scarred and slightly used, it's probably mine.~
-@1031 = ~I don't know. Whatever put me on that slab took my name with it, and everything else I knew besides. All I had when I woke was scars, and some writing on my back I can't read.~
+@1031 = ~I don't know. Whatever put me on that slab took my name with it, and everything else I knew besides. All I had when I woke was these scars.~
 @1032 = ~I don't know where most of them came from. Some of them look like they should have killed me. Maybe they did.~
-@1033 = ~Tattoos? On my back, mostly, where I can't see them. I've tried. You'd be surprised how long I've spent turning in circles. What do they say?~
+@1033 = ~Tattoos? I'm not sure what they mean. I think there's some on my back that I can't see.~
 @1034 = ~I was in Sigil, the City of Doors. Any doorway there can be a portal, if you carry the right key. I walked through one, and here I am. I still don't know what the key was.~
 @1035 = ~None that I remember. Which, I'm beginning to think, is the problem.~
 @1036 = ~I woke up on a mortuary slab, and I've got up off this floor more than once. Whatever is going on, dying doesn't seem to stick to me.~
 @1037 = ~Ask me when I know why it happens. Until then, I'll call it an inconvenience.~
-@1038 = ~I don't know much about gods, living or dead. But if your past keeps coming back for you, at least you know what it is. That's more than I've got.~
+@1038 = ~Look, I don't know much about gods, living or dead. But I do know that if your past keeps coming back for you, take heart. Death is less final than people think. I should know.~
 @1039 = ~A talking skull? Not that I can recall. Then again, I'm not the one to ask about what I can recall.~
 @1041 = ~Pharod... The name means nothing to me. The journal, at least, I already keep. Still, thank you. It's more than I knew a moment ago. It doesn't help me get out of here, though, does it?~
 @1042 = ~Thank you. If I ever find my way out of here, he's the first one I'll look for. Whoever he is.~
-@1043 = ~Find Pharod, keep the journal, tell no one. I remember. Funny thing, memory: I'd have sworn I had more of it.~
-@1044 = ~I tried. I stepped into it and stepped out over there, by the bar. Najim says it only opens onto the paths of those who came here with somewhere to go. I seem to be the exception. I usually am.~
+@1043 = ~Find Pharod, keep the journal, tell no one. Got it. I hope whoever wrote that wasn't lying. And if lose my memory, I'll have to rely on another stranger to read my back to me again.~
+@1044 = ~I tried. Najim made a portal, I stepped into it and stepped out over there, by the bar. It doesn't seem to work for me.~
 @1040 = ~Farewell. If we meet again, remind me of your name. I'm not good with names. Including my own.~
 
 // Quips when he gets back up
