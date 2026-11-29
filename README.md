@@ -21,10 +21,11 @@ Milestone 1: the inn and the opening cutscene.
 
 Milestone 2 (in progress): the three-way opening.
 
-- `S9ELMIN`: Elminster, waiting on the ground floor. He offers Candlekeep (BG1),
-  Easthaven (IWD1) and Targos (IWD2), and opens a portal to the one you choose.
-- `S9PORT`: the portal. Stepping through runs `S9CUTGO`, which moves the party to where
-  that story begins: outside Winthrop's inn, the Winter's Cradle in Easthaven, or Targos.
+- `S9ELMIN`: Elminster, waiting on the ground floor. He opens a portal.
+- `S9PORT`: the portal. Talking to it offers Candlekeep (BG1), Easthaven (IWD1) and
+  Targos (IWD2) and shows the view through it. Stepping through runs `S9CUTGO`, which
+  moves the party to where that story begins: outside Winthrop's inn, the Winter's
+  Cradle in Easthaven, or Targos.
   It does not switch campaigns (`MoveToCampaign` moves the party to the campaign's own
   start by itself), and it skips IWD_EET_Integration's launcher areas.
 - Easthaven and Targos are offered only when their areas (`ID1006`, `IW1000`) exist,

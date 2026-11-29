@@ -1,7 +1,8 @@
 // The people in the inn, and the doors they open.
 //   S9ELMIN  Elminster, trapped here like everyone else. He can part the mist
 //            for one destination at a time and opens a portal there.
-//   S9PORT   the portal he opens. Talking to it (clicking it) sends the party through.
+//   S9PORT   the portal he opens. Talking to it (clicking it) picks where it leads and
+//            sends the party through.
 // Destinations, with where each party member lands (Player1 first). A destination
 // whose area is not in the game is not offered.
 //   BG1  Candlekeep, just outside Winthrop's inn. BG1's own start point is in the
@@ -55,25 +56,14 @@ COPY_EXISTING ~ELMIND.CRE~ ~override/S9ELMIN.CRE~
   SAY NAME2 @400
   LPF S9_PREP_CRE STR_VAR dialog = ~S9ELMIN~ END
 
-// The portals, one per destination, so each can have its own look:
-//   S9PORT1 Candlekeep, S9PORT2 Easthaven, S9PORT3 Targos.
-// All three share the S9PORT dialogue, which shows the view for S9_PATH.
-// Portal creatures in the game to choose from (spawn one at the cursor with
-// C:CreateCreature("BPORTAL2") to see it): BPORTAL1 and BPORTAL2 (Mysterious Portal),
-// OHDPORTL (Glowing Portal), OHRSGATE (Shadow Portal), PORTAL.
-// A missing source falls back to BPORTAL1.
-ACTION_FOR_EACH pair IN ~1 BPORTAL1~ ~2 OHDPORTL~ ~3 BPORTAL2~ BEGIN
-  OUTER_PATCH_SAVE n   ~%pair%~ BEGIN REPLACE_TEXTUALLY ~ .*~ ~~ END
-  OUTER_PATCH_SAVE src ~%pair%~ BEGIN REPLACE_TEXTUALLY ~.* ~ ~~ END
-  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%src%.CRE~ BEGIN OUTER_TEXT_SPRINT src ~BPORTAL1~ END
-  ACTION_IF NOT FILE_EXISTS_IN_GAME ~%src%.CRE~ BEGIN
-    FAIL ~Adventure Hub: found no portal creature to copy (%src%).~
-  END
-  PRINT ~Adventure Hub: portal %n% is a copy of %src%.CRE.~
-  COPY_EXISTING ~%src%.CRE~ ~override/S9PORT%n%.CRE~
-    SAY NAME1 @410
-    SAY NAME2 @410
-    LPF S9_PREP_CRE STR_VAR dialog = ~S9PORT~ name = EVAL ~S9PORT%n%~ END
+// The portal: a copy of BG2's Mysterious Portal (BPORTAL1). Tried and passed over:
+// OHDPORTL shows nothing, and BPORTAL2 only a shadow.
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~BPORTAL1.CRE~ BEGIN
+  FAIL ~Adventure Hub: found no portal creature to copy (BPORTAL1).~
 END
+COPY_EXISTING ~BPORTAL1.CRE~ ~override/S9PORT.CRE~
+  SAY NAME1 @410
+  SAY NAME2 @410
+  LPF S9_PREP_CRE STR_VAR dialog = ~S9PORT~ END
 
 COMPILE EVALUATE_BUFFER ~adventurehub/hub/dlg~

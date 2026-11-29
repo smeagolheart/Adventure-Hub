@@ -68,28 +68,28 @@ The install log prints the destinations, for example
    - [ ] Elminster stands where Nessie used to, on the ground floor, and moves like a
          living creature (BG2's ELMIND is a petrified statue; the copy clears that).
    - [ ] Talking to him: the greeting, "Who are you?" and "Where is this place?" lead to his
-         offer, and only installed destinations are listed.
-   - [ ] Choosing one opens a portal at [812.557], with its own look per destination
-         (`S9PORT1` Candlekeep, `S9PORT2` Easthaven, `S9PORT3` Targos). To compare other
-         looks, point at the floor and type `C:CreateCreature("BPORTAL2")` (or
-         `BPORTAL1`, `OHDPORTL`, `OHRSGATE`, `PORTAL`); set them in `hub/people.tpa`.
-   - [ ] With two or more in the party, everyone goes through, not just Player1.
-   - [ ] Talking to Elminster again offers "somewhere else", which closes the portal and
-         lets you choose again; the new portal leads to the new choice.
-   - [ ] Clicking the portal shows what lies beyond; "Step through" fades out and the
-         party arrives, view centered, at the right place: outside Winthrop's inn,
-         inside the Winter's Cradle, or in Targos. It is daytime if it was day before,
-         nobody is fatigued, no fog follows, and the inn's music does not follow.
+         offer to open a portal. "Open it" opens one at [812.557].
+   - [ ] Talking to the portal asks where to go, listing only installed destinations.
+         Each choice shows the view through it, with "Step through", "Somewhere else"
+         (back to the list) and "Not yet".
+   - [ ] "Step through" fades out and the whole party arrives, view centered, at the
+         right place: outside Winthrop's inn, inside the Winter's Cradle, or in Targos.
+         It is daytime if it was day before, nobody is fatigued, no fog follows, and the
+         inn's music does not follow.
+   - [ ] The opening's move into the inn takes no longer than the portal's (no long
+         black screen), solo and with a party.
 3. After arriving, open the world map and check it belongs to that story.
    - [ ] Candlekeep: does the BG1 prologue start (Gorion, Imoen, Candlekeep Revisited's
          opening), or does it need a nudge?
-   - [ ] Easthaven / Targos: does IWD_EET_End's arrival script in `ID0000` / `IW0000` run
-         as it does for a new IWD game?
+   - [ ] Easthaven / Targos: does the start play as it does for a new IWD game (intro,
+         chapter text)? The portal skips the integration's launcher areas (`ID0000`,
+         `IW0000`).
 
 Things most likely to need fixing:
 
-- What each campaign sets up for a new game. The portal switches campaign and moves the
-  party, but a new game also runs start-of-game setup that arriving by portal may skip.
+- What each story sets up for a new game. The portal only moves the party (it does not
+  switch campaigns), and a new game also runs start-of-game setup that arriving by portal
+  may skip.
   Note anything missing at each start.
 - The party's XP is left as it is for now (the IWD starts expect 1,000 and 2,500 XP).
   The XP rules for each path come later.

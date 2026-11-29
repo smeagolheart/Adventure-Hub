@@ -32,6 +32,14 @@ THEN
     MoveToPoint([%step_x%.%step_y%])
     FadeToColor([20.0],0)
     Wait(1)
+    // Stop anyone still walking toward the door (they all head for one point and
+    // can bump into each other for seconds), so their move into the inn is not
+    // stuck behind the walk.
+    ActionOverride(Player2,JumpToPoint([%step_x%.%step_y%]))
+    ActionOverride(Player3,JumpToPoint([%step_x%.%step_y%]))
+    ActionOverride(Player4,JumpToPoint([%step_x%.%step_y%]))
+    ActionOverride(Player5,JumpToPoint([%step_x%.%step_y%]))
+    ActionOverride(Player6,JumpToPoint([%step_x%.%step_y%]))
     SetGlobal("S9_OPENING_DONE","GLOBAL",1)
     // The move itself is queued on each party member by M_S9HUB.lua, which also
     // fades back in once Player1 arrives. It comes after EndCutSceneMode, which

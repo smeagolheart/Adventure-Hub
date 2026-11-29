@@ -11,31 +11,36 @@
 @410 = ~Portal~
 
 // Elminster: first meeting.
-@500 = ~Ah. More guests. Come in, come in, and don't bother with the door. The mist sees to it that nobody leaves the way they came.~
+@500 = ~Ho there, stranger. Come in, come in, and don't bother with the door. The mist sees to it that nobody leaves back the way they came.~
 @501 = ~Who are you?~
 @502 = ~Where is this place?~
 @503 = ~Never mind.~
 
-@510 = ~Elminster of Shadowdale, though out here the name counts for less than it ought to. I came in out of the fog much as ye did, and I've been trying the door ever since.~
-@511 = ~An inn that sits nowhere and nowhen. Something old made this place and keeps it, and that mist is its border. Time doesn't run here the way ye're used to.~
+@510 = ~Elminster of Shadowdale, though out here the name counts for less than it ought to. I came in out of the fog much as ye did, and I've been stuck here ever since.~
+@511 = ~An inn that sits nowhere and nowhen. Something old made this place and keeps it, and the mist is its border. Time doesn't run here the way ye're used to.~
 @512 = ~Can you get us out?~
 
-@520 = ~Out? No. Not even me, and I've tried. Away, though... that I can manage. I can part the mist long enough to open one door, and only to places I know well. Three come to mind. Choose, and I'll open the way.~
-@521 = ~Candlekeep, on the Sword Coast.~
-@522 = ~Easthaven, in Icewind Dale.~
-@523 = ~Targos, in the Ten Towns of Icewind Dale.~
+// Elminster: his offer (also where he starts once you have met him).
+@520 = ~Out? No. Not even me, and I've tried. Away, though... that I can manage. I can part the mist long enough to open a portal, and only to places I know well. A few come to mind, and the portal will show ye each. Shall I open it?~
 @524 = ~Not yet. We'll think on it.~
+@525 = ~Open it.~
 
-@530 = ~There. Step through when ye're ready. And should we meet on the other side, don't expect me to know ye. Out there I won't have met ye yet.~
+@530 = ~There. Tell the portal where ye'd go, and step through when ye're ready. Know this: if we meet on the other side, don't expect me to know ye. Time flows differently through these portals. Out there I might not have met ye yet.~
 
-// Elminster: once a door is open.
-@540 = ~The way is open. Step through when ye're ready, or tell me if ye've changed your mind.~
-@541 = ~We'd like to go somewhere else.~
+// Elminster: once the portal is open.
+@540 = ~The way is open. Tell the portal where ye'd go, and step through when ye're ready.~
 @542 = ~We're going.~
 
-// The portal.
-@600 = ~The portal ripples. Through it you glimpse a great library fortress on a cliff above the sea.~
-@601 = ~The portal ripples. Through it you glimpse a huddle of snowbound huts on the shore of a frozen lake.~
-@602 = ~The portal ripples. Through it you glimpse a walled town and a palisade, black against the snow.~
+// The portal: choosing where to go.
+@605 = ~The portal ripples, its surface as blank as the mist. It waits for a destination.~
+@521 = ~Candlekeep, on the Sword Coast.~
+@522 = ~Easthaven, in Icewind Dale.~
+@523 = ~Targos, in the Ten Towns of Icewind Dale, too.~
+
+// The portal: the view through it.
+@600 = ~The portal ripples. You see a great library fortress, and the smell of the sea fills the air.~
+@601 = ~The portal ripples. Ice and wind swirl as one and howl within the portal.~
+@602 = ~The portal ripples. Ice (and wind too) blasts out of the portal.~
 @603 = ~Step through.~
+@606 = ~Somewhere else.~
 @604 = ~Not yet.~
