@@ -77,6 +77,12 @@ ACTION_IF FILE_EXISTS ~override/S9YARDLN.BMP~ BEGIN
   COPY_EXISTING ~override/S9YARDLN.BMP~ ~override/S9YARDLM.BMP~
 END
 
+// The yard is a master area: a new BG1 game starts there now (start.tpa), and the
+// engine crashed at Venture forth when the start area was not in MASTAREA.2DA
+// (every real start area is: BG2600, ID0000, IW0000, TU0015, OH9310, AR0602, AR4000).
+APPEND ~mastarea.2da~ ~S9YARD value~
+  UNLESS ~^S9YARD[ %TAB%]~
+
 // The fog's look for the yard: thick, pale gray-blue. Columns are ALPHA, CONTRAST,
 // OUTER and INNER color (the RED and BLUE columns are swapped by the engine), and
 // PRE_DISPERSE_SECONDS. Compare the BD* rows SoD added for other foggy areas.
