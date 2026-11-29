@@ -36,10 +36,9 @@ THEN
     ActionOverride(Player5,Face(E))
     ActionOverride(Player6,Face(E))
     MoveViewPoint([3260.2180],INSTANT)
-    // The yard's own fog is a roll (fog chance 100) and its thickness varies; turn it
-    // on outright so the walk always starts in it. Weather is global: every way out of
-    // the hub clears it (Weather(NOWEATHER) in S9PORT.d and S9MIST.d).
-    Weather(FOG)
+    // No Weather(FOG) here: starting fog restarts it from nothing, so the fog already
+    // there vanished at this point and only built up again during the walk. The yard's
+    // script starts it before the mist speaks, so it has built up by now.
     Wait(1)
     FadeFromColor([30.0],0)
     // In from the left and a little way up the walkway; the narration shows on the way.
