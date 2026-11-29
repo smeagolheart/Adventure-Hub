@@ -24,8 +24,8 @@ ACTION_IF id2_found BEGIN OUTER_TEXT_SPRINT id2_ok ~True()~ END ELSE BEGIN OUTER
 
 PRINT ~Adventure Hub: Candlekeep %bg1_area% [%bg1_x%.%bg1_y%] (%bg1_ok%), Easthaven %id1_area% [%id1_x%.%id1_y%] (%id1_ok%), Targos %id2_area% [%id2_x%.%id2_y%] (%id2_ok%).~
 
-// Clear a creature's scripts and make it a neutral bystander with a dialogue and
-// a script name of its own.
+// Clear a creature's scripts and permanent states, and make it a neutral bystander
+// with a dialogue and a script name of its own.
 DEFINE_PATCH_FUNCTION S9_PREP_CRE
   STR_VAR dialog = ""
 BEGIN
@@ -33,6 +33,7 @@ BEGIN
     WRITE_LONG o 0
     WRITE_LONG (o + 4) 0
   END
+  WRITE_LONG   0x20 0                        // no permanent states: BG2's ELMIND is a petrified statue (STATE_STONE_DEATH)
   WRITE_BYTE   0x270 128                     // EA: NEUTRAL
   WRITE_ASCIIE 0x280 ~%dialog%~ #32          // script name (death variable)
   WRITE_ASCIIE 0x2cc ~%dialog%~ #8           // dialogue

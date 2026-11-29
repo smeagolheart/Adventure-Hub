@@ -10,7 +10,7 @@ Before testing weather or fog:
 
 - Turn weather on in the game's graphics options, and turn fog on. A7's Hidden
   Gameplay Options adds an "Enable Fog" switch.
-- Use a save that has never visited `S9YARD`, `S9HUB1` or `S9HUB2`. A save keeps its own
+- Use a save that has never visited `S9YARD`, `S9HUB1`, `S9HUB2` or `S9HUB3`. A save keeps its own
   copy of every area it has visited, so after a reinstall an old save still shows the
   old version.
 - Start the opening by going to the yard (`C:MoveToArea("S9YARD")`), not with
@@ -40,7 +40,10 @@ Before testing weather or fog:
    - [ ] The party ends up inside `S9HUB1` with no original inn characters.
    - [ ] The stairs go to `S9HUB2` and back.
    - [ ] Clicking the front door shows the mist message and does not leave.
-   - [ ] The inn's containers are empty, downstairs and up.
+   - [ ] The inn's containers are empty on all three floors.
+   - [ ] Each floor's map is fully revealed on arrival.
+   - [ ] The stairs go ground floor -> upper -> top and back, never to the real
+         Friendly Arm Inn.
 
 Things most likely to need fixing:
 
@@ -62,7 +65,8 @@ The install log prints where each destination starts, for example
 
 1. Go to the yard as above and let the opening play, or `C:MoveToArea("S9HUB1")`.
 2. Check:
-   - [ ] Elminster stands where Nessie used to, on the ground floor.
+   - [ ] Elminster stands where Nessie used to, on the ground floor, and moves like a
+         living creature (BG2's ELMIND is a petrified statue; the copy clears that).
    - [ ] Talking to him: the greeting, "Who are you?" and "Where is this place?" lead to his
          offer, and only installed destinations are listed.
    - [ ] Choosing one opens a portal where the Whelp used to stand, and the portal

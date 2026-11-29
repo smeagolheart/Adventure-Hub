@@ -4,11 +4,13 @@
 // Area names must be exactly six characters: the engine would not move the party
 // into a five-character S9HUB.
 //   S9HUB2  inn upper floor
+//   S9HUB3  inn top floor
 // Names below are BGEE's; S9_BG1_AREA finds EET's renamed versions.
 
 LAF S9_BG1_AREA STR_VAR area = ~AR2300~ RET yard_src = resref END
 LAF S9_BG1_AREA STR_VAR area = ~AR2301~ RET hub_src  = resref END
 LAF S9_BG1_AREA STR_VAR area = ~AR2302~ RET up_src   = resref END
+LAF S9_BG1_AREA STR_VAR area = ~AR2303~ RET top_src  = resref END
 
 // Read the original layout before changing anything (nothing is written here).
 // door_*  : centre of the inn door, outside (where the party walks to)
@@ -65,6 +67,7 @@ PRINT ~Adventure Hub: inn door at [%door_x%.%door_y%], outside [%yard_x%.%yard_y
 LAF S9_CLONE_AREA STR_VAR source = EVAL ~%yard_src%~ target = ~S9YARD~ END
 LAF S9_CLONE_AREA STR_VAR source = EVAL ~%hub_src%~  target = ~S9HUB1~  END
 LAF S9_CLONE_AREA STR_VAR source = EVAL ~%up_src%~   target = ~S9HUB2~ END
+LAF S9_CLONE_AREA STR_VAR source = EVAL ~%top_src%~  target = ~S9HUB3~ END
 
 OUTER_SET door_text = RESOLVE_STR_REF (@200)
 
@@ -89,7 +92,13 @@ COPY_EXISTING ~S9HUB1.ARE~ ~override~
   LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%up_src%~ new_dest = ~S9HUB2~ END
   LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
 
-// Upper floor: the stairs lead back to our ground floor.
+// Upper floor: the stairs lead down to our ground floor and up to our top floor.
 COPY_EXISTING ~S9HUB2.ARE~ ~override~
   LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%hub_src%~ new_dest = ~S9HUB1~ END
+  LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%top_src%~ new_dest = ~S9HUB3~ END
+  LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
+
+// Top floor: the stairs lead back down to our upper floor.
+COPY_EXISTING ~S9HUB3.ARE~ ~override~
+  LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%up_src%~ new_dest = ~S9HUB2~ END
   LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END

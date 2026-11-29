@@ -14,8 +14,9 @@ Filename prefix: `S9`.
 Milestone 1: the inn and the opening cutscene.
 
 - `S9YARD`: the Friendly Arm Inn's exterior, night and fog, used only in the opening cutscene.
-- `S9HUB1` and `S9HUB2`: the inn's two floors, emptied of their original cast and with
-  empty containers. The front door no longer leads outside.
+- `S9HUB1`, `S9HUB2` and `S9HUB3`: the inn's three floors, emptied of their original cast,
+  with empty containers and their maps revealed. The stairs only lead between them,
+  and the front door no longer leads outside.
 - `S9CUT01`: the cutscene that walks the party in out of the fog.
 
 Milestone 2 (in progress): the three-way opening.

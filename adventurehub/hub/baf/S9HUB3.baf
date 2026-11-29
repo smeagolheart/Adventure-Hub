@@ -1,0 +1,10 @@
+// Inn top floor. Nothing to do yet; later tiers may add people here.
+// The whole floor is revealed on the first visit: there is no fog of war in the inn.
+
+IF
+  Global("S9_EXPLORED","MYAREA",0)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_EXPLORED","MYAREA",1)
+    Explore()
+END
