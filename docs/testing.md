@@ -47,9 +47,9 @@ Before testing weather or fog:
 
 Things most likely to need fixing:
 
-- `DayNight(MIDNIGHT)` and `Weather(FOG)`: both compile (`DayNight` reads `TIME.IDS`,
-  `Weather` reads `WEATHER.IDS`). If the fog still does not show with fog turned on,
-  try a denser `S9YARD` row in `fogarea.2da`, or `Weather(FOG)` from the console.
+- The fog: the yard relies on its own fog chance and its `fogarea.2da` row. Do not use
+  `DayNight()` or `Weather()` for the look: `DayNight()` moves the game clock forward
+  (fatigue, night in the next area) and `Weather()` is global (the fog follows the party).
 - The area names. `S9_BG1_AREA` assumes EET renamed `AR2300`/`AR2301`/`AR2302` to
   `BG2300`/`BG2301`/`BG2302`. If the install fails to find them, look up the Friendly Arm
   Inn's names in Near Infinity.
@@ -59,9 +59,9 @@ Things most likely to need fixing:
 
 ## Milestone 2: Elminster and the portal
 
-The install log prints where each destination starts, for example
-`Adventure Hub: Candlekeep BG2600 [1080.530] (True()), Easthaven ID0000 [320.320] (True()) ...`.
-`False()` means that campaign is not installed, and Elminster will not offer it.
+The install log prints the destinations, for example
+`Adventure Hub: Candlekeep BG2600 (True()), Easthaven ID1006 (True()), Targos IW1000 (True()).`
+`False()` means that area is not in the game, and Elminster will not offer it.
 
 1. Go to the yard as above and let the opening play, or `C:MoveToArea("S9HUB1")`.
 2. Check:
@@ -69,15 +69,16 @@ The install log prints where each destination starts, for example
          living creature (BG2's ELMIND is a petrified statue; the copy clears that).
    - [ ] Talking to him: the greeting, "Who are you?" and "Where is this place?" lead to his
          offer, and only installed destinations are listed.
-   - [ ] Choosing one opens a portal where the Whelp used to stand, and the portal
-         creature looks like a portal. If it does not, try another source creature in
-         `hub/people.tpa` (`OHDPORTL`, `PORTAL`).
+   - [ ] Choosing one opens a portal at [911.555], beside him. To compare other portal
+         looks, point at the floor and type `C:CreateCreature("BPORTAL2")` (or
+         `OHDPORTL`, `OHRSGATE`, `PORTAL`); put the favorite first in `hub/people.tpa`.
    - [ ] Talking to Elminster again offers "somewhere else", which closes the portal and
          lets you choose again.
    - [ ] Clicking the portal shows what lies beyond; "Step through" fades out and the
-         party arrives at that campaign's start point.
-3. After arriving, check the campaign really switched. Open the journal and the world map
-   and check they belong to that campaign.
+         party arrives, view centered, at the right place: outside Winthrop's inn,
+         inside the Winter's Cradle, or in Targos. It is daytime if it was day before,
+         nobody is fatigued, no fog follows, and the inn's music does not follow.
+3. After arriving, open the world map and check it belongs to that story.
    - [ ] Candlekeep: does the BG1 prologue start (Gorion, Imoen, Candlekeep Revisited's
          opening), or does it need a nudge?
    - [ ] Easthaven / Targos: does IWD_EET_End's arrival script in `ID0000` / `IW0000` run

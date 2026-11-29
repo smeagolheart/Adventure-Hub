@@ -182,38 +182,22 @@ BEGIN
   END
 END
 
-// Look up a campaign in CAMPAIGN.2DA and read where a new game in it starts.
-// Returns found = 0 if the campaign or its start file is missing.
-// CAMPAIGN.2DA columns, counting the row name as 0: 13 = STARTARE (the start 2DA).
-DEFINE_ACTION_FUNCTION S9_CAMPAIGN_START
-  STR_VAR campaign = ""
-  RET found area x y
+// Silence an area: no day or night music and no background ambient sounds.
+// Song entry 0 in SONGLIST.2DA is G3Blank, silence. Battle, win and lose music stay.
+// Song section: 0x00 day song, 0x04 night song, 0x28/0x30 day ambients,
+// 0x3c/0x44 night ambients (resrefs). Ambient sound objects (0x82 count, 0x84
+// offset, 0xd4 each) are switched off (flag bit 0 at +0x90).
+DEFINE_PATCH_FUNCTION S9_NO_MUSIC
 BEGIN
-  OUTER_SET found = 0
-  OUTER_SET x = 0
-  OUTER_SET y = 0
-  OUTER_TEXT_SPRINT area ~~
-  OUTER_TEXT_SPRINT start_2da ~~
-  COPY_EXISTING - ~campaign.2da~ ~override~
-    READ_2DA_ENTRIES_NOW s9_camp 14
-    FOR (r = 0; r < s9_camp; ++r) BEGIN
-      READ_2DA_ENTRY_FORMER s9_camp r 0 row_name
-      PATCH_IF ("%row_name%" STRING_EQUAL_CASE "%campaign%") BEGIN
-        READ_2DA_ENTRY_FORMER s9_camp r 13 start_2da
-      END
-    END
-  ACTION_IF (NOT ~%start_2da%~ STRING_EQUAL ~~) AND (FILE_EXISTS_IN_GAME ~%start_2da%.2da~) BEGIN
-    COPY_EXISTING - ~%start_2da%.2da~ ~override~
-      READ_2DA_ENTRIES_NOW s9_start 2
-      FOR (r = 0; r < s9_start; ++r) BEGIN
-        READ_2DA_ENTRY_FORMER s9_start r 0 key
-        READ_2DA_ENTRY_FORMER s9_start r 1 val
-        PATCH_IF ("%key%" STRING_EQUAL_CASE "START_AREA") BEGIN TEXT_SPRINT area ~%val%~ END
-        PATCH_IF ("%key%" STRING_EQUAL_CASE "START_XPOS") BEGIN SET x = val END
-        PATCH_IF ("%key%" STRING_EQUAL_CASE "START_YPOS") BEGIN SET y = val END
-      END
-    ACTION_IF (NOT ~%area%~ STRING_EQUAL ~~) AND (FILE_EXISTS_IN_GAME ~%area%.ARE~) BEGIN
-      OUTER_SET found = 1
-    END
+  READ_LONG 0xbc songs
+  WRITE_LONG songs 0
+  WRITE_LONG (songs + 0x04) 0
+  FOR (o = 0x28; o < 0x4c; o = o + 4) BEGIN
+    PATCH_IF (o != 0x38) BEGIN WRITE_LONG (songs + o) 0 END   // 0x38 is the day volume
+  END
+  READ_SHORT 0x82 amb_cnt
+  READ_LONG  0x84 amb_off
+  FOR (i = 0; i < amb_cnt; ++i) BEGIN
+    WRITE_LONG (amb_off + i * 0xd4 + 0x90) (THIS BAND (BNOT 1))
   END
 END

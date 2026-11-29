@@ -1,5 +1,5 @@
 // Build the hub's three areas from the Friendly Arm Inn.
-//   S9YARD  exterior, seen only in the opening cutscene (night, rain, no exits)
+//   S9YARD  exterior, seen only in the opening cutscene (always night, fog, no exits)
 //   S9HUB1  inn ground floor, where play begins
 // Area names must be exactly six characters: the engine would not move the party
 // into a five-character S9HUB.
@@ -33,16 +33,17 @@ COPY_EXISTING ~%yard_src%.ARE~ ~override~
     RET yard_found = found yard_x = x yard_y = y END
   BUT_ONLY_IF_IT_CHANGES
 
-// Where our people stand: spots where the original inn had someone standing,
-// so they are walkable. Elminster takes Nessie's place, his portal opens where
-// the Whelp stood.
+// Where our people stand. Elminster takes Nessie's place (a spot where the original
+// inn had someone standing, so it is walkable).
 COPY_EXISTING ~%hub_src%.ARE~ ~override~
   LPF S9_FIND_ACTOR STR_VAR cre = ~NESSIE~ RET elm_found = found elm_x = x elm_y = y END
-  LPF S9_FIND_ACTOR STR_VAR cre = ~WHELP~  RET port_found = found port_x = x port_y = y END
   BUT_ONLY_IF_IT_CHANGES
+// The portal opens here, beside him.
+OUTER_SET port_x = 911
+OUTER_SET port_y = 555
 
-ACTION_IF NOT (door_found AND out_found AND hub_found AND yard_found AND elm_found AND port_found) BEGIN
-  FAIL ~Adventure Hub: could not read the Friendly Arm Inn layout (door %door_found%, exit %out_found%, inside %hub_found%, outside %yard_found%, Elminster's spot %elm_found%, portal spot %port_found%).~
+ACTION_IF NOT (door_found AND out_found AND hub_found AND yard_found AND elm_found) BEGIN
+  FAIL ~Adventure Hub: could not read the Friendly Arm Inn layout (door %door_found%, exit %out_found%, inside %hub_found%, outside %yard_found%, Elminster's spot %elm_found%).~
 END
 
 // The cutscene starts the party at the arrival point just outside the door and
@@ -75,11 +76,21 @@ OUTER_SET door_text = RESOLVE_STR_REF (@200)
 // The inn sits in a domain of its own, and the mist outside is its border.
 COPY_EXISTING ~S9YARD.ARE~ ~override~
   WRITE_SHORT 0x5a 0                 // no regions, so no exits
+  WRITE_SHORT 0x48 (THIS BAND (BNOT 0x42))   // no day/night cycle (0x02, 0x40): always the night graphics below
   WRITE_SHORT 0x48 (THIS BOR 0x4)    // weather enabled
   WRITE_SHORT 0x4a 0                 // no rain
   WRITE_SHORT 0x4c 0                 // no snow
   WRITE_SHORT 0x4e 100               // fog chance (EE only)
   WRITE_SHORT 0x50 0                 // no lightning
+
+// Always night, without touching the game clock: the yard's day graphics and
+// light map become the night ones.
+ACTION_IF FILE_EXISTS ~override/S9YARDN.WED~ BEGIN
+  COPY_EXISTING ~override/S9YARDN.WED~ ~override/S9YARD.WED~
+END
+ACTION_IF FILE_EXISTS ~override/S9YARDLN.BMP~ BEGIN
+  COPY_EXISTING ~override/S9YARDLN.BMP~ ~override/S9YARDLM.BMP~
+END
 
 // The fog's look for the yard: thick, pale gray-blue. Columns are ALPHA, CONTRAST,
 // OUTER and INNER color (the RED and BLUE columns are swapped by the engine), and
@@ -102,3 +113,10 @@ COPY_EXISTING ~S9HUB2.ARE~ ~override~
 COPY_EXISTING ~S9HUB3.ARE~ ~override~
   LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%up_src%~ new_dest = ~S9HUB2~ END
   LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
+
+// No music and no tavern chatter anywhere in the hub: the inn is mostly empty, and the
+// Friendly Arm's jolly tune would play on into the next area.
+ACTION_FOR_EACH area IN S9YARD S9HUB1 S9HUB2 S9HUB3 BEGIN
+  COPY_EXISTING ~%area%.ARE~ ~override~
+    LPF S9_NO_MUSIC END
+END

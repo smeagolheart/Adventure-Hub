@@ -2,27 +2,36 @@
 //   S9ELMIN  Elminster, trapped here like everyone else. He can part the mist
 //            for one destination at a time and opens a portal there.
 //   S9PORT   the portal he opens. Talking to it (clicking it) sends the party through.
-// Destinations are campaigns in CAMPAIGN.2DA. Their start points are read from each
-// campaign's start file at install time, so they follow whatever other mods set.
-// A destination whose campaign is not installed is not offered.
-//   BG1  Candlekeep (EET)
-//   ID1  Easthaven (IWD_EET_Integration "Add IWD Campaigns to the EET Menu")
-//   ID2  Targos    (same component)
+// Destinations, with where each party member lands (Player1 first). A destination
+// whose area is not in the game is not offered.
+//   BG1  Candlekeep, just outside Winthrop's inn. BG1's own start point is in the
+//        inn's doorway, which leaves the party stuck behind a closed door.
+//   ID1  Easthaven, the Winter's Cradle tavern, where IWD itself begins.
+//   ID2  Targos, where IWD2 itself begins.
+// The IWD points are the ones IWD_EET_Integration's own arrival cutscenes use
+// (IDTO1006, IWTO1000). We go there directly and skip its launcher areas (ID0000,
+// IW0000): those are made for bringing a finished BG1 party over, so they take
+// fragile gear and gold and mark BG1 as over (ENDOFBG1), which a new level 1
+// character should not get.
+// A party list is a Lua table for S9_MoveParty in M_S9HUB.lua.
 
-LAF S9_CAMPAIGN_START STR_VAR campaign = ~BG1~ RET bg1_found = found bg1_area = area bg1_x = x bg1_y = y END
-LAF S9_CAMPAIGN_START STR_VAR campaign = ~ID1~ RET id1_found = found id1_area = area id1_x = x id1_y = y END
-LAF S9_CAMPAIGN_START STR_VAR campaign = ~ID2~ RET id2_found = found id2_area = area id2_x = x id2_y = y END
+LAF S9_BG1_AREA STR_VAR area = ~AR2600~ RET bg1_area = resref END
+OUTER_TEXT_SPRINT bg1_pts ~{{1140,600},{1180,615},{1100,615},{1140,640},{1180,655},{1100,655}}~
+OUTER_TEXT_SPRINT id1_area ~ID1006~
+OUTER_TEXT_SPRINT id1_pts ~{{490,400},{487,507},{419,427},{580,442},{564,415},{449,492}}~
+OUTER_TEXT_SPRINT id2_area ~IW1000~
+OUTER_TEXT_SPRINT id2_pts ~{{2414,897},{2321,926},{2383,931},{2383,867},{2351,894},{2330,851}}~
 
-ACTION_IF NOT bg1_found BEGIN
-  FAIL ~Adventure Hub: could not find the BG1 campaign's start point in CAMPAIGN.2DA.~
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~%bg1_area%.ARE~ BEGIN
+  FAIL ~Adventure Hub: could not find Candlekeep (%bg1_area%).~
 END
 
 // Dialogue conditions for each destination: True() when it can be offered.
 OUTER_TEXT_SPRINT bg1_ok ~True()~
-ACTION_IF id1_found BEGIN OUTER_TEXT_SPRINT id1_ok ~True()~ END ELSE BEGIN OUTER_TEXT_SPRINT id1_ok ~False()~ END
-ACTION_IF id2_found BEGIN OUTER_TEXT_SPRINT id2_ok ~True()~ END ELSE BEGIN OUTER_TEXT_SPRINT id2_ok ~False()~ END
+ACTION_IF FILE_EXISTS_IN_GAME ~%id1_area%.ARE~ BEGIN OUTER_TEXT_SPRINT id1_ok ~True()~ END ELSE BEGIN OUTER_TEXT_SPRINT id1_ok ~False()~ END
+ACTION_IF FILE_EXISTS_IN_GAME ~%id2_area%.ARE~ BEGIN OUTER_TEXT_SPRINT id2_ok ~True()~ END ELSE BEGIN OUTER_TEXT_SPRINT id2_ok ~False()~ END
 
-PRINT ~Adventure Hub: Candlekeep %bg1_area% [%bg1_x%.%bg1_y%] (%bg1_ok%), Easthaven %id1_area% [%id1_x%.%id1_y%] (%id1_ok%), Targos %id2_area% [%id2_x%.%id2_y%] (%id2_ok%).~
+PRINT ~Adventure Hub: Candlekeep %bg1_area% (%bg1_ok%), Easthaven %id1_area% (%id1_ok%), Targos %id2_area% (%id2_ok%).~
 
 // Clear a creature's scripts and permanent states, and make it a neutral bystander
 // with a dialogue and a script name of its own.
@@ -45,7 +54,9 @@ COPY_EXISTING ~ELMIND.CRE~ ~override/S9ELMIN.CRE~
   SAY NAME2 @400
   LPF S9_PREP_CRE STR_VAR dialog = ~S9ELMIN~ END
 
-// The portal: the first of these that exists. "Mysterious Portal" fits best.
+// The portal: the first of these that exists. Other looks in the game to try:
+// BPORTAL2 (Mysterious Portal), OHDPORTL (Glowing Portal), OHRSGATE (Shadow Portal),
+// PORTAL. Put the one you like first.
 OUTER_TEXT_SPRINT port_src ~~
 ACTION_FOR_EACH cre IN BPORTAL1 OHDPORTL PORTAL BEGIN
   ACTION_IF (~%port_src%~ STRING_EQUAL ~~) AND (FILE_EXISTS_IN_GAME ~%cre%.CRE~) BEGIN

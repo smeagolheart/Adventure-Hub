@@ -17,8 +17,6 @@ THEN
     ActionOverride(Player5,JumpToPoint([%yard_x%.%yard_y%]))
     ActionOverride(Player6,JumpToPoint([%yard_x%.%yard_y%]))
     JumpToPoint([%yard_x%.%yard_y%])
-    DayNight(MIDNIGHT)
-    Weather(FOG)
     MoveViewObject(Player1,INSTANT)
     Wait(1)
     FadeFromColor([30.0],0)
@@ -37,6 +35,6 @@ THEN
     SetGlobal("S9_OPENING_DONE","GLOBAL",1)
     // The move itself is queued on each party member by M_S9HUB.lua, which also
     // fades back in once Player1 arrives.
-    EEex_LuaAction("S9_MoveParty('S9HUB1',%hub_x%,%hub_y%,1)")
+    EEex_LuaAction("S9_MoveParty('S9HUB1',{{%hub_x%,%hub_y%}},1)")
     EndCutSceneMode()
 END
