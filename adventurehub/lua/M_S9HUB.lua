@@ -24,18 +24,20 @@ end
 -- Move the whole party into an area. pts lists where each party member lands, Player1
 -- first, as {{x,y},{x,y},...}; with fewer than six, the rest stand in a small block
 -- behind Player1.
--- Moves queued on party members during a cutscene never run (ending the cutscene drops
--- them), except on the one running it. So, as the engine's own cutscenes do, each
--- party member is sent with ActionOverride(PlayerN,LeaveAreaLUA(...)), issued through
--- whoever called this (EEex_LuaAction_Object; ActionOverride is an instant action) and
--- only for filled party slots. If the caller is itself a party member (Player1 at the
--- end of the opening), it queues its own move instead: ActionOverride on itself would
--- wipe the rest of its cutscene. Typed into the console (no caller), each party member
--- gets the move queued, which works outside cutscenes.
--- The caller (or the arrival area) centers the view and fades back in.
+-- What did not work: moves queued on party members during a cutscene never run
+-- (ending the cutscene drops them), and ActionOverride issued through EEex's instant
+-- call never reaches its target. LeaveAreaLUA is itself an instant action (INSTANT.IDS),
+-- so each party member runs its own move instantly: no queue, no cutscene rules, and
+-- only filled party slots. The exception is a caller that is itself a party member
+-- (Player1 at the end of the opening, EEex_LuaAction_Object): it queues its own move,
+-- which runs after its cutscene ends, rather than leaving mid-script. Typed into the
+-- console (no caller), everyone moves instantly.
+-- Player1 then centers the view on its landing point (queued, outside the cutscene);
+-- the caller or the arrival area fades back in.
 function S9_MoveParty(area, pts)
 	local off = { {0,0}, {40,15}, {-40,15}, {0,40}, {40,55}, {-40,55} }
 	local x0, y0 = pts[1][1], pts[1][2]
+	local view = 'MoveViewPoint([' .. x0 .. '.' .. y0 .. '],INSTANT)'
 	local caller = EEex_LuaAction_Object
 	EEex_LuaAction_Object = nil   -- so a later console call does not reuse it
 	for p = 0, 5 do
@@ -43,18 +45,12 @@ function S9_MoveParty(area, pts)
 		if pc then
 			local pt = pts[p + 1] or { x0 + off[p + 1][1], y0 + off[p + 1][2] }
 			local leave = 'LeaveAreaLUA("' .. area .. '","",[' .. pt[1] .. '.' .. pt[2] .. '],S)'
-			if caller == nil or caller.m_id == pc.m_id then
-				if p == 0 then
-					leave = leave .. ' MoveViewPoint([' .. x0 .. '.' .. y0 .. '],INSTANT)'
-				end
+			if caller and caller.m_id == pc.m_id then
+				if p == 0 then leave = leave .. ' ' .. view end
 				EEex_Action_QueueResponseStringOnAIBase(leave, pc)
 			else
-				EEex_Action_ExecuteResponseStringOnAIBaseInstantly(
-					'ActionOverride(Player' .. (p + 1) .. ',' .. leave .. ')', caller)
-				if p == 0 then
-					-- After the override: center the view once Player1 has arrived.
-					EEex_Action_QueueResponseStringOnAIBase('MoveViewPoint([' .. x0 .. '.' .. y0 .. '],INSTANT)', pc)
-				end
+				EEex_Action_ExecuteResponseStringOnAIBaseInstantly(leave, pc)
+				if p == 0 then EEex_Action_QueueResponseStringOnAIBase(view, pc) end
 			end
 		end
 	end

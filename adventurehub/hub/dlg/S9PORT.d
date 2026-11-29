@@ -3,7 +3,7 @@
 // %id1_ok% etc. are True() or False() at install, depending on which areas exist.
 //
 // Stepping through is done by the portal itself: fade out, end cutscene mode, have
-// M_S9HUB.lua send each party member with ActionOverride (S9_Go, with the destination
+// M_S9HUB.lua move each party member (S9_Go, with the destination
 // as a plain number: the engine compiles these actions when they run and drops
 // braces), and fade back in as they go. Cutscene mode ends first because once the
 // party has left, the empty inn may stop running the portal's actions.
