@@ -1,10 +1,18 @@
 // The Nameless One, an easter egg in the tavern (component 1). Strings @1000 and up.
+//
+// What he knows (early in Planescape: Torment): he woke on a slab in Sigil's
+// Mortuary with no name and no memory. The tattoos on his back are a message from
+// himself: he has been through this before, find Pharod, keep the journal, tell no one
+// who he is. A floating skull, Morte, came along. Then he stepped through a doorway
+// in Sigil and found himself here. He knows he can die and get up again: he woke in
+// the Mortuary, and here he has gone down and got up. He does not know his past
+// lives, why he can't die, who did this to him, or what each death takes from him.
 
 // Greetings
-@1000 = ~Hm. Have we met? If we have, I've forgotten, and if we haven't, I'll forget soon enough.~
-@1001 = ~Back again? Good. That makes one of us who remembers.~
-@1002 = ~You again. Last time we met, you killed me. No hard feelings. I've died of worse. I've died of better, too.~
-@1003 = ~Anything else? Ask quickly, while I still remember the question.~
+@1000 = ~Hm. Have we met? Forgive me if we have. My memory isn't what it should be.~
+@1001 = ~Back again? Good. It's nice to see a face I remember.~
+@1002 = ~You again. You killed me, didn't you? No hard feelings. It doesn't seem to take.~
+@1003 = ~Anything else? Ask away. I have more questions than answers myself.~
 
 // Player replies
 @1010 = ~Who are you?~
@@ -21,22 +29,22 @@
 @1021 = ~Let me ask you something else.~
 
 // Answers
-@1030 = ~That's the question, isn't it? I've lost my name. Misplaced it somewhere between my last death and this one. If you find one lying about, scarred and slightly used, it's probably mine.~
-@1031 = ~Carelessly, and over and over. Every time I die, I wake up a little emptier. My memory has more holes than a Sigil cutpurse's alibi.~
-@1032 = ~Each scar is a story. Most of them end the same way: badly, and with me getting back up. I'd tell you all of them, but we'd be here until one of us died. Probably me. Possibly several times.~
-@1033 = ~Notes to myself. When your memory won't stay put, you keep the journal somewhere you can't lose it. Mostly they say who not to trust. It's a long list. I'm on it.~
-@1034 = ~Through a portal. Sigil has doors to everywhere, and I have a gift for finding the ones that lead somewhere worse. So: here, wherever here is. It could be worse. It could be Baator.~
-@1035 = ~Mortal ones? Plenty. The trouble is they keep dying of old age, while I keep dying of everything else.~
-@1036 = ~Oh, I can die. I'm very good at it. I've had a lot of practice. It's staying dead I can't manage. A grave inconvenience, really.~
-@1037 = ~Ask me after the next time. I'll have a fresh perspective. Or no perspective at all. It varies.~
-@1038 = ~From one walking corpse to another? Death is less final than people think, and that's not the comfort it sounds like. Whatever you're running from will remember you even when you've forgotten it. Choose carefully. My choices have a way of waiting for me.~
-@1039 = ~Morte? Floating skull, mouth bigger than his brain, never stops talking? If you see him, tell him I've moved on. He'll laugh. He laughs at everything about me, especially my funerals.~
-@1040 = ~Farewell. If we meet again and I don't know you, don't take it personally. I don't know me, either.~
+@1030 = ~I wish I knew. I woke on a slab in a mortuary with no name and no memory of how I got there. If you hear of someone missing a name, scarred and slightly used, it's probably mine.~
+@1031 = ~I don't know. Whatever put me on that slab took my name with it, and everything else I knew besides. All I had when I woke was scars, and a message written on my back.~
+@1032 = ~I don't know where most of them came from. Some of them look like they should have killed me. Maybe they did.~
+@1033 = ~A message, from me to me, I think. It says I've been through this before, that I should find someone called Pharod, and keep the journal. And not to tell anyone who I am. That part is easy.~
+@1034 = ~I was in Sigil, the City of Doors. Any doorway there can be a portal, if you carry the right key. I walked through one, and here I am. I still don't know what the key was.~
+@1035 = ~None that I remember. Which, I'm beginning to think, is the problem.~
+@1036 = ~I woke up on a mortuary slab, and I've got up off this floor more than once. Whatever is going on, dying doesn't seem to stick to me.~
+@1037 = ~Ask me when I know why it happens. Until then, I'll call it an inconvenience.~
+@1038 = ~I don't know much about gods, living or dead. But if your past keeps coming back for you, at least you know what it is. That's more than I've got.~
+@1039 = ~Morte? Floating skull, mouth bigger than his head, never stops talking? He was with me in Sigil. If you see him, tell him I didn't leave him behind on purpose. He'll say he knew that. He'll be lying.~
+@1040 = ~Farewell. If we meet again, remind me of your name. I'm not good with names. Including my own.~
 
 // Quips when he gets back up
-@1050 = ~*cough* That's another one. I'd keep count, but I'd only forget the number.~
+@1050 = ~*cough* That... should have hurt more than it did.~
 @1051 = ~Ow. Dying is a minor setback. Dying repeatedly is a major annoyance.~
-@1052 = ~Was that meant to be fatal? Better people have tried for longer. They're dead now. I'm not.~
+@1052 = ~Was that meant to be fatal? It didn't take.~
 
 // Now and then, over his head (S9TNO.baf).
 @1060 = ~Updated my journal.~
