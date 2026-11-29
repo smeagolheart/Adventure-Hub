@@ -45,8 +45,16 @@ COPY ~.../adventurehub-inlined/s9tno.ini~ ~override/%tno_anim_hex%.INI~
 APPEND ~ANIMATE.IDS~ ~0x%tno_anim_hex% S9_NAMELESS_ONE~
 PRINT ~Adventure Hub: the Nameless One's animation is 0x%tno_anim_hex%.~
 
+// His voice, when there is one: sound files in tno/sounds are copied as they are. To
+// voice a line, put the sound's name (up to 8 characters) after it in tno.tra, for
+// example  @1060 = ~Updated my journal.~ [S9TNO60]  and the file in tno/sounds as
+// S9TNO60.WAV.
+ACTION_BASH_FOR ~adventurehub/tno/sounds~ ~^.+\.\(wav\|WAV\)$~ BEGIN
+  COPY ~%BASH_FOR_FILESPEC%~ ~override/%BASH_FOR_FILE%~
+END
+
 // His dialogue and his script: he can be "killed", lies there a while, then gets up
-// with a quip and no grudge.
+// with a quip and no grudge; and very rarely he mentions his journal.
 COMPILE ~adventurehub/tno/S9TNO.d~
         ~adventurehub/tno/S9TNO.baf~
 

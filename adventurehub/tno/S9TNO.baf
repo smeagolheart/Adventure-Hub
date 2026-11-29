@@ -42,3 +42,18 @@ THEN
     ClearAllActions()
     ChangeEnemyAlly(Myself,NEUTRAL)
 END
+
+// Now and then, while the party is in sight, a line over his head (like the
+// barks of BG1's townsfolk). Checked once a minute or so, and only 1 time in 20,
+// so it is rare. Not while he is "dead" (S9TNOUp is running then).
+IF
+  See([PC])
+  !GlobalTimerNotExpired("S9TNOBark","LOCALS")
+  !GlobalTimerNotExpired("S9TNOUp","LOCALS")
+THEN
+  RESPONSE #5
+    SetGlobalTimer("S9TNOBark","LOCALS",60)
+    DisplayStringHead(Myself,@1060)
+  RESPONSE #95
+    SetGlobalTimer("S9TNOBark","LOCALS",60)
+END
