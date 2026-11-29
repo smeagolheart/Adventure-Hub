@@ -25,12 +25,18 @@ END
 
 IF ~~ THEN BEGIN s9_candlekeep
   SAY @600
-  IF ~~ THEN REPLY @603 DO ~SetGlobal("S9_DEPARTED","GLOBAL",1)
+  IF ~!%cr_opening%~ THEN REPLY @603 DO ~SetGlobal("S9_DEPARTED","GLOBAL",1)
     StartCutSceneMode() FadeToColor([20.0],0) Wait(1)
     Weather(NOWEATHER)
     EndCutSceneMode()
     EEex_LuaAction("S9_Go(1)")
     FadeFromColor([20.0],0)~ EXIT
+  // Candlekeep Revisited's opening still to come: it fades in itself.
+  IF ~%cr_opening%~ THEN REPLY @603 DO ~SetGlobal("S9_DEPARTED","GLOBAL",1)
+    StartCutSceneMode() FadeToColor([20.0],0) Wait(1)
+    Weather(NOWEATHER)
+    EndCutSceneMode()
+    EEex_LuaAction("S9_Go(1)")~ EXIT
   IF ~~ THEN REPLY @604 EXIT
 END
 

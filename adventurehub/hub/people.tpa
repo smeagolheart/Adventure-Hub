@@ -49,6 +49,15 @@ END
 
 // Dialogue conditions for each destination: True() when it can be offered.
 OUTER_TEXT_SPRINT bg1_ok ~True()~
+// Candlekeep Revisited plays its own opening when the party first reaches Candlekeep:
+// it moves everyone, fades to black and fades back in itself. While it is still to
+// come, stepping out to Candlekeep stays black on arrival, or the party is seen
+// arriving and then jumping (S9PORT.d, S9MIST.d).
+ACTION_IF FILE_EXISTS_IN_GAME ~C0CR#000.BCS~ BEGIN
+  OUTER_TEXT_SPRINT cr_opening ~Global("C0CandleReClassStart","GLOBAL",0)~
+END ELSE BEGIN
+  OUTER_TEXT_SPRINT cr_opening ~False()~
+END
 ACTION_IF FILE_EXISTS_IN_GAME ~%id1_area%.ARE~ BEGIN OUTER_TEXT_SPRINT id1_ok ~True()~ END ELSE BEGIN OUTER_TEXT_SPRINT id1_ok ~False()~ END
 ACTION_IF FILE_EXISTS_IN_GAME ~%id2_area%.ARE~ BEGIN OUTER_TEXT_SPRINT id2_ok ~True()~ END ELSE BEGIN OUTER_TEXT_SPRINT id2_ok ~False()~ END
 
