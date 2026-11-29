@@ -2,6 +2,8 @@
 // like everyone else. He can part the mist and opens a portal (S9PORT); where it
 // leads is chosen by talking to the portal itself.
 // S9_PORTAL: 1 once he has opened it.
+// "Who's that over there?" only comes up when the Nameless One is in the tavern
+// (component 2 spawns him and sets S9_TNO_SPAWNED).
 
 BEGIN S9NAJIM
 
@@ -9,6 +11,7 @@ IF ~Global("S9_NAJIM_MET","GLOBAL",0)~ THEN BEGIN s9_hello
   SAY @500
   IF ~~ THEN REPLY @501 DO ~SetGlobal("S9_NAJIM_MET","GLOBAL",1)~ GOTO s9_who
   IF ~~ THEN REPLY @502 DO ~SetGlobal("S9_NAJIM_MET","GLOBAL",1)~ GOTO s9_where
+  IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @700 DO ~SetGlobal("S9_NAJIM_MET","GLOBAL",1)~ GOTO s9_tno
   IF ~~ THEN REPLY @503 EXIT
 END
 
@@ -16,6 +19,7 @@ IF ~~ THEN BEGIN s9_who
   SAY @510
   IF ~Global("S9_PORTAL","GLOBAL",0)~ THEN REPLY @512 GOTO s9_offer
   IF ~~ THEN REPLY @502 GOTO s9_where
+  IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @700 GOTO s9_tno
   IF ~~ THEN REPLY @503 EXIT
 END
 
@@ -23,6 +27,7 @@ IF ~~ THEN BEGIN s9_where
   SAY @511
   IF ~Global("S9_PORTAL","GLOBAL",0)~ THEN REPLY @512 GOTO s9_offer
   IF ~~ THEN REPLY @501 GOTO s9_who
+  IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @700 GOTO s9_tno
   IF ~~ THEN REPLY @503 EXIT
 END
 
@@ -43,5 +48,15 @@ IF ~Global("S9_NAJIM_MET","GLOBAL",1) Global("S9_PORTAL","GLOBAL",1)~ THEN BEGIN
   SAY @540
   IF ~~ THEN REPLY @501 GOTO s9_who
   IF ~~ THEN REPLY @502 GOTO s9_where
+  IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @700 GOTO s9_tno
   IF ~~ THEN REPLY @542 EXIT
+END
+
+// The Nameless One (see above).
+IF ~~ THEN BEGIN s9_tno
+  SAY @701
+  IF ~Global("S9_PORTAL","GLOBAL",0)~ THEN REPLY @512 GOTO s9_offer
+  IF ~~ THEN REPLY @501 GOTO s9_who
+  IF ~~ THEN REPLY @502 GOTO s9_where
+  IF ~~ THEN REPLY @503 EXIT
 END

@@ -125,3 +125,15 @@ driven by EET's Lua campaign table, so the mod must also add a campaign record t
 (title, description, logo and icon frames), a start-area 2DA for its own start point,
 and the art for its button. Research notes:
 https://www.gibberlings3.net/forums/topic/28824-adding-new-campaigns/
+
+## Component 2: the Nameless One
+
+Install NamelessOneAnim (both components) first, then the tavern (0 or 1), then
+component 2. The install log prints where he stands.
+
+- [ ] He is in the tavern on the first visit: across the room from Najim
+      (Black Pits II tavern [1060.560]; Friendly Arm, where Surrey stood).
+- [ ] Najim offers "Who's that over there?" (from the greeting, both questions, and
+      once the portal is open), and only with component 2 installed.
+- [ ] His own dialogue and his get-back-up script work as in NamelessOneAnim.
+

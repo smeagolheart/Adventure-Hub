@@ -1,0 +1,9 @@
+// Added to the tavern's script (S9HUB1.BCS) by tno.tpa.
+IF
+  Global("S9_TNO_SPAWNED","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_TNO_SPAWNED","GLOBAL",1)
+    CreateCreature("S9TNO",[%tno_x%.%tno_y%],SW)
+    Continue()
+END

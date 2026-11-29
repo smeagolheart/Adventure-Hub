@@ -51,3 +51,7 @@
 @801 = ~Follow the lamps.~
 @802 = ~Keep to the road. (Skip the inn and begin in Candlekeep.)~
 @810 = ~Mist~
+
+// Najim on the Nameless One (shown only with component 2).
+@700 = ~Who's that over there?~
+@701 = ~Him? He was here before me, or so he says. He doesn't remember coming in, which in this place is less strange than it sounds. Now and then he dies, lies there a while, then gets up and carries on. Harmless, as far as I can tell. Talk to him if you like; just don't expect him to remember you.~

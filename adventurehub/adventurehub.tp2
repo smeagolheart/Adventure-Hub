@@ -29,3 +29,10 @@ REQUIRE_PREDICATE GAME_IS ~eet~ @2
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~OH8000.ARE~ @6
 OUTER_TEXT_SPRINT hub_map ~bp2~
 INCLUDE ~adventurehub/hub/install.tpa~
+
+// The Nameless One in the tavern: an optional easter egg. Needs the hub (either
+// version) and the S9TNO creature from the NamelessOneAnim mod (its component 1).
+BEGIN @7 DESIGNATED 2
+REQUIRE_PREDICATE (MOD_IS_INSTALLED ~adventurehub.tp2~ ~0~ OR MOD_IS_INSTALLED ~adventurehub.tp2~ ~1~) @8
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~S9TNO.CRE~ @9
+INCLUDE ~adventurehub/hub/tno.tpa~
