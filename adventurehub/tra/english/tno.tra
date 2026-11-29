@@ -9,10 +9,10 @@
 // Pharod. You part on good terms.
 
 // Greetings
-@1000 = ~Hm. Have we met? Forgive me if we have. My memory isn't what it should be.~
-@1001 = ~Back again? Good. It's nice to see a face I remember.~
-@1002 = ~You again. You killed me, didn't you? No hard feelings. It doesn't seem to take.~
-@1003 = ~Anything else? Ask away. I have more questions than answers myself.~
+@1000 = ~Hm. Have we met? Forgive me if we have. My memory isn't what it should be.~ [S9TN1000]
+@1001 = ~Back again? Good. It's nice to see a face I remember.~ [S9TN1001]
+@1002 = ~You again. You killed me, didn't you? No hard feelings. It doesn't seem to take.~ [S9TN1002]
+@1003 = ~Anything else? Ask away. I have more questions than answers myself.~ [S9TN1003]
 
 // Player replies
 @1010 = ~Who are you?~
@@ -33,21 +33,21 @@
 @1025 = ~Why not leave through the djinni's portal?~
 
 // Answers
-@1030 = ~I wish I knew. I woke on a slab in a mortuary with no name and no memory of how I got there. If you hear of someone missing a name, scarred and slightly used, it's probably mine.~
-@1031 = ~I don't know. Whatever put me on that slab took my name with it, and everything else I knew besides. All I had when I woke was these scars.~
-@1032 = ~I don't know where most of them came from. Some of them look like they should have killed me. Maybe they did.~
-@1033 = ~Tattoos? I'm not sure what they mean. I think there's some on my back that I can't see.~
-@1034 = ~I was in Sigil, the City of Doors. Any doorway there can be a portal, if you carry the right key. I walked through one, and here I am. I still don't know what the key was.~
-@1035 = ~None that I remember. Which, I'm beginning to think, is the problem.~
-@1036 = ~I woke up on a mortuary slab, and I've got up off this floor more than once. Whatever is going on, dying doesn't seem to stick to me.~
-@1037 = ~Ask me when I know why it happens. Until then, I'll call it an inconvenience.~
-@1038 = ~Look, I don't know much about gods, living or dead. But I do know that if your past keeps coming back for you, take heart. Death is less final than people think. I should know.~
-@1039 = ~A talking skull? Not that I can recall. Then again, I'm not the one to ask about what I can recall.~
-@1041 = ~Pharod... The name means nothing to me. The journal, at least, I already keep. Still, thank you. It's more than I knew a moment ago. It doesn't help me get out of here, though, does it?~
-@1042 = ~Thank you. If I ever find my way out of here, he's the first one I'll look for. Whoever he is.~
-@1043 = ~Find Pharod, keep the journal, tell no one. Got it. I hope whoever wrote that wasn't lying.~
-@1044 = ~My journal says that Najim made a portal and I stepped into it and stepped out over there. I don't remember this happening but Najim says that's what happened too.~
-@1040 = ~Farewell. If we meet again, remind me of your name. I'm not good with names. Including my own.~
+@1030 = ~I wish I knew. I woke on a slab in a mortuary with no name and no memory of how I got there. If you hear of someone missing a name, scarred and slightly used, it's probably mine.~ [S9TN1030]
+@1031 = ~I don't know. Whatever put me on that slab took my name with it, and everything else I knew besides. All I had when I woke was these scars.~ [S9TN1031]
+@1032 = ~I don't know where most of them came from. Some of them look like they should have killed me. Maybe they did.~ [S9TN1032]
+@1033 = ~Tattoos? I'm not sure what they mean. I think there's some on my back that I can't see.~ [S9TN1033]
+@1034 = ~I was in Sigil, the City of Doors. Any doorway there can be a portal, if you carry the right key. I walked through one, and here I am. I still don't know what the key was.~ [S9TN1034]
+@1035 = ~None that I remember. Which, I'm beginning to think, is the problem.~ [S9TN1035]
+@1036 = ~I woke up on a mortuary slab, and I've got up off this floor more than once. Whatever is going on, dying doesn't seem to stick to me.~ [S9TN1036]
+@1037 = ~Ask me when I know why it happens. Until then, I'll call it an inconvenience.~ [S9TN1037]
+@1038 = ~Look, I don't know much about gods, living or dead. But I do know that if your past keeps coming back for you, take heart. Death is less final than people think. I should know.~ [S9TN1038]
+@1039 = ~A talking skull? Not that I can recall. Then again, I'm not the one to ask about what I can recall.~ [S9TN1039]
+@1041 = ~Pharod... The name means nothing to me. The journal, at least, I already keep. Still, thank you. It's more than I knew a moment ago. It doesn't help me get out of here, though, does it?~ [S9TN1041]
+@1042 = ~Thank you. If I ever find my way out of here, he's the first one I'll look for. Whoever he is.~ [S9TN1042]
+@1043 = ~Find Pharod, keep the journal, tell no one. Got it. I hope whoever wrote that wasn't lying.~ [S9TN1043]
+@1044 = ~My journal says that Najim made a portal and I stepped into it and stepped out over there. I don't remember this happening but Najim says that's what happened too.~ [S9TN1044]
+@1040 = ~Farewell. If we meet again, remind me of your name. I'm not good with names. Including my own.~ [S9TN1040]
 
 // Quips when he gets back up
 @1050 = ~*cough* That... should have hurt more than it did.~
@@ -55,7 +55,8 @@
 @1052 = ~Was that meant to be fatal? It didn't take.~
 
 // Now and then, over his head (S9TNO.baf).
-@1060 = ~Updated my journal.~
+@1060 = ~Updated my journal.~ [S9TN1060]
+@1061 = ~What can change the nature of a man.~ [S9TN1061]
 
 // His name.
 @1100 = ~The Nameless One~

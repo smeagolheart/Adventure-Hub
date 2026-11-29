@@ -11,30 +11,30 @@
 @410 = ~Portal~
 
 // Najim: first meeting.
-@500 = ~Ah, guests! Welcome, welcome. Don't trouble yourselves with the door. The mist sees to it that nobody leaves the way they came.~
+@500 = ~Ah, guests! Welcome, welcome. Don't trouble yourselves with the door. The mist sees to it that nobody leaves the way they came.~ [S9NJ500]
 @501 = ~Who are you?~
 @502 = ~Where is this place?~
 @503 = ~Never mind.~
 
-@510 = ~Najim, a djinni of the Plane of Air, at your service. Not at your command, mind you: I have worn a geas before, and I don't care to again. I drifted in on the fog much as you did. Making an exit is practically what djinn do, yet this place has me well and truly bottled.~
-@511 = ~An inn that sits nowhere and nowhen. Something old made this place and keeps it, and the mist is its border. Time doesn't run here the way you're used to.~
+@510 = ~Najim, a djinni of the Plane of Air, at your service. Not at your command, mind you: I have worn a geas before, and I don't care to again. I drifted in on the fog much as you did. Making an exit is practically what djinn do, yet this place has me well and truly bottled.~ [S9NJ510]
+@511 = ~An inn that sits nowhere and nowhen. Something old made this place and keeps it, and the mist is its border. Time doesn't run here the way you're used to.~ [S9NJ511]
 @512 = ~Can you get us out?~
 
 // Najim: his offer (also where he starts once you have met him).
-@520 = ~Out? No. I've tried, believe me, and leaving is rather my specialty. Away, though... that I can manage. I can part the mist long enough to open a portal. Look into it, and it will show you the paths it can lead you down. Shall I open it?~
+@520 = ~Out? No. I've tried, believe me, and leaving is rather my specialty. Away, though... that I can manage. I can part the mist long enough to open a portal. Look into it, and it will show you the paths it can lead you down. Shall I open it?~ [S9NJ520]
 @524 = ~Not yet. We'll think on it.~
 @525 = ~Open it.~
 
-@530 = ~There. Look into the portal; it can lead you down many paths. Step through when you're ready. And should we meet on the other side, don't expect me to know you. Time flows strangely through these portals. Out there, I may not have met you yet.~
+@530 = ~There. Look into the portal; it can lead you down many paths. Step through when you're ready. And should we meet on the other side, don't expect me to know you. Time flows strangely through these portals. Out there, I may not have met you yet.~ [S9NJ530]
 
 // Najim: once the portal is open.
-@540 = ~The way is open. Look into the portal; it can lead you down many paths.~
+@540 = ~The way is open. Look into the portal; it can lead you down many paths.~ [S9NJ540]
 @542 = ~We're going.~
 // Why the portal can't take him (or anyone the inn keeps).
 @545 = ~Why don't you go through it yourself?~
-@546 = ~Believe me, I've tried. When I step through the portal, I step out right here again. The inn keeps what it has, it seems, and it has me.~
+@546 = ~Believe me, I've tried. When I step through the portal, I step out right here again. The inn keeps what it has, it seems, and it has me.~ [S9NJ546]
 @547 = ~What about him over there? Could it take him?~
-@548 = ~The mist has him as surely as it has me. I made a portal for him. He walked in and came out over there by the bar. You, though... You might still have somewhere to go.~
+@548 = ~The mist has him as surely as it has me. I made a portal for him. He walked in and came out over there by the bar. You, though... You might still have somewhere to go.~ [S9NJ548]
 
 // The portal: choosing where to go.
 @605 = ~The portal ripples, its surface as blank as the mist. It waits for a destination.~
@@ -59,4 +59,4 @@
 
 // Najim on the Nameless One (shown only with component 1).
 @700 = ~Who's that scar-covered guy over there?~
-@701 = ~Him? Harmless, as far as I can tell. He's been here longer than I have. Talk to him if you like, but don't expect him to know much. Least of all about himself.~
+@701 = ~Him? Harmless, as far as I can tell. He's been here longer than I have. Talk to him if you like, but don't expect him to know much. Least of all about himself.~ [S9NJ701]
