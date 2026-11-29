@@ -12,12 +12,14 @@ IF ~NumTimesTalkedTo(0)~ THEN BEGIN tno_hello
   SAY @1000
   ++ @1010 + tno_who
   ++ @1012 + tno_scars
-  ++ @1013 + tno_tattoos
+  + ~Global("S9TNOTattoo","LOCALS",0)~ + @1013 + tno_tattoos
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1013 + tno_tattoos_again
   ++ @1014 + tno_how
   ++ @1015 + tno_enemies
   ++ @1016 + tno_cantdie
   ++ @1018 + tno_bhaal
   ++ @1019 + tno_morte
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1024 + tno_luck
   ++ @1020 + tno_bye
 END
 
@@ -25,12 +27,14 @@ IF ~NumTimesTalkedToGT(0)~ THEN BEGIN tno_back
   SAY @1001
   ++ @1010 + tno_who
   ++ @1012 + tno_scars
-  ++ @1013 + tno_tattoos
+  + ~Global("S9TNOTattoo","LOCALS",0)~ + @1013 + tno_tattoos
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1013 + tno_tattoos_again
   ++ @1014 + tno_how
   ++ @1015 + tno_enemies
   ++ @1016 + tno_cantdie
   ++ @1018 + tno_bhaal
   ++ @1019 + tno_morte
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1024 + tno_luck
   ++ @1020 + tno_bye
 END
 
@@ -38,12 +42,14 @@ IF ~~ THEN BEGIN tno_more
   SAY @1003
   ++ @1010 + tno_who
   ++ @1012 + tno_scars
-  ++ @1013 + tno_tattoos
+  + ~Global("S9TNOTattoo","LOCALS",0)~ + @1013 + tno_tattoos
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1013 + tno_tattoos_again
   ++ @1014 + tno_how
   ++ @1015 + tno_enemies
   ++ @1016 + tno_cantdie
   ++ @1018 + tno_bhaal
   ++ @1019 + tno_morte
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1024 + tno_luck
   ++ @1020 + tno_bye
 END
 
@@ -51,6 +57,7 @@ IF ~~ THEN BEGIN tno_who
   SAY @1030
   ++ @1011 + tno_name
   ++ @1021 + tno_more
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1024 + tno_luck
   ++ @1020 + tno_bye
 END
 
@@ -64,8 +71,21 @@ IF ~~ THEN BEGIN tno_scars
   IF ~~ THEN GOTO tno_more
 END
 
+// He can't read his own back. Reading it to him tells him about Pharod
+// (S9TNOTattoo), and from then on you can wish him luck finding him.
 IF ~~ THEN BEGIN tno_tattoos
   SAY @1033
+  ++ @1022 DO ~SetGlobal("S9TNOTattoo","LOCALS",1)~ + tno_tattoos_read
+  ++ @1023 + tno_more
+END
+
+IF ~~ THEN BEGIN tno_tattoos_read
+  SAY @1041
+  IF ~~ THEN GOTO tno_more
+END
+
+IF ~~ THEN BEGIN tno_tattoos_again
+  SAY @1043
   IF ~~ THEN GOTO tno_more
 END
 
@@ -83,6 +103,7 @@ IF ~~ THEN BEGIN tno_cantdie
   SAY @1036
   ++ @1017 + tno_curse
   ++ @1021 + tno_more
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1024 + tno_luck
   ++ @1020 + tno_bye
 END
 
@@ -103,5 +124,10 @@ END
 
 IF ~~ THEN BEGIN tno_bye
   SAY @1040
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN tno_luck
+  SAY @1042
   IF ~~ THEN EXIT
 END
