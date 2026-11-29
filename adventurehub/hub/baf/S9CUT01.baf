@@ -3,14 +3,17 @@
 // the party with JumpToPoint, so it only works when started in S9YARD.
 //
 // The party starts in the courtyard below the inn's walkway and walks in from the left.
-// At the foot of the walkway Player1 stops and looks back left, into the fog the road
-// vanished into, then leads everyone up the walkway to the door. The narration shows
-// during the walk. The camera stays put: the whole route fits on one screen.
+// A little way up the walkway (clear of the tree at its foot) Player1 stops and looks
+// back left, into the fog the road vanished into, then leads everyone on up to the
+// door. The narration shows during the walk. The camera stays put: the whole route
+// fits on one screen. Player1 walks through waypoints (the foot of the walkway, then
+// halfway up) so the walk does not depend on long paths.
 // The points are for S9YARD, our copy of the Friendly Arm Inn's yard, and were checked
 // against its search map (all walkable). Player1 first, then Player2 to Player6:
 //   start  (3120,2410) (3070,2395) (3070,2440) (3020,2410) (3020,2455) (2970,2425)
-//   pause  (3340,2395) (3290,2380) (3290,2425) (3240,2395) (3240,2440) (3190,2410)
+//   pause  (3365,2285) (3330,2310) (3375,2325) (3330,2345) (3380,2365) (3320,2380)
 //   door   (3443,1938) (3420,1975) (3430,2020) (3400,2010) (3390,2050) (3435,2045)
+//   Player1's waypoints: (3340,2395) on the way to the pause, (3370,2150) after it.
 // ActionOverride on empty party slots does nothing, so all six are listed.
 
 IF
@@ -35,24 +38,26 @@ THEN
     MoveViewPoint([3260.2180],INSTANT)
     Wait(1)
     FadeFromColor([30.0],0)
-    // In from the left, to the foot of the walkway; the narration shows on the way.
+    // In from the left and a little way up the walkway; the narration shows on the way.
     DisplayStringHead(Player1,@300)
-    ActionOverride(Player2,MoveToPoint([3290.2380]))
-    ActionOverride(Player3,MoveToPoint([3290.2425]))
-    ActionOverride(Player4,MoveToPoint([3240.2395]))
-    ActionOverride(Player5,MoveToPoint([3240.2440]))
-    ActionOverride(Player6,MoveToPoint([3190.2410]))
+    ActionOverride(Player2,MoveToPoint([3330.2310]))
+    ActionOverride(Player3,MoveToPoint([3375.2325]))
+    ActionOverride(Player4,MoveToPoint([3330.2345]))
+    ActionOverride(Player5,MoveToPoint([3380.2365]))
+    ActionOverride(Player6,MoveToPoint([3320.2380]))
     MoveToPoint([3340.2395])
+    MoveToPoint([3365.2285])
     // A look back, into the fog.
     Face(W)
     Wait(2)
     Face(NE)
-    // Up the walkway to the door.
+    // On up the walkway to the door.
     ActionOverride(Player2,MoveToPoint([3420.1975]))
     ActionOverride(Player3,MoveToPoint([3430.2020]))
     ActionOverride(Player4,MoveToPoint([3400.2010]))
     ActionOverride(Player5,MoveToPoint([3390.2050]))
     ActionOverride(Player6,MoveToPoint([3435.2045]))
+    MoveToPoint([3370.2150])
     MoveToPoint([3443.1938])
     FadeToColor([20.0],0)
     Wait(1)

@@ -21,14 +21,14 @@
 @512 = ~Can you get us out?~
 
 // Elminster: his offer (also where he starts once you have met him).
-@520 = ~Out? No. Not even me, and I've tried. Away, though... that I can manage. I can part the mist long enough to open a portal, and only to places I know well. A few come to mind, and the portal will show ye each. Shall I open it?~
+@520 = ~Out? No. Not even me, and I've tried. Away, though... that I can manage. I can part the mist long enough to open a portal. Look into it, and it will show ye the paths it can lead ye down. Shall I open it?~
 @524 = ~Not yet. We'll think on it.~
 @525 = ~Open it.~
 
-@530 = ~There. Tell the portal where ye'd go, and step through when ye're ready. Know this: if we meet on the other side, don't expect me to know ye. Time flows differently through these portals. Out there I might not have met ye yet.~
+@530 = ~There. Look into the portal; it can lead ye down many paths. Step through when ye're ready. Know this: if we meet on the other side, don't expect me to know ye. Time flows differently through these portals. Out there I might not have met ye yet.~
 
 // Elminster: once the portal is open.
-@540 = ~The way is open. Tell the portal where ye'd go, and step through when ye're ready.~
+@540 = ~The way is open. Look into the portal; it can lead ye down many paths.~
 @542 = ~We're going.~
 
 // The portal: choosing where to go.
@@ -43,3 +43,7 @@
 @602 = ~The portal ripples. Ice (and wind too) blasts out of the portal.~
 @603 = ~Step through.~
 @604 = ~Not yet.~
+
+// The new-game screen (no double quotes: these go into Lua).
+@700 = ~Adventure Hub~
+@701 = ~An inn that sits nowhere and nowhen, wrapped in mist. Whoever you are and wherever you were bound, the road ended here. The way out is through the people inside: Elminster can open a portal to the start of other tales.~

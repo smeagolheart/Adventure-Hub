@@ -59,6 +59,15 @@ Things most likely to need fixing:
 - The opening's route: its points are set in `hub/baf/S9CUT01.baf` (checked against the
   yard's search map). If someone gets stuck, note where.
 
+## The new-game entry
+
+1. Start a new game and pick "Adventure Hub" from the campaign list (last in the list,
+   with BG1's logo for now). The title and text come from `tra/english/hub.tra` (@700, @701).
+2. Make a character. The game should start in the yard and play the opening.
+   - [ ] The entry shows, with its title and text.
+   - [ ] No intro movie plays, and the opening starts on its own.
+   - [ ] After the portal, Candlekeep, Easthaven and Targos start as they do from a BG1 game.
+
 ## Milestone 2: Elminster and the portal
 
 The install log prints the destinations, for example

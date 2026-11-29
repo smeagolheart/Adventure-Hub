@@ -31,6 +31,9 @@ Milestone 2 (in progress): the three-way opening.
   start by itself), and it skips IWD_EET_Integration's launcher areas.
 - Easthaven and Targos are offered only when their areas (`ID1006`, `IW1000`) exist,
   which IWD_EET_Integration adds.
+- A new-game entry, "Adventure Hub" (campaign `S9HUB`, `hub/campaign.tpa`): chargen, then
+  the opening in the yard. It shows in EET's own campaign list and in Infinity UI++'s.
+  It uses BG1's campaign settings otherwise, and BG1's logo for now.
 - The hub has no music or tavern chatter, and the yard is always night without touching
   the game clock.
 

@@ -1,0 +1,108 @@
+// The hub's own entry on the new-game screen: campaign S9HUB.
+// A new game there starts in the yard (S9YARD), where the opening cutscene plays.
+// Everything else (world script, dialogue files, years, chargen texts) is BG1's, since
+// the portal does not switch campaigns and Candlekeep is the first door.
+//
+// Pieces, the way IWD_EET_Integration adds its IWD campaigns:
+//   S9STARTA.2DA, S9STARTP.2DA  start point and party positions (from BG1's)
+//   CAMPAIGN.2DA                an S9HUB row (BG1's, with our start files, no intro movie)
+//   M_K#TBL.LUA (EET)           an entry in startCampaignData, and its title and text
+//                               in eetStrings
+//   BGEE.LUA                    const.START_CAMPAIGN_S9HUB (its place in startCampaignData)
+//   UI.MENU (Infinity UI++)     an entry in its own EET campaign list (rgGetGameCampaigns),
+//                               which it uses instead of startCampaignData
+// Entries are added at the end of each list, so nobody else's place changes.
+// Uses the yard start points from S9CUT01.baf (Player1 first).
+
+OUTER_TEXT_SPRINT s9_xs ~3120    3070    3070    3020    3020    2970~
+OUTER_TEXT_SPRINT s9_ys ~2410    2395    2440    2410    2455    2425~
+
+COPY_EXISTING ~BGSTARTA.2DA~ ~override/S9STARTA.2DA~
+  REPLACE_TEXTUALLY ~^START_AREA[ %TAB%]+[^ %TAB%%MNL%%LNL%]+~ ~START_AREA          S9YARD~
+  REPLACE_TEXTUALLY ~^START_XPOS[ %TAB%]+[0-9]+~ ~START_XPOS          3120~
+  REPLACE_TEXTUALLY ~^START_YPOS[ %TAB%]+[0-9]+~ ~START_YPOS          2410~
+
+COPY_EXISTING ~BGSTARTP.2DA~ ~override/S9STARTP.2DA~
+  REPLACE_TEXTUALLY ~^START_XPOS[ %TAB%][^%MNL%%LNL%]*~ ~START_XPOS          %s9_xs%~
+  REPLACE_TEXTUALLY ~^START_YPOS[ %TAB%][^%MNL%%LNL%]*~ ~START_YPOS          %s9_ys%~
+
+// CAMPAIGN.2DA: a copy of BG1's row.
+OUTER_TEXT_SPRINT bg1_row ~~
+COPY_EXISTING ~campaign.2da~ ~override~
+  REPLACE_EVALUATE ~^\(BG1[ %TAB%][^%MNL%%LNL%]*\)~ BEGIN
+    TEXT_SPRINT bg1_row ~%MATCH1%~
+  END ~%MATCH1%~
+  BUT_ONLY
+ACTION_IF ~%bg1_row%~ STRING_EQUAL ~~ BEGIN
+  FAIL ~Adventure Hub: found no BG1 row in CAMPAIGN.2DA to copy.~
+END
+OUTER_PATCH_SAVE s9_row ~%bg1_row%~ BEGIN
+  REPLACE_TEXTUALLY ~^BG1~ ~S9HUB~
+  REPLACE_TEXTUALLY ~[ %TAB%]BGSTARTA[ %TAB%]~ ~ S9STARTA ~
+  REPLACE_TEXTUALLY ~[ %TAB%]BGSTARTP[ %TAB%]~ ~ S9STARTP ~
+  REPLACE_TEXTUALLY ~[ %TAB%]BGINTRO[ %TAB%]~ ~ * ~
+END
+COPY_EXISTING ~campaign.2da~ ~override~
+  PATCH_IF (INDEX_BUFFER (~^S9HUB[ %TAB%]~) < 0) BEGIN
+    SET len = BUFFER_LENGTH
+    READ_BYTE (len - 1) last
+    PATCH_IF (last = 10) BEGIN TEXT_SPRINT add ~%s9_row%%LNL%~ END ELSE BEGIN TEXT_SPRINT add ~%LNL%%s9_row%%LNL%~ END
+    SET n = STRING_LENGTH ~%add%~
+    INSERT_BYTES len n
+    WRITE_ASCIIE len ~%add%~ (n)
+  END
+  BUT_ONLY
+
+// The title and text shown on the new-game screen (no double quotes: they go into Lua).
+OUTER_SPRINT s9_title @700
+OUTER_SPRINT s9_text  @701
+
+// EET's campaign list (M_K#TBL.LUA): add S9HUB at the end of startCampaignData,
+// remember its place, and add its strings to eetStrings.
+OUTER_SET s9_index = 0
+COPY_EXISTING ~M_K#TBL.LUA~ ~override~
+  SET start = INDEX_BUFFER (~startCampaignData = {~)
+  PATCH_IF (start >= 0) AND (INDEX_BUFFER (~id = 'S9HUB'~) < 0) BEGIN
+    SET close = INDEX_BUFFER (~^}~ start)
+    // Count the entries before the closing brace: S9HUB comes after them.
+    READ_ASCII start block (close - start)
+    SET count = 0
+    INNER_PATCH ~%block%~ BEGIN
+      REPLACE_EVALUATE ~{id = '~ BEGIN SET count = count + 1 END ~{id = '~
+    END
+    SET s9_index = count + 1
+    TEXT_SPRINT entry ~%TAB%{id = 'S9HUB', name = 'EET_CMP_TITLE_S9HUB', description = 'EET_CMP_TEXT_S9HUB', title = 0, bigLogo = 0, icon = 0, background = 2, button = 2, sidebar = 2, importEnabled = false, tutorialEnabled = false, forceParty = false, cheatAreasTable = cheatAreas},%LNL%~
+    SET n = STRING_LENGTH ~%entry%~
+    INSERT_BYTES close n
+    WRITE_ASCIIE close ~%entry%~ (n)
+  END
+  SET str_at = INDEX_BUFFER (~eetStrings = {~)
+  SET str_have = INDEX_BUFFER (~EET_CMP_TITLE_S9HUB =~)
+  PATCH_IF (str_at >= 0) AND (str_have < 0) BEGIN
+    SET at = INDEX_BUFFER (~%LNL%~ str_at) + 1
+    TEXT_SPRINT entry ~%TAB%EET_CMP_TITLE_S9HUB = "%s9_title%",%LNL%%TAB%EET_CMP_TEXT_S9HUB = "%s9_text%",%LNL%~
+    SET n = STRING_LENGTH ~%entry%~
+    INSERT_BYTES at n
+    WRITE_ASCIIE at ~%entry%~ (n)
+  END
+  BUT_ONLY
+
+// BGEE.LUA: const.START_CAMPAIGN_S9HUB, its place in startCampaignData.
+ACTION_IF s9_index > 0 BEGIN
+  COPY_EXISTING ~BGEE.LUA~ ~override~
+    PATCH_IF (INDEX_BUFFER (~START_CAMPAIGN_S9HUB~) < 0) BEGIN
+      REPLACE_TEXTUALLY ~^\([ %TAB%]*\)START_CAMPAIGN_BG1[ %TAB%]*=[ %TAB%]*\([0-9]+\),~
+        ~\1START_CAMPAIGN_BG1 = \2,%LNL%\1START_CAMPAIGN_S9HUB = %s9_index%,~
+    END
+    BUT_ONLY
+END
+
+// Infinity UI++: its EET campaign list. Added after the tutorial, the last entry.
+COPY_EXISTING ~UI.MENU~ ~override~
+  PATCH_IF (INDEX_BUFFER (~function rgGetGameCampaigns~) >= 0) AND (INDEX_BUFFER (~id = 'S9HUB'~) < 0) BEGIN
+    REPLACE_TEXTUALLY ~^\([ %TAB%]*\)\({id = 'TUT', name = 'EET_CMP_TITLE_TUT',[^%MNL%%LNL%]*title = eetStrings\[[^%MNL%%LNL%]*\)~
+      ~\1\2%LNL%\1{id = 'S9HUB', name = 'EET_CMP_TITLE_S9HUB', description = 'EET_CMP_TEXT_S9HUB', title = eetStrings["EET_CMP_TITLE_S9HUB"], bigLogo = 0, icon = 0, background = 2, button = 2, sidebar = 2, importEnabled = false, tutorialEnabled = false, forceParty = false, cheatAreasTable = cheatAreas},~
+  END
+  BUT_ONLY
+
+PRINT ~Adventure Hub: new-game entry S9HUB (EET list place %s9_index%).~
