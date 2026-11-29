@@ -93,6 +93,16 @@ APPEND ~fogarea.2da~ ~S9YARD               0.80                 120             
 COPY_EXISTING ~S9HUB1.ARE~ ~override~
   LPF S9_REPOINT_TRAVEL STR_VAR old_dest = EVAL ~%up_src%~ new_dest = ~S9HUB2~ END
   LPF S9_TRAVEL_TO_INFO INT_VAR strref = door_text STR_VAR dest_area = EVAL ~%yard_src%~ END
+  // Some of the mist seeps in: the ground floor gets fog too, thinner than outside
+  // (fogarea row below). The hub never clears the weather on the way in, only on the
+  // way out (Weather(NOWEATHER) in S9PORT.d), so the yard's fog follows the party in.
+  WRITE_SHORT 0x48 (THIS BOR 0x4)    // weather enabled
+  WRITE_SHORT 0x4a 0                 // no rain
+  WRITE_SHORT 0x4c 0                 // no snow
+  WRITE_SHORT 0x4e 100               // fog chance (EE only)
+  WRITE_SHORT 0x50 0                 // no lightning
+APPEND ~fogarea.2da~ ~S9HUB1               0.25                 100                  190                  175                  165                  200                  190                  185                  60~
+  UNLESS ~^S9HUB1~
 
 // Upper floor: the stairs lead down to our ground floor and up to our top floor.
 COPY_EXISTING ~S9HUB2.ARE~ ~override~
