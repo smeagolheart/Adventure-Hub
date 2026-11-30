@@ -1,7 +1,8 @@
 // Najim, the djinni from the Black Pits: free of every geas now, yet held by the inn
 // like everyone else. He can part the mist and opens a portal (S9PORT); where it
 // leads is chosen by talking to the portal itself.
-// S9_PORTAL: 1 once he has opened it.
+// S9_PORTAL_OFFERED: 1 once he has offered the portal (the Nameless One only talks
+// about it after that). S9_PORTAL: 1 once he has opened it.
 // "Who's that over there?" only comes up when the Nameless One is in the tavern
 // (component 2 spawns him and sets S9_TNO_SPAWNED).
 
@@ -34,9 +35,9 @@ END
 // Also where the conversation starts once you have met him and the portal is closed.
 IF ~Global("S9_NAJIM_MET","GLOBAL",1) Global("S9_PORTAL","GLOBAL",0)~ THEN BEGIN s9_offer
   SAY @520
-  IF ~~ THEN REPLY @525 DO ~SetGlobal("S9_PORTAL","GLOBAL",1) CreateCreature("S9PORT",[%port_x%.%port_y%],S)~ GOTO s9_opened
-  IF ~~ THEN REPLY @545 GOTO s9_self
-  IF ~~ THEN REPLY @524 EXIT
+  IF ~~ THEN REPLY @525 DO ~SetGlobal("S9_PORTAL_OFFERED","GLOBAL",1) SetGlobal("S9_PORTAL","GLOBAL",1) CreateCreature("S9PORT",[%port_x%.%port_y%],S)~ GOTO s9_opened
+  IF ~~ THEN REPLY @545 DO ~SetGlobal("S9_PORTAL_OFFERED","GLOBAL",1)~ GOTO s9_self
+  IF ~~ THEN REPLY @524 DO ~SetGlobal("S9_PORTAL_OFFERED","GLOBAL",1)~ EXIT
 END
 
 IF ~~ THEN BEGIN s9_opened
