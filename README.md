@@ -67,7 +67,7 @@ adventurehub/
   hub/dlg/               dialogues
   tno/                   component 1: the Nameless One (animation, creature, dialogue,
                          tno/sounds for his voice)
-  portrait/              portraits (S9TNO.bmp: the Nameless One)
+  portrait/              portraits (S9APTLZ.bmp: the portal; S9TNO.bmp: the Nameless One)
   tra/english/           all player-facing text
 docs/testing.md          how to test each milestone in game
 ```
