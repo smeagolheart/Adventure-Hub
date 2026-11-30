@@ -108,6 +108,11 @@ END
 // He is, and you both know it.
 IF ~~ THEN BEGIN njub_djinni
   SAY @909
+  IF ~~ THEN GOTO njub_djinni2
+END
+
+IF ~~ THEN BEGIN njub_djinni2
+  SAY @947
   IF ~~ THEN GOTO njub_more
 END
 
