@@ -1,0 +1,31 @@
+// Component 22: the crossroads door to Dragon's Eye, for a BG1 party back in the
+// hub at its first gate (Najim in Ulgoth's Beard sent them). Needs IWD_EET_Integration's
+// component 160 ("Add IWD1 Easter Egg Content to BG2"), which joins Dragon's Eye to
+// de'Arnise Keep in Amn in his "easter egg" mode (D5_EET_IWD 1; only while D5_IWD_REAL
+// is 0, i.e. the party has never been to Easthaven). Our door switches his mode on and
+// sends the party in by Dragon's Eye's usual way in (ID4001, FR4000). The world map is
+// off for the visit, and both of the cave's ways out are closed (to Icewind Dale's
+// world, To4000, and his to Amn, d5ix1301): Najim waits by the entrance instead, and
+// takes the party back where it stood before the hub (RestorePartyLocations()).
+
+OUTER_SET de_x1 = 460  OUTER_SET de_y1 = 1221
+OUTER_SET de_x2 = 510  OUTER_SET de_y2 = 1200
+OUTER_SET de_x3 = 510  OUTER_SET de_y3 = 1250
+OUTER_SET de_x4 = 560  OUTER_SET de_y4 = 1225
+OUTER_SET de_x5 = 470  OUTER_SET de_y5 = 1275
+OUTER_SET de_x6 = 560  OUTER_SET de_y6 = 1175
+OUTER_SET nde_x = 400  OUTER_SET nde_y = 1250   // Najim, by the entrance
+
+ACTION_IF NOT (FILE_EXISTS_IN_GAME ~ID4001.BCS~ AND FILE_EXISTS_IN_GAME ~S9NAJUB.CRE~ AND FILE_EXISTS_IN_GAME ~BGMAP.WMP~) BEGIN
+  FAIL ~Adventure Hub: the Dragon's Eye door needs Dragon's Eye (ID4001), SoD's world map, and Najim in Ulgoth's Beard (the main component).~
+END
+
+COPY_EXISTING ~S9NAJUB.CRE~ ~override/S9NAJDE.CRE~
+  WRITE_ASCIIE 0x280 ~S9NAJDE~ #32
+  WRITE_ASCIIE 0x2cc ~S9NAJDE~ #8
+
+COMPILE EVALUATE_BUFFER ~adventurehub/dragoneye/S9NAJDE.d~
+                         ~adventurehub/dragoneye/baf~
+EXTEND_BOTTOM ~ID4001.BCS~ ~adventurehub/dragoneye/S9ID4001.baf~ EVALUATE_BUFFER
+
+PRINT ~Adventure Hub: the portal can now open on Dragon's Eye.~

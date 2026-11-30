@@ -1,0 +1,44 @@
+// Added to Dragon's Eye's first level (ID4001), for a visit through the hub's portal
+// (S9_DE_VISIT, dragoneye.tpa): both ways out closed, Najim by the entrance. When the
+// visit is over, IWD_EET_Integration's way out to Amn is opened again, as his mode
+// has it.
+IF
+  Global("S9_DE_VISIT","GLOBAL",1)
+  Global("S9_DE_EXITOFF","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_DE_EXITOFF","GLOBAL",1)
+    TriggerActivation("To4000",FALSE)
+    TriggerActivation("d5ix1301",FALSE)
+    Continue()
+END
+
+IF
+  Global("S9_DE_VISIT","GLOBAL",1)
+  Global("S9_NAJDE_SPAWNED","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJDE_SPAWNED","GLOBAL",1)
+    CreateCreature("S9NAJDE",[%nde_x%.%nde_y%],E)
+    Continue()
+END
+
+IF
+  Global("S9_DE_VISIT","GLOBAL",0)
+  Global("S9_DE_EXITOFF","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_DE_EXITOFF","GLOBAL",0)
+    TriggerActivation("d5ix1301",TRUE)
+    Continue()
+END
+
+IF
+  Global("S9_DE_VISIT","GLOBAL",0)
+  Global("S9_NAJDE_SPAWNED","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJDE_SPAWNED","GLOBAL",0)
+    ActionOverride("S9NAJDE",DestroySelf())
+    Continue()
+END

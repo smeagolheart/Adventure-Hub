@@ -8,6 +8,7 @@
 //   Amn (Shadows of Amn)          main component: EET's direct BG1-to-SoA transition
 //   11 Easthaven (Icewind Dale)   needs IWD1_EET's ID1006
 //   12 Targos (Icewind Dale II)   needs IWD2_EET's IW1000
+//   22 Dragon's Eye (first gate)  needs IWD_EET_Integration's component 160
 // A door's condition in the dialogue is True() when it is offered, False() if not.
 
 ACTION_IF NOT VARIABLE_IS_SET s9_door BEGIN OUTER_SET s9_door = 0 END
@@ -27,6 +28,7 @@ END
 OUTER_TEXT_SPRINT bg1_ok ~True()~
 LAF S9_DOOR INT_VAR comp = 11 RET id1_ok = ok END
 LAF S9_DOOR INT_VAR comp = 12 RET id2_ok = ok END
+LAF S9_DOOR INT_VAR comp = 22 RET de_ok = ok END
 // Amn uses EET's own transition. Should a later EET ever rename those files, the hub
 // still installs, without the Amn door.
 ACTION_IF (FILE_EXISTS_IN_GAME ~C#EBG122.BCS~ AND FILE_EXISTS_IN_GAME ~K#TELBGT.CRE~) BEGIN
@@ -36,5 +38,5 @@ END ELSE BEGIN
   PRINT @27
 END
 
-PRINT ~Adventure Hub: the portal offers Candlekeep %bg1_ok%, Easthaven %id1_ok%, Targos %id2_ok%, Amn %bg2_ok%.~
+PRINT ~Adventure Hub: the portal offers Candlekeep %bg1_ok%, Easthaven %id1_ok%, Targos %id2_ok%, Amn %bg2_ok%, Dragon's Eye %de_ok%.~
 COMPILE EVALUATE_BUFFER ~adventurehub/hub/dlg/S9PORT.d~

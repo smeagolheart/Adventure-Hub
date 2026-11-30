@@ -1,0 +1,23 @@
+// Trip cutscene: the hub's portal to Dragon's Eye (dragoneye.tpa), like the other
+// portal trips (hub/baf/S9GO*.baf): Player1 sends each of the others, then leaves.
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    FadeToColor([20.0],0)
+    Wait(1)
+    ActionOverride(Player2,LeaveAreaLUA("ID4001","",[%de_x2%.%de_y2%],E))
+    ActionOverride(Player3,LeaveAreaLUA("ID4001","",[%de_x3%.%de_y3%],E))
+    ActionOverride(Player4,LeaveAreaLUA("ID4001","",[%de_x4%.%de_y4%],E))
+    ActionOverride(Player5,LeaveAreaLUA("ID4001","",[%de_x5%.%de_y5%],E))
+    ActionOverride(Player6,LeaveAreaLUA("ID4001","",[%de_x6%.%de_y6%],E))
+    LeaveAreaLUAPanic("ID4001","",[%de_x1%.%de_y1%],E)
+    LeaveAreaLUA("ID4001","",[%de_x1%.%de_y1%],E)
+    MultiPlayerSync()
+    Wait(1)
+    MoveViewObject(Player1,INSTANT)
+    FadeFromColor([20.0],0)
+    EndCutSceneMode()
+END

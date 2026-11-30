@@ -51,6 +51,11 @@ outside Hjollder's hut in Kuldahar, sends an Icewind Dale party to Ulgoth's Bear
 (with Mendas' sea charts) for Ice Island, Werewolf Island and Durlag's Tower, with the
 world map off for the visit, and brings them home again.
 
+Component 22 (needs IWD_EET_Integration's component 160): the crossroads door to
+Dragon's Eye. A BG1 party back in the hub at its first gate can step through to
+Dragon's Eye, in that mod's own version for a party that has never been to Icewind
+Dale; Najim by the entrance brings them back.
+
 Optional component 1: the Nameless One (`S9TNO`), Planescape: Torment's hero, in the
 tavern as an easter egg: his own animation (PST's sprites in Icewind Dale's layout),
 his dialogue, and a body that won't stay dead. Najim can tell you about him.
@@ -76,6 +81,7 @@ adventurehub/
   hub/people.tpa         Najim, the portal, and where each destination starts
   hub/beard/             Najim in Ulgoth's Beard, who sends a party back to the hub
   crossing/              component 21: the crossing from Icewind Dale to Ulgoth's Beard
+  dragoneye/             component 22: the crossroads door to Dragon's Eye
   hub/baf/               area scripts and cutscenes (S9GO*: the trips)
   hub/dlg/               dialogues
   tno/                   component 1: the Nameless One (animation, creature, dialogue,

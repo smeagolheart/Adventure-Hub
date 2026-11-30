@@ -194,6 +194,23 @@ Home
 - [ ] A BG1 party (started in Candlekeep) in Ulgoth's Beard travels as normal, and its
       Najim there is the stranger.
 
+## Component 22: the crossroads door to Dragon's Eye
+
+Needs IWD_EET_Integration's component 160. Install 0, 21 (optional), 22. With a BG1
+party, go to Ulgoth's Beard and let Najim send you to the hub.
+
+- [ ] The portal ("restless") offers Dragon's Eye, Amn and "Back where I came from".
+      Dragon's Eye isn't offered to a party that has been to Easthaven.
+- [ ] Its view: "Through it you see what appears to be a dragon's eye." Step through:
+      the party arrives at Dragon's Eye's entrance (ID4001).
+- [ ] The world map is off, and both of the cave's ways out (west side) do nothing.
+- [ ] Najim waits by the entrance: "There you are..."; after Yxunomei, "Done? Good..."
+- [ ] IWD_EET_Integration's level skipping works as his version does.
+- [ ] "Take us back to Ulgoth's Beard": time stop, flashes, and the party is back in
+      the village tavern where it stood; the world map works again.
+- [ ] Afterwards the portal no longer offers Dragon's Eye.
+- [ ] Later, in SoA, his way into Dragon's Eye from de'Arnise Keep still works.
+
 ## Still to build: the campaign entry
 
 A new campaign on EET needs more than a `CAMPAIGN.2DA` row. The new-game screen is

@@ -44,6 +44,7 @@
 @522 = ~Easthaven, in Icewind Dale.~
 @523 = ~Targos, in the Ten Towns of Icewind Dale, too.~
 @526 = ~Amn, where the shadows are long.~
+@527 = ~Dragon's Eye, in Icewind Dale.~
 
 @606 = ~The portal ripples, restless. It shows more than it did before.~
 @590 = ~Back where I came from.~
@@ -54,6 +55,7 @@
 @602 = ~The portal ripples. Ice (and wind too) blasts out of the portal.~
 @607 = ~The portal ripples. Cold stone, a cage, and a voice that does not care if you scream. Whoever steps through wakes there, seasoned enough for what waits, and without their gear.~
 @591 = ~The portal ripples. Through it you see the place you just left, just as you left it.~
+@608 = ~The portal ripples. Through it you see what appears to be a dragon's eye.~
 @603 = ~Step through.~
 @604 = ~Not yet.~
 
@@ -178,3 +180,7 @@
 @984 = ~Not yet.~
 @985 = ~I'll be here.~
 @990 = ~Back to Ulgoth's Beard, then.~
+
+// Najim at Dragon's Eye (component 22, S9NAJDE). Not recorded yet.
+@992 = ~There you are. I had a feeling I'd find you down here. When you're ready to leave, I'll take you back.~
+@993 = ~Done? Good. Something down here stopped breathing a while ago, and the whole place feels lighter for it.~

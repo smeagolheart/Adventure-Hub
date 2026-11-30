@@ -9,7 +9,7 @@
 // script (S9_TO_AMN in S9HUB1.baf), which raises the party's XP and starts EET's own
 // way to Shadows of Amn.
 // S9_DEPARTED records the last destination (1, 2, 3, 4 for Amn, 5 back where the party
-// came from).
+// came from, 6 Dragon's Eye).
 
 BEGIN S9PORT
 
@@ -28,8 +28,21 @@ END
 // side trips will be added here.
 IF ~Global("S9_GATE","GLOBAL",1)~ THEN BEGIN s9_ask_gate1
   SAY @606
+  IF ~%de_ok% Global("D5_IWD_REAL","GLOBAL",0) Global("SPRITE_IS_DEADYXUNOMEI","GLOBAL",0)~ THEN REPLY @527 GOTO s9_dragoneye
   IF ~%bg2_ok%~ THEN REPLY @526 GOTO s9_amn
   IF ~Global("S9_RETURN","GLOBAL",1)~ THEN REPLY @590 GOTO s9_back
+  IF ~~ THEN REPLY @604 EXIT
+END
+
+// Dragon's Eye (component 22, dragoneye/): only for a party that has never been to
+// Icewind Dale (D5_IWD_REAL 0, IWD_EET_Integration's own rule for his version) and
+// hasn't done it yet. The party's stored places are kept: Najim at Dragon's Eye takes
+// them back there. The world map is off for the visit.
+IF ~~ THEN BEGIN s9_dragoneye
+  SAY @608
+  IF ~~ THEN REPLY @603 DO ~SetGlobal("S9_DEPARTED","GLOBAL",6) SetGlobal("S9_DE_VISIT","GLOBAL",1)
+    SetGlobal("D5_EET_IWD","GLOBAL",1) SetWorldmap("BGMAP")
+    ClearAllActions() StartCutSceneMode() StartCutSceneEx("S9GODE",TRUE)~ EXIT
   IF ~~ THEN REPLY @604 EXIT
 END
 
