@@ -64,8 +64,6 @@ ACTION_IF NOT FILE_EXISTS_IN_GAME ~%bg1_area%.ARE~ BEGIN
   FAIL ~Adventure Hub: could not find Candlekeep (%bg1_area%).~
 END
 
-// Dialogue conditions for each destination: True() when it can be offered.
-OUTER_TEXT_SPRINT bg1_ok ~True()~
 // Candlekeep Revisited plays its own opening when the party first reaches Candlekeep:
 // it moves everyone, fades to black and fades back in itself. While it is still to
 // come, the trip to Candlekeep stays black on arrival, or the party is seen
@@ -75,8 +73,6 @@ ACTION_IF FILE_EXISTS_IN_GAME ~C0CR#000.BCS~ BEGIN
 END ELSE BEGIN
   OUTER_TEXT_SPRINT cr_opening ~False()~
 END
-ACTION_IF FILE_EXISTS_IN_GAME ~%id1_area%.ARE~ BEGIN OUTER_TEXT_SPRINT id1_ok ~True()~ END ELSE BEGIN OUTER_TEXT_SPRINT id1_ok ~False()~ END
-ACTION_IF FILE_EXISTS_IN_GAME ~%id2_area%.ARE~ BEGIN OUTER_TEXT_SPRINT id2_ok ~True()~ END ELSE BEGIN OUTER_TEXT_SPRINT id2_ok ~False()~ END
 
 // BG2: EET's own way from the end of BG1 straight to Shadows of Amn, skipping SoD
 // (the farewell talks at the end of BG1 start it): C#EBG122 moves the party to SoD's
@@ -91,14 +87,8 @@ COPY_EXISTING - ~STARTARE.2DA~ ~override~
     READ_2DA_ENTRY_FORMER s9_soa r 0 key
     PATCH_IF ("%key%" STRING_EQUAL_CASE "START_XP") BEGIN READ_2DA_ENTRY_FORMER s9_soa r 1 bg2_xp END
   END
-ACTION_IF FILE_EXISTS_IN_GAME ~C#EBG122.BCS~ AND FILE_EXISTS_IN_GAME ~K#TELBGT.CRE~ BEGIN
-  OUTER_TEXT_SPRINT bg2_ok ~True()~
-END ELSE BEGIN
-  OUTER_TEXT_SPRINT bg2_ok ~False()~
-END
-PRINT ~Adventure Hub: Shadows of Amn (%bg2_ok%), starting XP %bg2_xp%.~
-
-PRINT ~Adventure Hub: Candlekeep %bg1_area% %bg1_pts% (%bg1_ok%), Easthaven %id1_area% (%id1_ok%), Targos %id2_area% (%id2_ok%).~
+PRINT ~Adventure Hub: Candlekeep %bg1_area% %bg1_pts%; Shadows of Amn starts at %bg2_xp% XP.~
+// Which doors the portal offers is up to the door components (hub/portal.tpa).
 
 // Clear a creature's scripts and permanent states, and make it a neutral bystander
 // with a dialogue and a script name (the same as the dialogue unless given).
@@ -154,10 +144,11 @@ COPY_EXISTING ~BPORTAL1.CRE~ ~override/S9PORT.CRE~
 PRINT ~Adventure Hub: the portal's silent animation is 0x%s9_anim_hex%.~
 
 // The mist: an invisible speaker (BG2's cutscene creature CUTSPY) for the choice at the
-// very start, follow the lamps into the inn or keep to the road to Candlekeep.
+// very start, follow the lamps into the tavern or keep to the road to Candlekeep.
 COPY_EXISTING ~CUTSPY.CRE~ ~override/S9MIST.CRE~
   SAY NAME1 @810
   SAY NAME2 @810
   LPF S9_PREP_CRE STR_VAR dialog = ~S9MIST~ END
 
-COMPILE EVALUATE_BUFFER ~adventurehub/hub/dlg~
+COMPILE EVALUATE_BUFFER ~adventurehub/hub/dlg/S9NAJIM.d~
+                         ~adventurehub/hub/dlg/S9MIST.d~

@@ -11,3 +11,8 @@ END
 
 // The .baf files use %yard_x%, %hub_x%, %najim_x%, %bg1_area% etc. worked out above.
 COMPILE EVALUATE_BUFFER ~adventurehub/hub/baf~
+
+// The portal, with whichever doors are installed (none yet, on a fresh install: the
+// door components come next).
+OUTER_SET s9_door = 0
+INCLUDE ~adventurehub/hub/portal.tpa~

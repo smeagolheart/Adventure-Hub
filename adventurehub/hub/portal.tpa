@@ -1,0 +1,32 @@
+// The portal's doors (S9PORT.d). Each door is its own install component, offered only
+// when what it needs is in the game; the portal is compiled again by the hub and by
+// each door component, offering every door that is installed or being installed
+// now (s9_door, set by adventurehub.tp2). Uninstalling a door puts back the portal as
+// it was before that door, and reinstalling the hub reinstalls the doors after it.
+//   10 Candlekeep (BG1)            needs EET
+//   11 Easthaven (Icewind Dale)    needs IWD_EET_Integration's ID1006
+//   12 Targos (Icewind Dale II)    needs IWD_EET_Integration's IW1000
+//   13 Amn (Shadows of Amn)        needs EET's direct BG1-to-SoA transition
+// A door's condition in the dialogue is True() when it is offered, False() if not.
+
+ACTION_IF NOT VARIABLE_IS_SET s9_door BEGIN OUTER_SET s9_door = 0 END
+
+DEFINE_ACTION_FUNCTION S9_DOOR
+  INT_VAR comp = 0
+  RET ok
+BEGIN
+  OUTER_TEXT_SPRINT ok ~False()~
+  ACTION_IF (s9_door = comp) BEGIN
+    OUTER_TEXT_SPRINT ok ~True()~
+  END ELSE ACTION_IF MOD_IS_INSTALLED ~adventurehub.tp2~ ~%comp%~ BEGIN
+    OUTER_TEXT_SPRINT ok ~True()~
+  END
+END
+
+LAF S9_DOOR INT_VAR comp = 10 RET bg1_ok = ok END
+LAF S9_DOOR INT_VAR comp = 11 RET id1_ok = ok END
+LAF S9_DOOR INT_VAR comp = 12 RET id2_ok = ok END
+LAF S9_DOOR INT_VAR comp = 13 RET bg2_ok = ok END
+
+PRINT ~Adventure Hub: the portal offers Candlekeep %bg1_ok%, Easthaven %id1_ok%, Targos %id2_ok%, Amn %bg2_ok%.~
+COMPILE EVALUATE_BUFFER ~adventurehub/hub/dlg/S9PORT.d~

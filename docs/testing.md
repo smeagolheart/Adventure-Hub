@@ -67,9 +67,11 @@ Things most likely to need fixing:
 
 ## Milestone 2: Najim and the portal
 
-The install log prints the destinations, for example
-`Adventure Hub: Candlekeep BG2600 (True()), Easthaven ID1006 (True()), Targos IW1000 (True()).`
-`False()` means that area is not in the game, and the portal will not offer it.
+Install component 0, then the door components (10 Candlekeep, 11 Easthaven,
+12 Targos, 13 Amn). A door whose requirement is missing is skipped by the installer.
+Each install prints what the portal now offers, for example
+`Adventure Hub: the portal offers Candlekeep True(), Easthaven False(), ...`.
+Uninstalling a door (WeiDU's `--force-uninstall`) takes it off the portal again.
 
 1. Go to the yard as above and let the opening play, or `C:MoveToArea("S9HUB1")`.
 2. Check:
