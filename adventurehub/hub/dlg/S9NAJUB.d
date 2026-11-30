@@ -9,6 +9,8 @@
 //   S9_NJUB_AFTER (LOCALS)  1 once he has greeted them after a trip.
 //   S9_RETURN               1 while the portal can take the party back where it was
 //                           (StorePartyLocations() has their places).
+//   "You're a djinni, aren't you?" only for a party that knows him from the hub
+//   (S9_NAJIM_MET): he laughs it off, a little too loudly.
 //   S9_NAJIM_BACK           0 lets the held Najim greet a party he met before as
 //                           returning; a party that never met him gets his first
 //                           meeting instead.
@@ -47,6 +49,7 @@ IF ~NumTimesTalkedTo(0)~ THEN BEGIN njub_hello
   IF ~~ THEN REPLY @501 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_who
   IF ~~ THEN REPLY @903 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_why
   IF ~~ THEN REPLY @549 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_know
+  IF ~Global("S9_NAJIM_MET","GLOBAL",1)~ THEN REPLY @908 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_djinni
   IF ~~ THEN REPLY @905 GOTO njub_bye
 END
 
@@ -56,6 +59,7 @@ IF ~NumTimesTalkedToGT(0)~ THEN BEGIN njub_hello_again
   IF ~~ THEN REPLY @501 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_who
   IF ~~ THEN REPLY @903 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_why
   IF ~~ THEN REPLY @549 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_know
+  IF ~Global("S9_NAJIM_MET","GLOBAL",1)~ THEN REPLY @908 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_djinni
   IF ~Global("S9_NJUB_ASKED","LOCALS",1)~ THEN REPLY @904 GOTO njub_hint
   IF ~~ THEN REPLY @905 GOTO njub_bye
 END
@@ -66,6 +70,7 @@ IF ~~ THEN BEGIN njub_more
   IF ~~ THEN REPLY @501 GOTO njub_who
   IF ~~ THEN REPLY @903 GOTO njub_why
   IF ~~ THEN REPLY @549 GOTO njub_know
+  IF ~Global("S9_NAJIM_MET","GLOBAL",1)~ THEN REPLY @908 GOTO njub_djinni
   IF ~~ THEN REPLY @904 GOTO njub_hint
   IF ~~ THEN REPLY @905 GOTO njub_bye
 END
@@ -97,6 +102,12 @@ END
 // "Do you know who I am?" Same answer as the Najim in the hub.
 IF ~~ THEN BEGIN njub_know
   SAY @550
+  IF ~~ THEN GOTO njub_more
+END
+
+// He is, and you both know it.
+IF ~~ THEN BEGIN njub_djinni
+  SAY @909
   IF ~~ THEN GOTO njub_more
 END
 
