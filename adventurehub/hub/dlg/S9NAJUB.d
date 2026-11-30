@@ -33,11 +33,6 @@ END
 
 IF ~~ THEN BEGIN njub_trapped
   SAY @942
-  IF ~~ THEN GOTO njub_trapped2
-END
-
-IF ~~ THEN BEGIN njub_trapped2
-  SAY @945
   IF ~~ THEN GOTO njub_again
 END
 
