@@ -1,5 +1,6 @@
 // The people in the inn, and the doors they open.
-//   S9NAJIM  Najim, the djinni from the Black Pits, held here like everyone else. He can part the mist
+//   S9NAJIM  Najim, the djinni from the Black Pits, held here like everyone else (genie
+//            portrait S9NAJG; can't be killed or robbed: S9_PROTECT_CRE). He can part the mist
 //            for one destination at a time and opens a portal there.
 //   S9PORT   the portal he opens. Talking to it (clicking it) picks where it leads and
 //            sends the party through.
@@ -106,14 +107,39 @@ BEGIN
   WRITE_ASCIIE 0x2cc ~%dialog%~ #8           // dialogue
 END
 
+// Plot characters can't be killed, robbed or turned: HP never drops below 1, immune
+// to what kills or removes outright or takes control, never flees, and carries
+// nothing to steal. (The Nameless One gets the same, in tno/tno.tpa.)
+//   op101 immunities: 13 kill, 55 slay, 134 petrification, 209 power word kill,
+//   211 imprisonment, 216 level drain, 238 disintegrate, 24 panic, 106 morale break;
+//   mind control: 5 charm/domination, 3 berserk, 76 feeblemind, 128 confusion,
+//   241 control creature.
+DEFINE_PATCH_FUNCTION S9_PROTECT_CRE BEGIN
+  WRITE_BYTE  0x23f 20               // morale: max
+  WRITE_BYTE  0x240 0                // morale break: never flees
+  WRITE_LONG  0x14 0                 // worth no XP
+  LPF ADD_CRE_EFFECT INT_VAR opcode = 208 target = 1 timing = 9 parameter1 = 1 END
+  PATCH_FOR_EACH op IN 13 55 134 209 211 216 238 24 106 5 3 76 128 241 BEGIN
+    LPF ADD_CRE_EFFECT INT_VAR opcode = 101 target = 1 timing = 9 parameter2 = op END
+  END
+  REMOVE_CRE_ITEMS
+END
+
 // Najim, from Black Pits II's Najim (OHBNAJIM).
 ACTION_IF NOT FILE_EXISTS_IN_GAME ~OHBNAJIM.CRE~ BEGIN
   FAIL ~Adventure Hub: found no Najim to copy (OHBNAJIM).~
 END
+// His portrait is the genie one (adventurehub/portrait/S9NAJG.bmp); the Najims out in
+// the world, in human form, use S9NAJH (hub/beard/beard.tpa).
+COPY ~adventurehub/portrait/S9NAJG.bmp~ ~override~
+COPY ~adventurehub/portrait/S9NAJH.bmp~ ~override~
 COPY_EXISTING ~OHBNAJIM.CRE~ ~override/S9NAJIM.CRE~
   SAY NAME1 @400
   SAY NAME2 @400
   LPF S9_PREP_CRE STR_VAR dialog = ~S9NAJIM~ END
+  WRITE_ASCII 0x34 ~S9NAJG~ #8       // small portrait
+  WRITE_ASCII 0x3c ~S9NAJG~ #8       // large portrait (shown in dialogue)
+  LPF S9_PROTECT_CRE END
 
 // The portal: a copy of BG2's Mysterious Portal (BPORTAL1). Tried and passed over:
 // OHDPORTL shows nothing, and BPORTAL2 only a shadow.
