@@ -1,7 +1,8 @@
 // The portal Najim opens. Talking to it asks where to go; choosing shows the view
 // through it, and "Step through" takes the party there. Talk to it again to choose again.
-// %bg1_ok% etc. are True() or False() at install: whether that door's component is
-// installed (hub/portal.tpa).
+// %bg1_ok% etc. are True() or False() at install: whether the portal offers that door
+// (hub/portal.tpa). Candlekeep and Amn are always offered; each Icewind Dale door only
+// when its component is installed.
 //
 // Each door starts its trip cutscene (hub/baf/S9GO1.baf to S9GO3.baf), which fades
 // out, moves the whole party and fades back in. Amn instead hands over to the inn's

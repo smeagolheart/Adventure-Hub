@@ -21,7 +21,7 @@ Before testing weather or fog:
 
 ## Milestone 1: the inn and the opening
 
-1. Install component 0 on a BG2EE + EET game.
+1. Install component 0 on an EET game.
 2. The install log prints where the party lands inside and where Najim and the
    portal stand, for example `inside [697.458], Najim [641.313], portal [717.308]`.
 3. Start or load any game, open the console (enable `Debug Mode=1` in `Baldur.lua`,
@@ -68,8 +68,10 @@ Things most likely to need fixing:
 
 ## Milestone 2: Najim and the portal
 
-Install component 0, then the door components (10 Candlekeep, 11 Easthaven,
-12 Targos, 13 Amn). A door whose requirement is missing is skipped by the installer.
+Install component 0 (the portal then offers Candlekeep and Amn), then the Icewind
+Dale door components (11 Easthaven, 12 Targos). A door whose mod is missing is
+skipped by the installer. Try 12 without 11 too: the portal should offer Targos and
+not Easthaven.
 Each install prints what the portal now offers, for example
 `Adventure Hub: the portal offers Candlekeep True(), Easthaven False(), ...`.
 Uninstalling a door (WeiDU's `--force-uninstall`) takes it off the portal again.

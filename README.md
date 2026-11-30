@@ -41,10 +41,10 @@ Milestone 2 (in progress): the three-way opening.
 - The hub has no music or tavern chatter, and the yard is always night without touching
   the game clock.
 
-Each of the portal's doors is its own component, offered only when what it needs is
-in the game (`hub/portal.tpa`): 10 Candlekeep (needs EET), 11 Easthaven and
-12 Targos (need IWD_EET_Integration), 13 Amn (needs EET's direct BG1-to-SoA
-transition). The portal offers whichever doors are installed.
+The main component (0) always gives the portal its doors to Candlekeep and Amn (the
+Amn door uses EET's direct BG1-to-SoA transition). The Icewind Dale doors are
+components of their own, offered only when the mod they lead into is installed
+(`hub/portal.tpa`): 11 Easthaven (needs IWD1_EET), 12 Targos (needs IWD2_EET).
 
 Optional component 1: the Nameless One (`S9TNO`), Planescape: Torment's hero, in the
 tavern as an easter egg: his own animation (PST's sprites in Icewind Dale's layout),
@@ -66,7 +66,7 @@ adventurehub/
   adventurehub.tp2       installer
   lib/s9_area.tpa        area cloning and patching helpers
   hub/install.tpa        the install steps for component 0
-  hub/portal.tpa         the portal's doors, compiled again by each door component
+  hub/portal.tpa         the portal's doors, compiled again by each IWD door component
   hub/areas.tpa          builds the yard and the tavern
   hub/people.tpa         Najim, the portal, and where each destination starts
   hub/baf/               area scripts and cutscenes (S9GO*: the trips)

@@ -1,11 +1,9 @@
-@1 = ~Adventure Hub~
-@2 = ~This mod needs Baldur's Gate II: Enhanced Edition or EET installed.~
+@1 = ~Adventure Hub: Main Component (Required)~
+@2 = ~This mod needs EET (Baldur's Gate: Enhanced Edition Trilogy).~
 @7 = ~The Nameless One in the Hub~
-@8 = ~Install the Hub (component 0) first.~
-@20 = ~Portal door: Candlekeep (BG1)~
+@8 = ~Install the main component first.~
 @21 = ~Portal door: Easthaven (Icewind Dale)~
 @22 = ~Portal door: Targos (Icewind Dale II)~
-@23 = ~Portal door: Amn (Shadows of Amn)~
-@25 = ~This door needs EET.~
-@26 = ~This door needs Icewind Dale in EET (IWD_EET_Integration).~
-@27 = ~This door needs EET's direct transition from BG1 to Shadows of Amn.~
+@26 = ~This door needs Icewind Dale in EET (IWD1_EET).~
+@27 = ~Adventure Hub: EET's direct transition from BG1 to Shadows of Amn is missing, so the portal will not offer Amn.~
+@28 = ~This door needs Icewind Dale II in EET (IWD2_EET).~

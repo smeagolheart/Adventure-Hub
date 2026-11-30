@@ -1,12 +1,13 @@
-// The portal's doors (S9PORT.d). Each door is its own install component, offered only
-// when what it needs is in the game; the portal is compiled again by the hub and by
-// each door component, offering every door that is installed or being installed
-// now (s9_door, set by adventurehub.tp2). Uninstalling a door puts back the portal as
-// it was before that door, and reinstalling the hub reinstalls the doors after it.
-//   10 Candlekeep (BG1)            needs EET
-//   11 Easthaven (Icewind Dale)    needs IWD_EET_Integration's ID1006
-//   12 Targos (Icewind Dale II)    needs IWD_EET_Integration's IW1000
-//   13 Amn (Shadows of Amn)        needs EET's direct BG1-to-SoA transition
+// The portal's doors (S9PORT.d). Candlekeep and Amn are part of the main component and
+// always offered (EET is all they need). The Icewind Dale doors are install components
+// of their own; the portal is compiled again by the main component and by each of
+// those, offering every door that is installed or being installed now (s9_door, set by
+// adventurehub.tp2). Uninstalling a door puts back the portal as it was before that
+// door, and reinstalling the main component reinstalls the doors after it.
+//   Candlekeep (BG1)              main component
+//   Amn (Shadows of Amn)          main component: EET's direct BG1-to-SoA transition
+//   11 Easthaven (Icewind Dale)   needs IWD1_EET's ID1006
+//   12 Targos (Icewind Dale II)   needs IWD2_EET's IW1000
 // A door's condition in the dialogue is True() when it is offered, False() if not.
 
 ACTION_IF NOT VARIABLE_IS_SET s9_door BEGIN OUTER_SET s9_door = 0 END
@@ -23,10 +24,17 @@ BEGIN
   END
 END
 
-LAF S9_DOOR INT_VAR comp = 10 RET bg1_ok = ok END
+OUTER_TEXT_SPRINT bg1_ok ~True()~
 LAF S9_DOOR INT_VAR comp = 11 RET id1_ok = ok END
 LAF S9_DOOR INT_VAR comp = 12 RET id2_ok = ok END
-LAF S9_DOOR INT_VAR comp = 13 RET bg2_ok = ok END
+// Amn uses EET's own transition. Should a later EET ever rename those files, the hub
+// still installs, without the Amn door.
+ACTION_IF (FILE_EXISTS_IN_GAME ~C#EBG122.BCS~ AND FILE_EXISTS_IN_GAME ~K#TELBGT.CRE~) BEGIN
+  OUTER_TEXT_SPRINT bg2_ok ~True()~
+END ELSE BEGIN
+  OUTER_TEXT_SPRINT bg2_ok ~False()~
+  PRINT @27
+END
 
 PRINT ~Adventure Hub: the portal offers Candlekeep %bg1_ok%, Easthaven %id1_ok%, Targos %id2_ok%, Amn %bg2_ok%.~
 COMPILE EVALUATE_BUFFER ~adventurehub/hub/dlg/S9PORT.d~

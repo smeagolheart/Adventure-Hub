@@ -11,7 +11,7 @@
 //        (Candlekeep Revisited's, say) are kept. "Keep to the road" uses them too.
 //   ID1  Easthaven, the Winter's Cradle tavern, where IWD itself begins.
 //   ID2  Targos, where IWD2 itself begins.
-// The IWD points are the ones IWD_EET_Integration's own arrival cutscenes use
+// The IWD points are the ones IWD1_EET's and IWD2_EET's own arrival cutscenes use
 // (IDTO1006, IWTO1000). We go there directly and skip its launcher areas (ID0000,
 // IW0000): those are made for bringing a finished BG1 party over, so they take
 // fragile gear and gold and mark BG1 as over (ENDOFBG1), which a new level 1

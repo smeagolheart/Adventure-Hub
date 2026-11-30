@@ -4,7 +4,7 @@
 // runs the cutscene, sends each of the others with ActionOverride, then leaves itself,
 // and the cutscene carries on in the new area. Empty party slots are skipped. Started
 // with StartCutSceneMode() StartCutSceneEx("<name>",TRUE) from a dialogue or script.
-// The globals and master area are what IWD_EET_Integration sets for a new start
+// The globals and master area are what IWD1_EET sets for a new start
 // (ID0000.BCS) and its arrival cutscene (IDTO1006).
 
 IF

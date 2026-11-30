@@ -1,5 +1,5 @@
 // Adventure Hub: a tavern where quest givers send you on standalone adventures.
-// Filename prefix: S9. Installs on BG2EE with EET.
+// Filename prefix: S9. Needs EET.
 
 BACKUP ~weidu_external/backup/adventurehub~
 AUTHOR ~https://github.com/smeagolheart/Adventure-Hub/issues~
@@ -14,20 +14,14 @@ LANGUAGE ~English~ ~english~
   ~adventurehub/tra/english/hub.tra~
   ~adventurehub/tra/english/tno.tra~
 
-// Component 0: the hub itself (the yard and the opening, the tavern, Najim and his
-// portal).
+// Component 0: the main component (the yard and the opening, the tavern, Najim and
+// his portal, with its doors to Candlekeep and Amn, which need only EET).
 BEGIN @1 DESIGNATED 0
 REQUIRE_PREDICATE GAME_IS ~eet~ @2
 INCLUDE ~adventurehub/hub/install.tpa~
 
-// The portal's doors, one component each (hub/portal.tpa). Each is offered only
-// when what it needs is in the game.
-BEGIN @20 DESIGNATED 10
-REQUIRE_COMPONENT ~adventurehub.tp2~ ~0~ @8
-REQUIRE_PREDICATE GAME_IS ~eet~ @25
-OUTER_SET s9_door = 10
-INCLUDE ~adventurehub/hub/portal.tpa~
-
+// The portal's other doors, one component each (hub/portal.tpa). Each is offered only
+// when the mod it leads into is installed.
 BEGIN @21 DESIGNATED 11
 REQUIRE_COMPONENT ~adventurehub.tp2~ ~0~ @8
 REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ID1006.ARE~ @26
@@ -36,14 +30,8 @@ INCLUDE ~adventurehub/hub/portal.tpa~
 
 BEGIN @22 DESIGNATED 12
 REQUIRE_COMPONENT ~adventurehub.tp2~ ~0~ @8
-REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~IW1000.ARE~ @26
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~IW1000.ARE~ @28
 OUTER_SET s9_door = 12
-INCLUDE ~adventurehub/hub/portal.tpa~
-
-BEGIN @23 DESIGNATED 13
-REQUIRE_COMPONENT ~adventurehub.tp2~ ~0~ @8
-REQUIRE_PREDICATE (FILE_EXISTS_IN_GAME ~C#EBG122.BCS~ AND FILE_EXISTS_IN_GAME ~K#TELBGT.CRE~) @27
-OUTER_SET s9_door = 13
 INCLUDE ~adventurehub/hub/portal.tpa~
 
 // Component 1: the Nameless One in the tavern, an optional easter egg.
