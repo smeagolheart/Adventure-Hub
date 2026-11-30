@@ -19,7 +19,7 @@ IF ~NumTimesTalkedTo(0)~ THEN BEGIN tno_hello
   ++ @1015 + tno_enemies
   ++ @1016 + tno_cantdie
   ++ @1018 + tno_bhaal
-  ++ @1019 + tno_morte
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1019 + tno_morte
   + ~Global("S9TNOTattoo","LOCALS",1)~ + @1024 + tno_luck
   ++ @1020 + tno_bye
 END
@@ -35,7 +35,7 @@ IF ~NumTimesTalkedToGT(0)~ THEN BEGIN tno_back
   ++ @1015 + tno_enemies
   ++ @1016 + tno_cantdie
   ++ @1018 + tno_bhaal
-  ++ @1019 + tno_morte
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1019 + tno_morte
   + ~Global("S9TNOTattoo","LOCALS",1)~ + @1024 + tno_luck
   ++ @1020 + tno_bye
 END
@@ -51,7 +51,7 @@ IF ~~ THEN BEGIN tno_more
   ++ @1015 + tno_enemies
   ++ @1016 + tno_cantdie
   ++ @1018 + tno_bhaal
-  ++ @1019 + tno_morte
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1019 + tno_morte
   + ~Global("S9TNOTattoo","LOCALS",1)~ + @1024 + tno_luck
   ++ @1020 + tno_bye
 END
@@ -74,8 +74,9 @@ IF ~~ THEN BEGIN tno_scars
   IF ~~ THEN GOTO tno_more
 END
 
-// He can't read his own back. Reading it to him tells him about Pharod
-// (S9TNOTattoo), and from then on you can wish him luck finding him.
+// He can't read his own back. Reading it to him tells him about Pharod and warns
+// him off a skull (S9TNOTattoo); from then on you can ask whether he has met a talking
+// skull, and wish him luck finding Pharod.
 IF ~~ THEN BEGIN tno_tattoos
   SAY @1033
   ++ @1022 DO ~SetGlobal("S9TNOTattoo","LOCALS",1)~ + tno_tattoos_read
