@@ -1,8 +1,8 @@
-// Front door of the inn, once you are inside.
+// The tavern's way out, once you are inside.
 @200 = ~Gray mist presses against the door, silent and thick. Whatever lies out there, it is not the road you came by.~
 
 // Opening cutscene narration.
-@300 = ~The road vanished into the fog behind you some time ago. Ahead, the lamps of an inn glow through the mist.~
+@300 = ~The road vanished into the fog behind you some time ago. Ahead, the lamps of a lone tavern glow through the mist.~
 
 // Najim's name, for his creature.
 @400 = ~Najim~
@@ -17,7 +17,7 @@
 @503 = ~Never mind.~
 
 @510 = ~Najim, a djinni of the Plane of Air, at your service. Not at your command, mind you: I have worn a geas before, and I don't care to again. I drifted in on the fog much as you did. Making an exit is practically what djinn do, yet this place has me well and truly bottled.~ [S9NJ510]
-@511 = ~An inn that sits nowhere and nowhen. Something old made this place and keeps it, and the mist is its border. Time doesn't run here the way you're used to.~ [S9NJ511]
+@511 = ~A tavern that sits nowhere and nowhen. Something old made this place and keeps it, and the mist is its border. Time doesn't run here the way you're used to.~ [S9NJ511]
 @512 = ~Can you get us out?~
 
 // Najim: his offer (also where he starts once you have met him).
@@ -30,9 +30,9 @@
 // Najim: once the portal is open.
 @540 = ~The way is open. Look into the portal; it can lead you down many paths.~ [S9NJ540]
 @542 = ~We're going.~
-// Why the portal can't take him (or anyone the inn keeps).
+// Why the portal can't take him (or anyone this place keeps).
 @545 = ~Why don't you go through it yourself?~
-@546 = ~Believe me, I've tried. When I step through the portal, I step out right here again. The inn keeps what it has, it seems, and it has me.~ [S9NJ546]
+@546 = ~Believe me, I've tried. When I step through the portal, I step out right here again. This place keeps what it has, it seems, and it has me.~ [S9NJ546]
 @547 = ~What about him over there? Could it take him?~
 @549 = ~Do you know who I am?~
 @550 = ~No.~
@@ -54,9 +54,9 @@
 @604 = ~Not yet.~
 
 // The mist, at the start of a new game.
-@800 = ~The road you were on is gone, swallowed by a gray mist that presses in from every side. Ahead, the lamps of an inn glow warm through the murk. Behind you, faint and far, you can still just make out the road.~
+@800 = ~The road you were on is gone, swallowed by a gray mist that presses in from every side. Ahead, the lamps of a lone tavern glow warm through the murk. Behind you, faint and far, you can still just make out the road.~
 @801 = ~Follow the lamps.~
-@802 = ~Keep to the road. (Skip the inn and begin in Candlekeep.)~
+@802 = ~Keep to the road. (Skip the tavern and begin in Candlekeep.)~
 @810 = ~Mist~
 
 // Najim on the Nameless One (shown only with component 1).
