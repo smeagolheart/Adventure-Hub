@@ -58,6 +58,11 @@ END
 
 IF ~~ THEN BEGIN s9_sent2
   SAY @566
+  IF ~~ THEN GOTO s9_sent3
+END
+
+IF ~~ THEN BEGIN s9_sent3
+  SAY @584
   IF ~~ THEN GOTO s9_back_more
 END
 

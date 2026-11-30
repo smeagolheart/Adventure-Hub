@@ -73,7 +73,8 @@
 @563 = ~You sent me here!~
 @564 = ~Did I? I don't remember doing it. But that isn't impossible. Time runs strangely for me.~
 @565 = ~You were in Ulgoth's Beard, in human form.~
-@566 = ~Was I? Then I was free, once. Or I will be. I suppose I'd have had a reason. Maybe you're going to help me someday. Who knows? I must have my reasons.~
+@566 = ~Was I? Then I was free, once. Or I will be.~
+@584 = ~I suppose I'd have had a reason. Maybe you're going to help me someday. Who knows? I must have my reasons.~
 @567 = ~What changed?~
 @568 = ~You did, I think. You're... heavier. Not around the middle. In the world. The mist only lets the portal show what you're ready for, and you're ready for more now.~
 @569 = ~How long was I gone?~
@@ -102,7 +103,8 @@
 @908 = ~You're no ordinary traveler. You're a djinni, aren't you?~
 @909 = ~*Laughs* A djinni! In Ulgoth's Beard, drinking this ale? If I could grant wishes, I'd start with better ale.~
 @947 = ~Let's keep it at "traveler," hm?~
-@910 = ~I don't think so. I'd remember; I have an excellent memory. It's one of the few things nobody has managed to take from me. Although... no. No, I'm sure.~
+@910 = ~I don't think so. I'd remember; I have an excellent memory. It's one of the few things nobody has managed to take from me.~
+@917 = ~Although... no. No, I'm sure.~
 @911 = ~Najim. A traveler, and something of a mage. I've been other things. Bigger things, some of them.~
 @912 = ~Bigger?~
 @913 = ~I'm not always this shape. It's a long story, and I'm told I tell it badly.~
@@ -123,7 +125,8 @@
 @931 = ~Hold still. Hold your breath too, if you like. It doesn't help, but people like to.~
 @940 = ~Back already? How was it? No, don't tell me. I have a feeling I'll find out someday.~
 @941 = ~You sent me to a tavern in the mist. Another you was trapped there.~
-@942 = ~Did I? Was I? How... unsettling. Was I well? No, don't answer that either.~
+@942 = ~Did I? Was I? How... unsettling.~
+@945 = ~Was I well? No, don't answer that either.~
 @943 = ~Send me again.~
 @944 = ~Well. Shall I send you again, then?~
 @946 = ~You again. Still familiar. Still can't place you.~
