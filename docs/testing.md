@@ -122,8 +122,7 @@ Things most likely to need fixing:
 ## Coming back: Najim in Ulgoth's Beard
 
 Najim, in human form, sits in Ulgoth's Beard's tavern (BG1001, [610.560]) from the
-first visit. The lines aren't recorded yet. To get there quickly from a new BG1 game,
-use the console: `C:MoveToArea("BG1001")`.
+first visit. The lines aren't recorded yet.
 
 - [ ] Najim is there, as a human mage, and nobody comments on him.
 - [ ] First talk: the four questions; "You keep looking at me like you want to say
