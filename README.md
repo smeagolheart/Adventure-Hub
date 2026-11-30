@@ -13,7 +13,7 @@ Filename prefix: `S9`. The plan, what is decided and what is open: [docs/design.
 
 Milestone 1: the inn and the opening cutscene.
 
-- `S9YARD`: the Friendly Arm Inn's exterior, night and fog, used only in the opening cutscene.
+- `S9YARD`: a forest clearing made for the hub (`yard/`, S9990, built with MapSmithEE), night and fog, used only in the opening cutscene.
 - `S9HUB1`: the tavern Black Pits II starts in (`OH8000`, part of BG2EE), one room,
   emptied and revealed. Its way out only shows the mist.
 - `S9CUT01`: the cutscene that walks the party in out of the fog.
@@ -73,6 +73,7 @@ adventurehub/
   hub/dlg/               dialogues
   tno/                   component 1: the Nameless One (animation, creature, dialogue,
                          tno/sounds for his voice)
+  yard/                  the yard's graphics and maps (S9990: night tiles, brightened)
   portrait/              portraits (S9APTLZ.bmp: the portal; S9TNO.bmp: the Nameless One)
   tra/english/           all player-facing text
 docs/testing.md          how to test each milestone in game

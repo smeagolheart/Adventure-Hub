@@ -1,13 +1,11 @@
 // Build the hub's two areas:
-//   S9YARD  outside: a copy of the Friendly Arm Inn's exterior, seen only in the
-//           opening cutscene (always night, fog, no exits). A stand-in until the hub
-//           has an outdoor area of its own.
+//   S9YARD  outside: S9990, a forest clearing made for the hub (with MapSmithEE),
+//           seen only in the opening cutscene (always night, fog, no exits).
 //   S9HUB1  inside: a copy of the tavern Black Pits II starts in (OH8000), one room
 //           with no way out, where play begins. It ships with BG2EE.
 // Area names must be exactly six characters: the engine would not move the party
 // into a five-character S9HUB.
 
-LAF S9_BG1_AREA STR_VAR area = ~AR2300~ RET yard_src = resref END   // BGEE name; EET's found too
 ACTION_IF NOT FILE_EXISTS_IN_GAME ~OH8000.ARE~ BEGIN
   FAIL ~Adventure Hub: could not find the Black Pits II tavern (OH8000).~
 END
@@ -31,30 +29,35 @@ OUTER_SET port_x = 840   OUTER_SET port_y = 450
 PRINT ~Adventure Hub: inside [%hub_x%.%hub_y%], Najim [%najim_x%.%najim_y%], portal [%port_x%.%port_y%].~
 
 // The opening cutscene (S9CUT01) has its own route through the yard; see its notes.
-LAF S9_CLONE_AREA STR_VAR source = EVAL ~%yard_src%~ target = ~S9YARD~ END
+// The yard's graphics and maps (adventurehub/yard). Always night: its night tiles,
+// brightened when the mod was built (by about 2.4 and tinted toward moonlight blue),
+// ship as its only graphics: S9990.WED is the night layout and S9990LM.BMP the night
+// light map. The search, height and light maps are also copied under the yard's own
+// name, whichever name the game looks them up by.
+ACTION_BASH_FOR ~adventurehub/yard~ ~^.+\.\(PVRZ\|TIS\|WED\|BMP\)$~ BEGIN
+  COPY ~%BASH_FOR_FILESPEC%~ ~override/%BASH_FOR_FILE%~
+END
+ACTION_FOR_EACH map IN SR HT LM BEGIN
+  COPY ~adventurehub/yard/S9990%map%.BMP~ ~override/S9YARD%map%.BMP~
+END
+COPY ~adventurehub/yard/S9990.ARE~ ~override/S9YARD.ARE~
+  WRITE_ASCIIE 0x08 ~S9990~ #8       // its graphics
+  WRITE_ASCIIE 0x94 ~S9YARD~ #8      // area script
+  WRITE_SHORT  0x58 0                // no creatures
 LAF S9_CLONE_AREA STR_VAR source = ~OH8000~ target = ~S9HUB1~ END
 
 OUTER_SET door_text = RESOLVE_STR_REF (@200)
 
 // The yard is only ever seen in the opening cutscene: no exits, always fog.
-// The inn sits in a domain of its own, and the mist outside is its border.
+// The tavern sits in a domain of its own, and the mist outside is its border.
 COPY_EXISTING ~S9YARD.ARE~ ~override~
   WRITE_SHORT 0x5a 0                 // no regions, so no exits
-  WRITE_SHORT 0x48 (THIS BAND (BNOT 0x42))   // no day/night cycle (0x02, 0x40): always the night graphics below
+  WRITE_SHORT 0x48 (THIS BAND (BNOT 0x42))   // no day/night cycle (0x02, 0x40): always the night graphics
   WRITE_SHORT 0x48 (THIS BOR 0x4)    // weather enabled
   WRITE_SHORT 0x4a 0                 // no rain
   WRITE_SHORT 0x4c 0                 // no snow
   WRITE_SHORT 0x4e 100               // fog chance (EE only)
   WRITE_SHORT 0x50 0                 // no lightning
-
-// Always night, without touching the game clock: the yard's day graphics and
-// light map become the night ones.
-ACTION_IF FILE_EXISTS ~override/S9YARDN.WED~ BEGIN
-  COPY_EXISTING ~override/S9YARDN.WED~ ~override/S9YARD.WED~
-END
-ACTION_IF FILE_EXISTS ~override/S9YARDLN.BMP~ BEGIN
-  COPY_EXISTING ~override/S9YARDLN.BMP~ ~override/S9YARDLM.BMP~
-END
 
 // The yard is a master area: a new BG1 game starts there now (start.tpa), and the
 // engine crashed at Venture forth when the start area was not in MASTAREA.2DA
@@ -84,8 +87,8 @@ COPY_EXISTING ~S9HUB1.ARE~ ~override~
     END
   END
 
-// No music and no background chatter in the hub: the Friendly Arm's jolly tune and
-// the tavern's crowd would play on into the next area.
+// No music and no background chatter in the hub: the tavern's crowd would play on
+// into the next area.
 ACTION_FOR_EACH area IN S9YARD S9HUB1 BEGIN
   COPY_EXISTING ~%area%.ARE~ ~override~
     LPF S9_NO_MUSIC END

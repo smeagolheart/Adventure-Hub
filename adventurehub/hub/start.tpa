@@ -1,5 +1,5 @@
 // A new Baldur's Gate game starts in the hub: BG1's start files point at the yard.
-// There the mist asks: follow the lamps into the inn (the opening), or keep to the road
+// There the mist asks: follow the lamps to the tavern (the opening), or keep to the road
 // to Candlekeep (where BG1 itself would have started; people.tpa read that first).
 // The hub stays a BG1 game throughout: a brand-new campaign of its own crashed the
 // engine at Venture forth, even when it started in Candlekeep.
@@ -14,11 +14,11 @@ END
 
 COPY_EXISTING ~BGSTARTA.2DA~ ~override~
   REPLACE_TEXTUALLY ~^START_AREA[ %TAB%]+[^ %TAB%%MNL%%LNL%]+~ ~START_AREA          S9YARD~
-  REPLACE_TEXTUALLY ~^START_XPOS[ %TAB%]+[0-9]+~ ~START_XPOS          3120~
-  REPLACE_TEXTUALLY ~^START_YPOS[ %TAB%]+[0-9]+~ ~START_YPOS          2410~
+  REPLACE_TEXTUALLY ~^START_XPOS[ %TAB%]+[0-9]+~ ~START_XPOS          200~
+  REPLACE_TEXTUALLY ~^START_YPOS[ %TAB%]+[0-9]+~ ~START_YPOS          1110~
 
 COPY_EXISTING ~BGSTARTP.2DA~ ~override~
-  REPLACE_TEXTUALLY ~^START_XPOS[ %TAB%][^%MNL%%LNL%]*~ ~START_XPOS          3120    3070    3070    3020    3020    2970~
-  REPLACE_TEXTUALLY ~^START_YPOS[ %TAB%][^%MNL%%LNL%]*~ ~START_YPOS          2410    2395    2440    2410    2455    2425~
+  REPLACE_TEXTUALLY ~^START_XPOS[ %TAB%][^%MNL%%LNL%]*~ ~START_XPOS          200     150     150     100     100     50~
+  REPLACE_TEXTUALLY ~^START_YPOS[ %TAB%][^%MNL%%LNL%]*~ ~START_YPOS          1110    1095    1140    1110    1155    1130~
 
 PRINT ~Adventure Hub: a new BG1 game now starts in the hub's yard.~
