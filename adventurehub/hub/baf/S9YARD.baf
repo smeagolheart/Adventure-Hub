@@ -22,6 +22,6 @@ THEN
     // way out of the hub clears it (Weather(NOWEATHER) in S9PORT.d and S9MIST.d).
     MultiPlayerSync()
     Wait(1)
-    CreateCreature("S9MIST",[200.1110],S)
+    CreateCreature("S9MIST",[950.820],S)
     ActionOverride("S9MIST",StartDialogNoSet(Player1))
 END

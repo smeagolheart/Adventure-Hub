@@ -36,11 +36,11 @@ Before testing weather or fog:
 
 4. Check:
    - [ ] The yard is dark and foggy.
-   - [ ] The party starts on the dirt path at the clearing's west edge, facing right,
-         and walks in straight away, with the narration over Player1's head.
-   - [ ] A little way along Player1 stops, looks back left, then leads everyone across
-         the clearing; nobody gets stuck. The tent and target on the east side never
-         come into view, and the night is dark but readable.
+   - [ ] The party starts in the middle of the meadow ([950.820]), facing right, and
+         walks east straight away, with the narration over Player1's head.
+   - [ ] A little way along Player1 stops, looks back left, then leads everyone on
+         toward the warm glow behind the trees; nobody gets stuck. The night is dark
+         but readable.
    - [ ] The screen fades, and the whole party ends up inside the tavern (`S9HUB1`),
          view centered, with none of Black Pits II's own characters.
    - [ ] The tavern's way out shows the mist message and does not leave.

@@ -2,19 +2,16 @@
 // Started when the mist's "Follow the lamps." is chosen (S9MIST.d), in the yard (S9YARD).
 // It moves the party with JumpToPoint, so it only works when started there.
 //
-// The yard is S9990, a forest clearing made for the hub. The party comes in along the
-// dirt path from the west edge and walks east. A little way along, Player1 stops and
-// looks back west, into the fog the road vanished into, then leads everyone on across
-// the clearing toward the treeline, where the tavern's lamps are said to be. The
-// narration shows during the walk. The camera stays put on the west side of the
-// clearing; the rest of the area stays dark (unexplored). Player1 walks through
-// waypoints so the walk does not depend on long paths.
+// The yard is a meadow among trees made for the hub. The party starts in the middle
+// of it and walks east, toward a warm glow behind the trees (the tavern's lamps). A
+// little way along, Player1 stops and looks back west, into the fog, then leads
+// everyone on toward the light. The narration shows during the walk. The camera stays
+// put; the rest of the meadow stays dark (unexplored).
 // All points checked against the yard's search map (walkable). Player1 first, then
 // Player2 to Player6:
-//   start  (200,1110) (150,1095) (150,1140) (100,1110) (100,1155) (50,1130)
-//   pause  (520,1040) (470,1025) (470,1070) (420,1040) (420,1085) (370,1060)
-//   end    (1300,720) (1250,705) (1250,750) (1200,720) (1200,765) (1150,740)
-//   Player1's waypoints after the pause: (820,960) (1120,830).
+//   start  (950,820) (900,805) (900,850) (850,820) (850,865) (800,840)
+//   pause  (1350,800) (1300,785) (1300,830) (1250,800) (1250,845) (1200,820)
+//   end    (1880,740) (1830,725) (1830,770) (1780,740) (1780,785) (1730,760)
 // ActionOverride on empty party slots does nothing, so all six are listed.
 
 IF
@@ -25,44 +22,42 @@ THEN
     FadeToColor([1.0],0)
     ActionOverride("S9MIST",DestroySelf())
     // Places, facing right (east), the way they are about to walk.
-    JumpToPoint([200.1110])
-    ActionOverride(Player2,JumpToPoint([150.1095]))
-    ActionOverride(Player3,JumpToPoint([150.1140]))
-    ActionOverride(Player4,JumpToPoint([100.1110]))
-    ActionOverride(Player5,JumpToPoint([100.1155]))
-    ActionOverride(Player6,JumpToPoint([50.1130]))
+    JumpToPoint([950.820])
+    ActionOverride(Player2,JumpToPoint([900.805]))
+    ActionOverride(Player3,JumpToPoint([900.850]))
+    ActionOverride(Player4,JumpToPoint([850.820]))
+    ActionOverride(Player5,JumpToPoint([850.865]))
+    ActionOverride(Player6,JumpToPoint([800.840]))
     Face(E)
     ActionOverride(Player2,Face(E))
     ActionOverride(Player3,Face(E))
     ActionOverride(Player4,Face(E))
     ActionOverride(Player5,Face(E))
     ActionOverride(Player6,Face(E))
-    MoveViewPoint([680.930],INSTANT)
+    MoveViewPoint([1420.800],INSTANT)
     // No Weather(FOG) here: starting fog restarts it from nothing, so the fog already
     // there vanished at this point. The yard's own fog is left alone (see S9YARD.baf).
     Wait(1)
     FadeFromColor([30.0],0)
-    // In along the path; the narration shows on the way.
+    // East through the meadow; the narration shows on the way.
     DisplayStringHead(Player1,@300)
-    ActionOverride(Player2,MoveToPoint([470.1025]))
-    ActionOverride(Player3,MoveToPoint([470.1070]))
-    ActionOverride(Player4,MoveToPoint([420.1040]))
-    ActionOverride(Player5,MoveToPoint([420.1085]))
-    ActionOverride(Player6,MoveToPoint([370.1060]))
-    MoveToPoint([520.1040])
+    ActionOverride(Player2,MoveToPoint([1300.785]))
+    ActionOverride(Player3,MoveToPoint([1300.830]))
+    ActionOverride(Player4,MoveToPoint([1250.800]))
+    ActionOverride(Player5,MoveToPoint([1250.845]))
+    ActionOverride(Player6,MoveToPoint([1200.820]))
+    MoveToPoint([1350.800])
     // A look back, into the fog.
     Face(W)
     Wait(2)
-    Face(NE)
-    // On across the clearing, toward the treeline.
-    ActionOverride(Player2,MoveToPoint([1250.705]))
-    ActionOverride(Player3,MoveToPoint([1250.750]))
-    ActionOverride(Player4,MoveToPoint([1200.720]))
-    ActionOverride(Player5,MoveToPoint([1200.765]))
-    ActionOverride(Player6,MoveToPoint([1150.740]))
-    MoveToPoint([820.960])
-    MoveToPoint([1120.830])
-    MoveToPoint([1300.720])
+    Face(E)
+    // On toward the light.
+    ActionOverride(Player2,MoveToPoint([1830.725]))
+    ActionOverride(Player3,MoveToPoint([1830.770]))
+    ActionOverride(Player4,MoveToPoint([1780.740]))
+    ActionOverride(Player5,MoveToPoint([1780.785]))
+    ActionOverride(Player6,MoveToPoint([1730.760]))
+    MoveToPoint([1880.740])
     FadeToColor([20.0],0)
     Wait(1)
     SetGlobal("S9_OPENING_DONE","GLOBAL",1)
