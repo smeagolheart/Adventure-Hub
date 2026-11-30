@@ -73,7 +73,8 @@ The install log prints the destinations, for example
 
 1. Go to the yard as above and let the opening play, or `C:MoveToArea("S9HUB1")`.
 2. Check:
-   - [ ] Najim stands by the back wall of the tavern ([641.313]) and moves normally.
+   - [ ] The party comes in by the door ([998.724]); Najim stands in the middle of the
+         room ([764.511]) and moves normally; the portal opens at [840.450].
    - [ ] Clicking or talking to the portal makes no sound.
    - [ ] The tavern's way out (around [1059.738]) shows the mist's words.
    - [ ] Talking to him: the greeting, "Who are you?" and "Where is this place?" lead to his

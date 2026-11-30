@@ -12,6 +12,7 @@ IF ~Global("S9_NAJIM_MET","GLOBAL",0)~ THEN BEGIN s9_hello
   SAY @500
   IF ~~ THEN REPLY @501 DO ~SetGlobal("S9_NAJIM_MET","GLOBAL",1)~ GOTO s9_who
   IF ~~ THEN REPLY @502 DO ~SetGlobal("S9_NAJIM_MET","GLOBAL",1)~ GOTO s9_where
+  IF ~~ THEN REPLY @549 DO ~SetGlobal("S9_NAJIM_MET","GLOBAL",1)~ GOTO s9_know
   IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @700 DO ~SetGlobal("S9_NAJIM_MET","GLOBAL",1)~ GOTO s9_tno
   IF ~~ THEN REPLY @503 EXIT
 END
@@ -21,6 +22,7 @@ IF ~~ THEN BEGIN s9_who
   IF ~Global("S9_PORTAL","GLOBAL",0)~ THEN REPLY @512 GOTO s9_offer
   IF ~~ THEN REPLY @502 GOTO s9_where
   IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @700 GOTO s9_tno
+  IF ~~ THEN REPLY @549 GOTO s9_know
   IF ~~ THEN REPLY @503 EXIT
 END
 
@@ -29,6 +31,7 @@ IF ~~ THEN BEGIN s9_where
   IF ~Global("S9_PORTAL","GLOBAL",0)~ THEN REPLY @512 GOTO s9_offer
   IF ~~ THEN REPLY @501 GOTO s9_who
   IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @700 GOTO s9_tno
+  IF ~~ THEN REPLY @549 GOTO s9_know
   IF ~~ THEN REPLY @503 EXIT
 END
 
@@ -52,6 +55,7 @@ IF ~Global("S9_NAJIM_MET","GLOBAL",1) Global("S9_PORTAL","GLOBAL",1)~ THEN BEGIN
   IF ~~ THEN REPLY @502 GOTO s9_where
   IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @700 GOTO s9_tno
   IF ~~ THEN REPLY @545 GOTO s9_self
+  IF ~~ THEN REPLY @549 GOTO s9_know
   IF ~~ THEN REPLY @542 EXIT
 END
 
@@ -63,6 +67,7 @@ IF ~~ THEN BEGIN s9_self
   IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @547 GOTO s9_self_tno
   IF ~Global("S9_PORTAL","GLOBAL",0)~ THEN REPLY @525 DO ~SetGlobal("S9_PORTAL","GLOBAL",1) CreateCreature("S9PORT",[%port_x%.%port_y%],S)~ GOTO s9_opened
   IF ~~ THEN REPLY @501 GOTO s9_who
+  IF ~~ THEN REPLY @549 GOTO s9_know
   IF ~~ THEN REPLY @503 EXIT
 END
 
@@ -70,12 +75,23 @@ IF ~~ THEN BEGIN s9_self_tno
   SAY @548
   IF ~Global("S9_PORTAL","GLOBAL",0)~ THEN REPLY @525 DO ~SetGlobal("S9_PORTAL","GLOBAL",1) CreateCreature("S9PORT",[%port_x%.%port_y%],S)~ GOTO s9_opened
   IF ~~ THEN REPLY @501 GOTO s9_who
+  IF ~~ THEN REPLY @549 GOTO s9_know
   IF ~~ THEN REPLY @503 EXIT
 END
 
 // The Nameless One (see above).
 IF ~~ THEN BEGIN s9_tno
   SAY @701
+  IF ~Global("S9_PORTAL","GLOBAL",0)~ THEN REPLY @512 GOTO s9_offer
+  IF ~~ THEN REPLY @501 GOTO s9_who
+  IF ~~ THEN REPLY @502 GOTO s9_where
+  IF ~~ THEN REPLY @549 GOTO s9_know
+  IF ~~ THEN REPLY @503 EXIT
+END
+
+// "Do you know who I am?"
+IF ~~ THEN BEGIN s9_know
+  SAY @550
   IF ~Global("S9_PORTAL","GLOBAL",0)~ THEN REPLY @512 GOTO s9_offer
   IF ~~ THEN REPLY @501 GOTO s9_who
   IF ~~ THEN REPLY @502 GOTO s9_where

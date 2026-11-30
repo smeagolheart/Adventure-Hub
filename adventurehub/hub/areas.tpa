@@ -14,19 +14,19 @@ END
 
 // Inside, where things stand. All checked against OH8000's search map (walkable,
 // with room around them).
-//   hub_*   the party arrives where Black Pits II itself places it (OHBCUT00),
+//   hub_*   the party comes in by the door (around [1059.738]) and stops just inside,
 //           Player1 first (S9GO0)
-//   najim_* Najim, by the back wall
+//   najim_* Najim, in the middle of the room
 //   port_*  the portal he opens, beside him
-OUTER_SET hub_x = 697   OUTER_SET hub_y = 458
-OUTER_SET hub_x1 = 697   OUTER_SET hub_y1 = 458
-OUTER_SET hub_x2 = 766   OUTER_SET hub_y2 = 482
-OUTER_SET hub_x3 = 592   OUTER_SET hub_y3 = 533
-OUTER_SET hub_x4 = 653   OUTER_SET hub_y4 = 577
-OUTER_SET hub_x5 = 701   OUTER_SET hub_y5 = 596
-OUTER_SET hub_x6 = 744   OUTER_SET hub_y6 = 557
-OUTER_SET najim_x = 641  OUTER_SET najim_y = 313
-OUTER_SET port_x = 717   OUTER_SET port_y = 308
+OUTER_SET hub_x = 998   OUTER_SET hub_y = 724
+OUTER_SET hub_x1 = 998   OUTER_SET hub_y1 = 724
+OUTER_SET hub_x2 = 1040  OUTER_SET hub_y2 = 760
+OUTER_SET hub_x3 = 950   OUTER_SET hub_y3 = 700
+OUTER_SET hub_x4 = 1000  OUTER_SET hub_y4 = 770
+OUTER_SET hub_x5 = 950   OUTER_SET hub_y5 = 745
+OUTER_SET hub_x6 = 1040  OUTER_SET hub_y6 = 700
+OUTER_SET najim_x = 764  OUTER_SET najim_y = 511
+OUTER_SET port_x = 840   OUTER_SET port_y = 450
 
 PRINT ~Adventure Hub: inside [%hub_x%.%hub_y%], Najim [%najim_x%.%najim_y%], portal [%port_x%.%port_y%].~
 

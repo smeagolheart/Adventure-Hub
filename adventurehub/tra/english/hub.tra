@@ -34,6 +34,8 @@
 @545 = ~Why don't you go through it yourself?~
 @546 = ~Believe me, I've tried. When I step through the portal, I step out right here again. The inn keeps what it has, it seems, and it has me.~ [S9NJ546]
 @547 = ~What about him over there? Could it take him?~
+@549 = ~Do you know who I am?~
+@550 = ~No.~
 @548 = ~The mist has him as surely as it has me. I made a portal for him. He walked in and came out over there by the bar. You, though... You might still have somewhere to go.~ [S9NJ548]
 
 // The portal: choosing where to go.
