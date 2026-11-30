@@ -31,6 +31,7 @@
 @1023 = ~I can't make it out.~
 @1024 = ~Good luck finding Pharod.~
 @1025 = ~Why not leave through the djinni's portal?~
+@1026 = ~Want me to read the ones on your back?~
 
 // Answers
 @1030 = ~I wish I knew. I woke on a slab in a mortuary with no name and no memory of how I got there. If you hear of someone missing a name, scarred and slightly used, it's probably mine.~ [S9TN1030]
@@ -47,6 +48,7 @@
 @1042 = ~Thank you. If I ever find my way out of here, he's the first one I'll look for. Whoever he is.~ [S9TN1042]
 @1043 = ~Find Pharod, keep the journal, tell no one. Got it. I hope whoever wrote that wasn't lying.~ [S9TN1043]
 @1044 = ~My journal says that Najim made a portal and I stepped into it and stepped out over there. I don't remember this happening but Najim says that's what happened too.~ [S9TN1044]
+@1045 = ~Sure, go ahead.~
 @1040 = ~Farewell. If we meet again, remind me of your name. I'm not good with names. Including my own.~ [S9TN1040]
 
 // Quips when he gets back up

@@ -79,6 +79,12 @@ END
 // skull, and wish him luck finding Pharod.
 IF ~~ THEN BEGIN tno_tattoos
   SAY @1033
+  ++ @1026 + tno_tattoos_go
+  ++ @1021 + tno_more
+END
+
+IF ~~ THEN BEGIN tno_tattoos_go
+  SAY @1045
   ++ @1022 DO ~SetGlobal("S9TNOTattoo","LOCALS",1)~ + tno_tattoos_read
   ++ @1023 + tno_more
 END
