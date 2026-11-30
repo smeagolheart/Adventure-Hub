@@ -44,7 +44,7 @@ THEN
 END
 
 // Now and then, while the party is in sight, a line over his head (like the
-// barks of BG1's townsfolk). Checked once a minute or so: half the time he mentions
+// barks of BG1's townsfolk). Checked once a minute or so: 1 time in 3 he mentions
 // his journal, 1 time in 10 he wonders about the nature of a man. Not while he is
 // "dead" (S9TNOUp is running then).
 IF
@@ -52,12 +52,12 @@ IF
   !GlobalTimerNotExpired("S9TNOBark","LOCALS")
   !GlobalTimerNotExpired("S9TNOUp","LOCALS")
 THEN
-  RESPONSE #50
+  RESPONSE #33
     SetGlobalTimer("S9TNOBark","LOCALS",60)
     DisplayStringHead(Myself,@1060)
   RESPONSE #10
     SetGlobalTimer("S9TNOBark","LOCALS",60)
     DisplayStringHead(Myself,@1061)
-  RESPONSE #40
+  RESPONSE #57
     SetGlobalTimer("S9TNOBark","LOCALS",60)
 END
