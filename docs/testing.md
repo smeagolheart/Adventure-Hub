@@ -204,7 +204,11 @@ party, go to Ulgoth's Beard and let Najim send you to the hub.
 - [ ] Its view: "Through it you see what appears to be a dragon's eye." Step through:
       the party arrives at Dragon's Eye's entrance (ID4001).
 - [ ] The world map is off, and both of the cave's ways out (west side) do nothing.
-- [ ] Najim waits by the entrance: "There you are..."; after Yxunomei, "Done? Good..."
+- [ ] Najim waits by the entrance: "There you are..."; after Yxunomei, "Are you ready
+      to go?"
+- [ ] The Heartstone Gem (HEARTGM, from Yxunomei) comes home with the party. Later,
+      check that it survives the move to Amn: IWD_EET_Integration's SoA chain needs it
+      (Gaelan Bayle takes it instead of his fee, once it's woken in the Severed Hand).
 - [ ] IWD_EET_Integration's level skipping works as his version does.
 - [ ] "Take us back to Ulgoth's Beard": time stop, flashes, and the party is back in
       the village tavern where it stood; the world map works again.
