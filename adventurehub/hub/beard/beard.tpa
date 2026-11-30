@@ -1,0 +1,36 @@
+// Najim in Ulgoth's Beard (S9NAJUB): Najim himself in human form, in the village's
+// tavern (BG1001), with no gate of his own: Ulgoth's Beard has none either (Mendas,
+// Shandalar and Hurgan check no level). He sends the party to the hub's tavern at its
+// first gate (hub/dlg/S9NAJUB.d, hub/baf/S9GOUB.baf), and the portal can send it back.
+//   S9NAJUB  from Najim (OHBNAJIM), as a human mage (animation 0x6200), keeping his
+//            colors, without the djinni's portrait or gear.
+//   S9TSTOP  Time Stop (SPWI909) cut down to about three seconds and cast at once:
+//            time stops while he sends the party, so nobody in the room reacts.
+
+OUTER_SET nub_x = 610   OUTER_SET nub_y = 560
+
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~BG1001.BCS~ BEGIN
+  PRINT ~Adventure Hub: Ulgoth's Beard's tavern (BG1001) has no script; Najim will not be there.~
+END ELSE BEGIN
+  COPY_EXISTING ~SPWI909.SPL~ ~override/S9TSTOP.SPL~
+    LPF ALTER_SPELL_HEADER INT_VAR speed = 0 END
+    LPF DELETE_EFFECT INT_VAR match_opcode = 144 END                     // no disabled buttons
+    LPF ALTER_EFFECT INT_VAR match_opcode = 231 duration = 3 END          // the time stop
+    LPF ALTER_EFFECT INT_VAR match_opcode = 174 match_timing = 4 duration = 3 END  // time resumes: sound
+    LPF ALTER_EFFECT INT_VAR match_opcode = 177 match_timing = 4 duration = 3 END  // time resumes: effect
+
+  COPY_EXISTING ~OHBNAJIM.CRE~ ~override/S9NAJUB.CRE~
+    SAY NAME1 @400
+    SAY NAME2 @400
+    LPF S9_PREP_CRE STR_VAR dialog = ~S9NAJUB~ END
+    WRITE_LONG  0x28 0x6200             // human male mage
+    WRITE_BYTE  0x2f 12                 // skin
+    WRITE_BYTE  0x272 1                 // race: human
+    WRITE_ASCII 0x34 ~None~ #8          // no portrait (the djinni's would not fit)
+    WRITE_ASCII 0x3c ~None~ #8
+    REMOVE_CRE_ITEMS
+
+  COMPILE EVALUATE_BUFFER ~adventurehub/hub/dlg/S9NAJUB.d~
+  EXTEND_BOTTOM ~BG1001.BCS~ ~adventurehub/hub/beard/S9BG1001.baf~ EVALUATE_BUFFER
+  PRINT ~Adventure Hub: Najim sits in Ulgoth's Beard's tavern at [%nub_x%.%nub_y%].~
+END

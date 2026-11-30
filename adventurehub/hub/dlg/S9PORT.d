@@ -8,16 +8,36 @@
 // out, moves the whole party and fades back in. Amn instead hands over to the inn's
 // script (S9_TO_AMN in S9HUB1.baf), which raises the party's XP and starts EET's own
 // way to Shadows of Amn.
-// S9_DEPARTED records the last destination (1, 2, 3, or 4 for Amn).
+// S9_DEPARTED records the last destination (1, 2, 3, 4 for Amn, 5 back where the party
+// came from).
 
 BEGIN S9PORT
 
-IF ~True()~ THEN BEGIN s9_ask
+// At the start: the level-1 doors and Amn.
+IF ~Global("S9_GATE","GLOBAL",0)~ THEN BEGIN s9_ask
   SAY @605
   IF ~%bg1_ok%~ THEN REPLY @521 GOTO s9_candlekeep
   IF ~%id1_ok%~ THEN REPLY @522 GOTO s9_easthaven
   IF ~%id2_ok%~ THEN REPLY @523 GOTO s9_targos
   IF ~%bg2_ok%~ THEN REPLY @526 GOTO s9_amn
+  IF ~~ THEN REPLY @604 EXIT
+END
+
+// At the first gate (S9_GATE 1): never a level-1 start again. Amn, and the way back
+// to where the party came from (S9_RETURN: its places are stored). The first gate's
+// side trips will be added here.
+IF ~Global("S9_GATE","GLOBAL",1)~ THEN BEGIN s9_ask_gate1
+  SAY @606
+  IF ~%bg2_ok%~ THEN REPLY @526 GOTO s9_amn
+  IF ~Global("S9_RETURN","GLOBAL",1)~ THEN REPLY @590 GOTO s9_back
+  IF ~~ THEN REPLY @604 EXIT
+END
+
+// Back where the party came from (S9GOBACK.baf restores the stored places).
+IF ~~ THEN BEGIN s9_back
+  SAY @591
+  IF ~~ THEN REPLY @603 DO ~SetGlobal("S9_DEPARTED","GLOBAL",5) SetGlobal("S9_RETURN","GLOBAL",0)
+    ClearAllActions() StartCutSceneMode() StartCutSceneEx("S9GOBACK",TRUE)~ EXIT
   IF ~~ THEN REPLY @604 EXIT
 END
 
@@ -45,7 +65,7 @@ END
 // Shadows of Amn: see the note at the top.
 IF ~~ THEN BEGIN s9_amn
   SAY @607
-  IF ~~ THEN REPLY @603 DO ~SetGlobal("S9_DEPARTED","GLOBAL",4)
+  IF ~~ THEN REPLY @603 DO ~SetGlobal("S9_DEPARTED","GLOBAL",4) SetGlobal("S9_RETURN","GLOBAL",0)
     SetGlobal("S9_TO_AMN","GLOBAL",1) FadeToColor([20.0],0)~ EXIT
   IF ~~ THEN REPLY @604 EXIT
 END

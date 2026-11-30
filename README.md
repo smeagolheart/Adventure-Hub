@@ -69,6 +69,7 @@ adventurehub/
   hub/portal.tpa         the portal's doors, compiled again by each IWD door component
   hub/areas.tpa          builds the yard and the tavern
   hub/people.tpa         Najim, the portal, and where each destination starts
+  hub/beard/             Najim in Ulgoth's Beard, who sends a party back to the hub
   hub/baf/               area scripts and cutscenes (S9GO*: the trips)
   hub/dlg/               dialogues
   tno/                   component 1: the Nameless One (animation, creature, dialogue,

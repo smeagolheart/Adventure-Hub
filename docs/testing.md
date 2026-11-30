@@ -119,6 +119,32 @@ Things most likely to need fixing:
 - The party's XP is left as it is for now (the IWD starts expect 1,000 and 2,500 XP).
   The XP rules for each path come later.
 
+## Coming back: Najim in Ulgoth's Beard
+
+Najim, in human form, sits in Ulgoth's Beard's tavern (BG1001, [610.560]) from the
+first visit. The lines aren't recorded yet. To get there quickly from a new BG1 game,
+use the console: `C:MoveToArea("BG1001")`.
+
+- [ ] Najim is there, as a human mage, and nobody comments on him.
+- [ ] First talk: the four questions; "You keep looking at me like you want to say
+      something" shows only after one of them. The offer has its own three questions,
+      "Do it" and "Not now".
+- [ ] "Do it": time stops for a few seconds, he casts on each party member, the screen
+      fades, and the whole party lands by the hub's door, each with Dimension Door's
+      flash. If the trip stalls while time is stopped, note it (S9TSTOP's time stop
+      would have to go and keep only its look).
+- [ ] In the tavern, Najim (if met at the start) says "You've returned!" once, then the
+      return list. "You sent me here!" leads to "I must have my reasons."
+      A party that kept to the road at the start gets his first meeting instead, with
+      "You sent me here!" among the replies.
+- [ ] The Nameless One (component 1): "You again. Or someone very like you." once; the
+      adventures question gets "No.", then "Not even a little?" gets the punch line.
+- [ ] The portal now shows "restless" and offers only Amn and "Back where I came from"
+      (no level-1 doors). If it was never opened, Najim's "What now?" opens it.
+- [ ] "Back where I came from": the party lands back in Ulgoth's Beard's tavern, each
+      where they stood, with the flash.
+- [ ] Najim in Ulgoth's Beard then says "Back already?", and can send you again.
+
 ## Still to build: the campaign entry
 
 A new campaign on EET needs more than a `CAMPAIGN.2DA` row. The new-game screen is

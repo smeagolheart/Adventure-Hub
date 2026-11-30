@@ -1,0 +1,163 @@
+// Najim in Ulgoth's Beard (S9NAJUB): Najim himself, in human form, sitting in the
+// village's tavern (BG1001). He is out of time compared with the Najim held in the hub
+// and not in touch with him, so he doesn't know the party, though they look familiar.
+// He sends people places; it's his thing. Once the party has asked him something, the
+// offer comes up, and he sends them (S9GOUB.baf) the way Shandalar sends a party to
+// Ice Island. They land in the hub's tavern, at its first gate (S9_GATE 1).
+//   S9_NJUB_ASKED (LOCALS)  1 once the party has asked him anything: the offer shows.
+//   S9_NAJUB_SENT           1 once he has sent the party (he greets them differently).
+//   S9_NJUB_AFTER (LOCALS)  1 once he has greeted them after a trip.
+//   S9_RETURN               1 while the portal can take the party back where it was
+//                           (StorePartyLocations() has their places).
+//   S9_NAJIM_BACK           0 lets the held Najim greet a party he met before as
+//                           returning; a party that never met him gets his first
+//                           meeting instead.
+
+BEGIN S9NAJUB
+
+// After a trip: the first time, and later times.
+IF ~Global("S9_NAJUB_SENT","GLOBAL",1) Global("S9_NJUB_AFTER","LOCALS",0)~ THEN BEGIN njub_after
+  SAY @940
+  IF ~~ THEN REPLY @941 DO ~SetGlobal("S9_NJUB_AFTER","LOCALS",1)~ GOTO njub_trapped
+  IF ~~ THEN REPLY @943 DO ~SetGlobal("S9_NJUB_AFTER","LOCALS",1)~ GOTO njub_offer
+  IF ~~ THEN REPLY @905 DO ~SetGlobal("S9_NJUB_AFTER","LOCALS",1)~ GOTO njub_bye
+END
+
+IF ~Global("S9_NAJUB_SENT","GLOBAL",1) Global("S9_NJUB_AFTER","LOCALS",1)~ THEN BEGIN njub_after_again
+  SAY @946
+  IF ~~ THEN REPLY @943 GOTO njub_offer
+  IF ~~ THEN REPLY @905 GOTO njub_bye
+END
+
+IF ~~ THEN BEGIN njub_trapped
+  SAY @942
+  IF ~~ THEN GOTO njub_again
+END
+
+IF ~~ THEN BEGIN njub_again
+  SAY @944
+  IF ~~ THEN REPLY @943 GOTO njub_offer
+  IF ~~ THEN REPLY @905 GOTO njub_bye
+END
+
+// First meeting, and coming back to him before any trip.
+IF ~NumTimesTalkedTo(0)~ THEN BEGIN njub_hello
+  SAY @900
+  IF ~~ THEN REPLY @901 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_familiar
+  IF ~~ THEN REPLY @501 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_who
+  IF ~~ THEN REPLY @903 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_why
+  IF ~~ THEN REPLY @549 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_know
+  IF ~~ THEN REPLY @905 GOTO njub_bye
+END
+
+IF ~NumTimesTalkedToGT(0)~ THEN BEGIN njub_hello_again
+  SAY @907
+  IF ~~ THEN REPLY @901 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_familiar
+  IF ~~ THEN REPLY @501 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_who
+  IF ~~ THEN REPLY @903 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_why
+  IF ~~ THEN REPLY @549 DO ~SetGlobal("S9_NJUB_ASKED","LOCALS",1)~ GOTO njub_know
+  IF ~Global("S9_NJUB_ASKED","LOCALS",1)~ THEN REPLY @904 GOTO njub_hint
+  IF ~~ THEN REPLY @905 GOTO njub_bye
+END
+
+IF ~~ THEN BEGIN njub_more
+  SAY @915
+  IF ~~ THEN REPLY @901 GOTO njub_familiar
+  IF ~~ THEN REPLY @501 GOTO njub_who
+  IF ~~ THEN REPLY @903 GOTO njub_why
+  IF ~~ THEN REPLY @549 GOTO njub_know
+  IF ~~ THEN REPLY @904 GOTO njub_hint
+  IF ~~ THEN REPLY @905 GOTO njub_bye
+END
+
+IF ~~ THEN BEGIN njub_familiar
+  SAY @910
+  IF ~~ THEN GOTO njub_more
+END
+
+IF ~~ THEN BEGIN njub_who
+  SAY @911
+  IF ~~ THEN REPLY @912 GOTO njub_bigger
+  IF ~~ THEN REPLY @901 GOTO njub_familiar
+  IF ~~ THEN REPLY @903 GOTO njub_why
+  IF ~~ THEN REPLY @904 GOTO njub_hint
+  IF ~~ THEN REPLY @905 GOTO njub_bye
+END
+
+IF ~~ THEN BEGIN njub_bigger
+  SAY @913
+  IF ~~ THEN GOTO njub_more
+END
+
+IF ~~ THEN BEGIN njub_why
+  SAY @914
+  IF ~~ THEN GOTO njub_more
+END
+
+// "Do you know who I am?" Same answer as the Najim in the hub.
+IF ~~ THEN BEGIN njub_know
+  SAY @550
+  IF ~~ THEN GOTO njub_more
+END
+
+IF ~~ THEN BEGIN njub_hint
+  SAY @916
+  IF ~~ THEN GOTO njub_offer
+END
+
+// The offer, with its own questions.
+IF ~~ THEN BEGIN njub_offer
+  SAY @920
+  IF ~~ THEN REPLY @921 GOTO njub_where
+  IF ~~ THEN REPLY @923 GOTO njub_danger
+  IF ~~ THEN REPLY @925 GOTO njub_return
+  IF ~~ THEN REPLY @927 GOTO njub_go
+  IF ~~ THEN REPLY @928 GOTO njub_wait
+END
+
+IF ~~ THEN BEGIN njub_offer_more
+  SAY @930
+  IF ~~ THEN REPLY @921 GOTO njub_where
+  IF ~~ THEN REPLY @923 GOTO njub_danger
+  IF ~~ THEN REPLY @925 GOTO njub_return
+  IF ~~ THEN REPLY @927 GOTO njub_go
+  IF ~~ THEN REPLY @928 GOTO njub_wait
+END
+
+IF ~~ THEN BEGIN njub_where
+  SAY @922
+  IF ~~ THEN GOTO njub_offer_more
+END
+
+IF ~~ THEN BEGIN njub_danger
+  SAY @924
+  IF ~~ THEN GOTO njub_offer_more
+END
+
+IF ~~ THEN BEGIN njub_return
+  SAY @926
+  IF ~~ THEN GOTO njub_offer_more
+END
+
+IF ~~ THEN BEGIN njub_wait
+  SAY @929
+  IF ~~ THEN EXIT
+END
+
+// The send-off. The party's places are stored first, so the portal can bring them
+// back here. A party that has never met the held Najim gets his first meeting there,
+// not his "You've returned!" (S9_NAJIM_BACK).
+IF ~~ THEN BEGIN njub_go
+  SAY @931
+  IF ~Global("S9_NAJIM_MET","GLOBAL",1)~ THEN DO ~SetGlobal("S9_NAJUB_SENT","GLOBAL",1)
+    SetGlobal("S9_GATE","GLOBAL",1) SetGlobal("S9_RETURN","GLOBAL",1)
+    StorePartyLocations() ClearAllActions() StartCutSceneMode() StartCutSceneEx("S9GOUB",TRUE)~ EXIT
+  IF ~Global("S9_NAJIM_MET","GLOBAL",0)~ THEN DO ~SetGlobal("S9_NAJUB_SENT","GLOBAL",1)
+    SetGlobal("S9_GATE","GLOBAL",1) SetGlobal("S9_RETURN","GLOBAL",1) SetGlobal("S9_NAJIM_BACK","GLOBAL",1)
+    StorePartyLocations() ClearAllActions() StartCutSceneMode() StartCutSceneEx("S9GOUB",TRUE)~ EXIT
+END
+
+IF ~~ THEN BEGIN njub_bye
+  SAY @906
+  IF ~~ THEN EXIT
+END

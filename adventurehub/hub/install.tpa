@@ -3,6 +3,7 @@
 INCLUDE ~adventurehub/hub/areas.tpa~
 INCLUDE ~adventurehub/hub/people.tpa~
 INCLUDE ~adventurehub/hub/start.tpa~
+INCLUDE ~adventurehub/hub/beard/beard.tpa~
 // Voices for the hub's people (Najim). Each line names its sound in hub.tra,
 // e.g. @500 = ~...~ [S9NJ500].
 ACTION_BASH_FOR ~adventurehub/hub/sounds~ ~^.+\.\(wav\|WAV\)$~ BEGIN

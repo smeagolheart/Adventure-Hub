@@ -13,6 +13,7 @@ IF ~NumTimesTalkedTo(0)~ THEN BEGIN tno_hello
   SAY @1000
   ++ @1010 + tno_who
   ++ @1027 + tno_know
+  + ~Global("S9_GATE","GLOBAL",1)~ + @1028 + tno_adv
   ++ @1012 + tno_scars
   + ~Global("S9TNOTattoo","LOCALS",0)~ + @1013 + tno_tattoos
   + ~Global("S9TNOTattoo","LOCALS",1)~ + @1013 + tno_tattoos_again
@@ -26,10 +27,31 @@ IF ~NumTimesTalkedTo(0)~ THEN BEGIN tno_hello
   ++ @1020 + tno_bye
 END
 
+// Back at the first gate (S9_GATE 1), once: he greets the party as a returning face.
+// The first time he meets a party at all, he says hello as usual.
+IF ~Global("S9_GATE","GLOBAL",1) Global("S9TNOBack","LOCALS",0) NumTimesTalkedToGT(0)~ THEN BEGIN tno_return
+  SAY @1005
+  ++ @1010 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_who
+  ++ @1027 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_know
+  ++ @1028 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_adv
+  ++ @1012 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_scars
+  + ~Global("S9TNOTattoo","LOCALS",0)~ + @1013 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_tattoos
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1013 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_tattoos_again
+  ++ @1014 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_how
+  + ~Global("S9_PORTAL_OFFERED","GLOBAL",1)~ + @1025 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_portal
+  ++ @1015 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_enemies
+  ++ @1016 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_cantdie
+  ++ @1018 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_bhaal
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1019 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_morte
+  + ~Global("S9TNOTattoo","LOCALS",1)~ + @1024 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_luck
+  ++ @1020 DO ~SetGlobal("S9TNOBack","LOCALS",1)~ + tno_bye
+END
+
 IF ~NumTimesTalkedToGT(0)~ THEN BEGIN tno_back
   SAY @1001
   ++ @1010 + tno_who
   ++ @1027 + tno_know
+  + ~Global("S9_GATE","GLOBAL",1)~ + @1028 + tno_adv
   ++ @1012 + tno_scars
   + ~Global("S9TNOTattoo","LOCALS",0)~ + @1013 + tno_tattoos
   + ~Global("S9TNOTattoo","LOCALS",1)~ + @1013 + tno_tattoos_again
@@ -47,6 +69,7 @@ IF ~~ THEN BEGIN tno_more
   SAY @1003
   ++ @1010 + tno_who
   ++ @1027 + tno_know
+  + ~Global("S9_GATE","GLOBAL",1)~ + @1028 + tno_adv
   ++ @1012 + tno_scars
   + ~Global("S9TNOTattoo","LOCALS",0)~ + @1013 + tno_tattoos
   + ~Global("S9TNOTattoo","LOCALS",1)~ + @1013 + tno_tattoos_again
@@ -66,6 +89,7 @@ IF ~~ THEN BEGIN tno_more_short
   SAY @1004
   ++ @1010 + tno_who
   ++ @1027 + tno_know
+  + ~Global("S9_GATE","GLOBAL",1)~ + @1028 + tno_adv
   ++ @1012 + tno_scars
   + ~Global("S9TNOTattoo","LOCALS",0)~ + @1013 + tno_tattoos
   + ~Global("S9TNOTattoo","LOCALS",1)~ + @1013 + tno_tattoos_again
@@ -188,6 +212,20 @@ END
 
 IF ~~ THEN BEGIN tno_know
   SAY @1046
+  IF ~GlobalLT("S9TNOMore","LOCALS",2)~ THEN DO ~IncrementGlobal("S9TNOMore","LOCALS",1)~ GOTO tno_more
+  IF ~GlobalGT("S9TNOMore","LOCALS",1)~ THEN GOTO tno_more_short
+END
+
+// "Want to hear about my adventures?" Only once the party has come back (S9_GATE 1).
+IF ~~ THEN BEGIN tno_adv
+  SAY @1046
+  ++ @1029 + tno_adv2
+  + ~GlobalLT("S9TNOMore","LOCALS",2)~ + @1021 DO ~IncrementGlobal("S9TNOMore","LOCALS",1)~ + tno_more
+  + ~GlobalGT("S9TNOMore","LOCALS",1)~ + @1021 + tno_more_short
+END
+
+IF ~~ THEN BEGIN tno_adv2
+  SAY @1048
   IF ~GlobalLT("S9TNOMore","LOCALS",2)~ THEN DO ~IncrementGlobal("S9TNOMore","LOCALS",1)~ GOTO tno_more
   IF ~GlobalGT("S9TNOMore","LOCALS",1)~ THEN GOTO tno_more_short
 END

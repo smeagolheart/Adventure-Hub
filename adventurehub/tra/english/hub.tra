@@ -45,11 +45,15 @@
 @523 = ~Targos, in the Ten Towns of Icewind Dale, too.~
 @526 = ~Amn, where the shadows are long.~
 
+@606 = ~The portal ripples, restless. It shows more than it did before.~
+@590 = ~Back where I came from.~
+
 // The portal: the view through it.
 @600 = ~The portal ripples. You see a great library fortress, and the smell of the sea fills the air.~
 @601 = ~The portal ripples. Ice and wind swirl as one and howl within the portal.~
 @602 = ~The portal ripples. Ice (and wind too) blasts out of the portal.~
 @607 = ~The portal ripples. Cold stone, a cage, and a voice that does not care if you scream. Whoever steps through wakes there, seasoned enough for what waits, and without their gear.~
+@591 = ~The portal ripples. Through it you see the place you just left, just as you left it.~
 @603 = ~Step through.~
 @604 = ~Not yet.~
 
@@ -62,3 +66,61 @@
 // Najim on the Nameless One (shown only with component 1).
 @700 = ~Who's that scar-covered guy over there?~
 @701 = ~Him? Harmless, as far as I can tell. He's been here longer than I have. Talk to him if you like, but don't expect him to know much. Least of all about himself.~ [S9NJ701]
+
+// Najim, when the party comes back (the first gate). Not recorded yet.
+@560 = ~You've returned! Nobody comes back. The mist doesn't give anyone back. I wonder what this means.~
+@562 = ~Anything else? I'm not going anywhere.~
+@563 = ~You sent me here!~
+@564 = ~Did I? I don't remember doing it. But that isn't impossible. Time runs strangely for me.~
+@565 = ~You were in Ulgoth's Beard, in human form.~
+@566 = ~Was I? Then I was free, once. Or I will be. I suppose I'd have had a reason. Maybe you're going to help me someday. Who knows? I must have my reasons.~
+@567 = ~What changed?~
+@568 = ~You did, I think. You're... heavier. Not around the middle. In the world. The mist only lets the portal show what you're ready for, and you're ready for more now.~
+@569 = ~How long was I gone?~
+@570 = ~Here? A moment, or a year. The candles never burn down. You'd be surprised how little that helps.~
+@571 = ~Want to hear about my adventures?~
+@572 = ~Let me stop you there. Everyone who wanders in here has a story, and every one of them is longer than they think.~
+@573 = ~Is the scarred man still here?~
+@574 = ~He is. He hasn't moved. I think he's waiting for someone to tell him who he is. Don't look at me. I already said no.~
+@575 = ~What now?~
+@576 = ~The portal has been restless since you left. There are new places in it. Why don't you take a look? Maybe I can get you out of here one more time.~
+@577 = ~I'll take a look.~
+@578 = ~There. It shows more than it used to. Take a look.~
+@580 = ~Can you send me back where I was?~
+@581 = ~The portal remembers where you came from. Ask it.~
+@582 = ~Will you be here if I come back?~
+@583 = ~Where else would I be?~
+
+// Najim in Ulgoth's Beard, in human form (S9NAJUB). Not recorded yet.
+@900 = ~Hm? Oh. Hello, stranger. Sit, if you like. The ale here is terrible, but at least it's honest about it.~
+@901 = ~You look familiar. Have we met?~
+@903 = ~What brings you to Ulgoth's Beard?~
+@904 = ~You keep looking at me like you want to say something.~
+@905 = ~Farewell.~
+@906 = ~Safe roads. Or interesting ones.~
+@907 = ~Back again, stranger? Sit. The ale hasn't improved.~
+@910 = ~I don't think so. I'd remember; I have an excellent memory. It's one of the few things nobody has managed to take from me. Although... no. No, I'm sure.~
+@911 = ~Najim. A traveler, for now. I've been other things. Bigger things, some of them.~
+@912 = ~Bigger?~
+@913 = ~I'm not always this shape. It's a long story, and I'm told I tell it badly.~
+@914 = ~The quiet. And the edge of the map. Places like this are thin; you can feel the rest of the world pressing through. I like to sit near the seams.~
+@915 = ~Anything else, stranger?~
+@916 = ~Do I? Yes. I suppose I do. This will sound strange... I send people places. It's sort of my thing. And something tells me I should send you.~
+@920 = ~My magic tells me to help you, and it has never been wrong. Not once, in a very long life. I don't know where it will take you. I only know I'm meant to do it.~
+@921 = ~Where would I go?~
+@922 = ~I truly don't know. Somewhere you're needed, or somewhere that needs to meet you. Possibly both.~
+@923 = ~Is it dangerous?~
+@924 = ~Probably. Most worthwhile places are. But you look like you've survived worse than me.~
+@925 = ~Will I be able to come back?~
+@926 = ~I have a feeling you'll come back right here. My feelings are rarely wrong. It's my sense of direction you shouldn't trust.~
+@927 = ~Do it.~
+@928 = ~Not now.~
+@929 = ~I'll be here. I'm good at waiting.~
+@930 = ~So? Shall I?~
+@931 = ~Hold still. Hold your breath too, if you like. It doesn't help, but people like to.~
+@940 = ~Back already? How was it? No, don't tell me. I have a feeling I'll find out someday.~
+@941 = ~You sent me to a tavern in the mist. Another you was trapped there.~
+@942 = ~Did I? Was I? How... unsettling. Was I well? No, don't answer that either.~
+@943 = ~Send me again.~
+@944 = ~Well. Shall I send you again, then?~
+@946 = ~You again. Still familiar. Still can't place you.~

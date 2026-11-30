@@ -14,6 +14,7 @@
 @1002 = ~You again. You killed me, didn't you? No hard feelings. It doesn't seem to take.~ [S9TN1002]
 @1003 = ~Anything else? Ask away. I have more questions than answers myself.~ [S9TN1003]
 @1004 = ~Anything else?~
+@1005 = ~You again. Or someone very like you. That happens to me a lot.~
 
 // Player replies
 @1010 = ~Who are you?~
@@ -34,6 +35,8 @@
 @1025 = ~Why not leave through the djinni's portal?~
 @1026 = ~Want me to read the ones on your back?~
 @1027 = ~Do you know who I am?~
+@1028 = ~Want to hear about my adventures?~
+@1029 = ~Not even a little?~
 
 // Answers
 @1030 = ~I wish I knew. I woke on a slab in a mortuary with no name and no memory of how I got there. If you hear of someone missing a name, scarred and slightly used, it's probably mine.~ [S9TN1030]
@@ -52,6 +55,7 @@
 @1044 = ~My journal says that Najim made a portal and I stepped into it and stepped out over there. I don't remember this happening but Najim says that's what happened too.~ [S9TN1044]
 @1045 = ~Sure, go ahead.~
 @1046 = ~No.~
+@1048 = ~I've forgotten more adventures than you'll ever have. Literally.~
 @1040 = ~Farewell. If we meet again, remind me of your name. I'm not good with names. Including my own.~ [S9TN1040]
 
 // Quips when he gets back up

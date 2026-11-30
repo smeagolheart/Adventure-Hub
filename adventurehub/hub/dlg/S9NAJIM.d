@@ -4,7 +4,10 @@
 // S9_PORTAL_OFFERED: 1 once he has offered the portal (the Nameless One only talks
 // about it after that). S9_PORTAL: 1 once he has opened it.
 // "Who's that over there?" only comes up when the Nameless One is in the tavern
-// (component 2 spawns him and sets S9_TNO_SPAWNED).
+// (component 1 spawns him and sets S9_TNO_SPAWNED).
+// Coming back at the first gate (S9_GATE 1): the Najim in Ulgoth's Beard (S9NAJUB.d)
+// sends the party here. A party he has met before gets "You've returned!" once
+// (S9_NAJIM_BACK 0 to 1), then the return list (s9_back_more) every time after.
 
 BEGIN S9NAJIM
 
@@ -14,7 +17,92 @@ IF ~Global("S9_NAJIM_MET","GLOBAL",0)~ THEN BEGIN s9_hello
   IF ~~ THEN REPLY @502 DO ~SetGlobal("S9_NAJIM_MET","GLOBAL",1)~ GOTO s9_where
   IF ~~ THEN REPLY @549 DO ~SetGlobal("S9_NAJIM_MET","GLOBAL",1)~ GOTO s9_know
   IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @700 DO ~SetGlobal("S9_NAJIM_MET","GLOBAL",1)~ GOTO s9_tno
+  IF ~Global("S9_NAJUB_SENT","GLOBAL",1)~ THEN REPLY @563 DO ~SetGlobal("S9_NAJIM_MET","GLOBAL",1)~ GOTO s9_sent
   IF ~~ THEN REPLY @503 EXIT
+END
+
+// Coming back (the first gate). The return list is the same in both states.
+IF ~Global("S9_GATE","GLOBAL",1) Global("S9_NAJIM_MET","GLOBAL",1) Global("S9_NAJIM_BACK","GLOBAL",0)~ THEN BEGIN s9_back
+  SAY @560
+  IF ~Global("S9_NAJUB_SENT","GLOBAL",1)~ THEN REPLY @563 DO ~SetGlobal("S9_NAJIM_BACK","GLOBAL",1)~ GOTO s9_sent
+  IF ~~ THEN REPLY @567 DO ~SetGlobal("S9_NAJIM_BACK","GLOBAL",1)~ GOTO s9_changed
+  IF ~~ THEN REPLY @569 DO ~SetGlobal("S9_NAJIM_BACK","GLOBAL",1)~ GOTO s9_long
+  IF ~~ THEN REPLY @571 DO ~SetGlobal("S9_NAJIM_BACK","GLOBAL",1)~ GOTO s9_adv
+  IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @573 DO ~SetGlobal("S9_NAJIM_BACK","GLOBAL",1)~ GOTO s9_still
+  IF ~~ THEN REPLY @575 DO ~SetGlobal("S9_NAJIM_BACK","GLOBAL",1)~ GOTO s9_now
+  IF ~Global("S9_RETURN","GLOBAL",1)~ THEN REPLY @580 DO ~SetGlobal("S9_NAJIM_BACK","GLOBAL",1)~ GOTO s9_sendback
+  IF ~~ THEN REPLY @582 DO ~SetGlobal("S9_NAJIM_BACK","GLOBAL",1)~ GOTO s9_willbe
+  IF ~~ THEN REPLY @503 DO ~SetGlobal("S9_NAJIM_BACK","GLOBAL",1)~ EXIT
+END
+
+IF ~Global("S9_GATE","GLOBAL",1) Global("S9_NAJIM_MET","GLOBAL",1) Global("S9_NAJIM_BACK","GLOBAL",1)~ THEN BEGIN s9_back_more
+  SAY @562
+  IF ~Global("S9_NAJUB_SENT","GLOBAL",1)~ THEN REPLY @563 GOTO s9_sent
+  IF ~~ THEN REPLY @567 GOTO s9_changed
+  IF ~~ THEN REPLY @569 GOTO s9_long
+  IF ~~ THEN REPLY @571 GOTO s9_adv
+  IF ~Global("S9_TNO_SPAWNED","GLOBAL",1)~ THEN REPLY @573 GOTO s9_still
+  IF ~~ THEN REPLY @575 GOTO s9_now
+  IF ~Global("S9_RETURN","GLOBAL",1)~ THEN REPLY @580 GOTO s9_sendback
+  IF ~~ THEN REPLY @582 GOTO s9_willbe
+  IF ~~ THEN REPLY @501 GOTO s9_who
+  IF ~~ THEN REPLY @503 EXIT
+END
+
+// "You sent me here!"
+IF ~~ THEN BEGIN s9_sent
+  SAY @564
+  IF ~~ THEN REPLY @565 GOTO s9_sent2
+  IF ~~ THEN REPLY @503 EXIT
+END
+
+IF ~~ THEN BEGIN s9_sent2
+  SAY @566
+  IF ~~ THEN GOTO s9_back_more
+END
+
+IF ~~ THEN BEGIN s9_changed
+  SAY @568
+  IF ~~ THEN GOTO s9_back_more
+END
+
+IF ~~ THEN BEGIN s9_long
+  SAY @570
+  IF ~~ THEN GOTO s9_back_more
+END
+
+IF ~~ THEN BEGIN s9_adv
+  SAY @572
+  IF ~~ THEN GOTO s9_back_more
+END
+
+IF ~~ THEN BEGIN s9_still
+  SAY @574
+  IF ~~ THEN GOTO s9_back_more
+END
+
+// "What now?" The portal shows the first gate's doors now (S9PORT.d). If it was
+// never opened (the party kept to the road at the start), he opens it here.
+IF ~~ THEN BEGIN s9_now
+  SAY @576
+  IF ~Global("S9_PORTAL","GLOBAL",0)~ THEN REPLY @525 DO ~SetGlobal("S9_PORTAL_OFFERED","GLOBAL",1) SetGlobal("S9_PORTAL","GLOBAL",1) CreateCreature("S9PORT",[%port_x%.%port_y%],S)~ GOTO s9_opened2
+  IF ~Global("S9_PORTAL","GLOBAL",1)~ THEN REPLY @577 EXIT
+  IF ~~ THEN REPLY @503 GOTO s9_back_more
+END
+
+IF ~~ THEN BEGIN s9_opened2
+  SAY @578
+  IF ~~ THEN EXIT
+END
+
+IF ~~ THEN BEGIN s9_sendback
+  SAY @581
+  IF ~~ THEN GOTO s9_back_more
+END
+
+IF ~~ THEN BEGIN s9_willbe
+  SAY @583
+  IF ~~ THEN GOTO s9_back_more
 END
 
 IF ~~ THEN BEGIN s9_who

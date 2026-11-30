@@ -1,0 +1,29 @@
+// Trip cutscene: the portal's way back. Puts the whole party back where it stood
+// when it was sent here (StorePartyLocations() before the trip in, for now only by
+// Najim in Ulgoth's Beard), the way the game's own dreams and the Black Pits bring a
+// party home. Each one arrives with Dimension Door's arrival (spdimndr).
+// There is only one set of stored places, shared with the game's dreams and ToB's
+// pocket plane: one of those in between would overwrite it.
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    FadeToColor([20.0],0)
+    Wait(1)
+    RestorePartyLocations()
+    MultiPlayerSync()
+    Wait(1)
+    MoveViewObject(Player1,INSTANT)
+    CreateVisualEffectObject("spdimndr",Player1)
+    CreateVisualEffectObject("spdimndr",Player2)
+    CreateVisualEffectObject("spdimndr",Player3)
+    CreateVisualEffectObject("spdimndr",Player4)
+    CreateVisualEffectObject("spdimndr",Player5)
+    CreateVisualEffectObject("spdimndr",Player6)
+    SmallWait(24)
+    FadeFromColor([20.0],0)
+    Wait(2)
+    EndCutSceneMode()
+END

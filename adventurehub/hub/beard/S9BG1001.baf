@@ -1,0 +1,9 @@
+// Added to Ulgoth's Beard's tavern (BG1001): Najim, in human form (beard.tpa).
+IF
+  Global("S9_NAJUB_SPAWNED","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJUB_SPAWNED","GLOBAL",1)
+    CreateCreature("S9NAJUB",[%nub_x%.%nub_y%],S)
+    Continue()
+END
