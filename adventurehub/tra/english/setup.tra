@@ -4,6 +4,8 @@
 @8 = ~Install the main component first.~
 @21 = ~Portal door: Easthaven (Icewind Dale)~
 @22 = ~Portal door: Targos (Icewind Dale II)~
+@24 = ~Crossing: Kuldahar to Ulgoth's Beard~
 @26 = ~This door needs Icewind Dale in EET (IWD1_EET).~
 @27 = ~Adventure Hub: EET's direct transition from BG1 to Shadows of Amn is missing, so the portal will not offer Amn.~
 @28 = ~This door needs Icewind Dale II in EET (IWD2_EET).~
+@29 = ~This crossing needs Icewind Dale in EET (IWD1_EET).~

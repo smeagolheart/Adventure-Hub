@@ -46,6 +46,11 @@ Amn door uses EET's direct BG1-to-SoA transition). The Icewind Dale doors are
 components of their own, offered only when the mod they lead into is installed
 (`hub/portal.tpa`): 11 Easthaven (needs IWD1_EET), 12 Targos (needs IWD2_EET).
 
+Component 21 (needs IWD1_EET): the crossing from Icewind Dale. Najim, in human form
+outside Hjollder's hut in Kuldahar, sends an Icewind Dale party to Ulgoth's Beard
+(with Mendas' sea charts) for Ice Island, Werewolf Island and Durlag's Tower, with the
+world map off for the visit, and brings them home again.
+
 Optional component 1: the Nameless One (`S9TNO`), Planescape: Torment's hero, in the
 tavern as an easter egg: his own animation (PST's sprites in Icewind Dale's layout),
 his dialogue, and a body that won't stay dead. Najim can tell you about him.
@@ -70,6 +75,7 @@ adventurehub/
   hub/areas.tpa          builds the yard and the tavern
   hub/people.tpa         Najim, the portal, and where each destination starts
   hub/beard/             Najim in Ulgoth's Beard, who sends a party back to the hub
+  crossing/              component 21: the crossing from Icewind Dale to Ulgoth's Beard
   hub/baf/               area scripts and cutscenes (S9GO*: the trips)
   hub/dlg/               dialogues
   tno/                   component 1: the Nameless One (animation, creature, dialogue,

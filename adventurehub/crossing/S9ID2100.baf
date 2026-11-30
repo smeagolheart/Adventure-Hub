@@ -1,0 +1,82 @@
+// Added to Kuldahar (ID2100): Najim, in human form, outside Hjollder's hut
+// (crossing.tpa). He is gone while Kuldahar is under attack, which Icewind Dale runs
+// on KULDAHAR_ATTACK: 1 once Yxunomei is dead, 2 once the party is back in Kuldahar
+// (attackers, a four-day timer, 2100_ATTACK), over at 3 (the party reached the
+// Severed Hand), with KULDAHAR_FORCEREMOVE set, or once the four days are up (the
+// attackers vanish the next time the area loads; here, once nobody is fighting).
+//   S9_NAJKU_AWAY  0 never left, 1 gone for the attack, 2 back after it.
+//   S9_NAJKU_WASAWAY  1 until he has greeted the party after the attack.
+
+// Back once it's over.
+IF
+  Global("S9_NAJKU_AWAY","GLOBAL",1)
+  GlobalGT("KULDAHAR_ATTACK","GLOBAL",2)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJKU_AWAY","GLOBAL",2)
+    SetGlobal("S9_NAJKU_WASAWAY","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("S9_NAJKU_AWAY","GLOBAL",1)
+  !Global("KULDAHAR_FORCEREMOVE","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJKU_AWAY","GLOBAL",2)
+    SetGlobal("S9_NAJKU_WASAWAY","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("S9_NAJKU_AWAY","GLOBAL",1)
+  Global("KULDAHAR_ATTACK","GLOBAL",2)
+  GlobalTimerExpired("2100_ATTACK","GLOBAL")
+  CombatCounter(0)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJKU_AWAY","GLOBAL",2)
+    SetGlobal("S9_NAJKU_WASAWAY","GLOBAL",1)
+    Continue()
+END
+
+// Gone while it's on.
+IF
+  Global("S9_NAJKU_AWAY","GLOBAL",0)
+  Global("KULDAHAR_ATTACK","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJKU_AWAY","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("S9_NAJKU_AWAY","GLOBAL",0)
+  Global("KULDAHAR_ATTACK","GLOBAL",2)
+  Global("KULDAHAR_FORCEREMOVE","GLOBAL",0)
+  !GlobalTimerExpired("2100_ATTACK","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJKU_AWAY","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("S9_NAJKU_AWAY","GLOBAL",1)
+  Exists("S9NAJKU")
+THEN
+  RESPONSE #100
+    ActionOverride("S9NAJKU",DestroySelf())
+    SetGlobal("S9_NAJKU_SPAWNED","GLOBAL",0)
+    Continue()
+END
+
+IF
+  Global("S9_NAJKU_SPAWNED","GLOBAL",0)
+  !Global("S9_NAJKU_AWAY","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJKU_SPAWNED","GLOBAL",1)
+    CreateCreature("S9NAJKU",[%nku_x%.%nku_y%],S)
+    Continue()
+END

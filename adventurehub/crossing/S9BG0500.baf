@@ -1,0 +1,22 @@
+// Added to Durlag's Tower (BG0500): Najim waits by the tower's door while an Icewind
+// Dale party is visiting (S9_IWD_VISIT), to take them back to Ulgoth's Beard
+// (crossing.tpa). Their world map is off, so he is their way back.
+IF
+  Global("S9_IWD_VISIT","GLOBAL",1)
+  Global("S9_NAJDT_SPAWNED","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJDT_SPAWNED","GLOBAL",1)
+    CreateCreature("S9NAJDT",[%ndt_x%.%ndt_y%],SE)
+    Continue()
+END
+
+IF
+  Global("S9_IWD_VISIT","GLOBAL",0)
+  Global("S9_NAJDT_SPAWNED","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJDT_SPAWNED","GLOBAL",0)
+    ActionOverride("S9NAJDT",DestroySelf())
+    Continue()
+END

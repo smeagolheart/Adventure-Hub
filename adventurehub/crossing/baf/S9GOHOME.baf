@@ -1,0 +1,46 @@
+// Trip cutscene, Icewind Dale crossing (crossing.tpa). The look is Shandalar's
+// send-off to Ice Island: time stops, Najim casts DRYAD_TELEPORT on each party
+// member, the screen fades, and each one lands with Dimension Door's arrival. The
+// move itself is the hub's usual one. Each block runs at once for its own actor.
+// Ulgoth's Beard home to Icewind Dale: Najim in the village tavern (S9NAJUB) puts the
+// party back where it stood in Kuldahar (StorePartyLocations() when he sent them, in
+// S9NAJKU.d). The world map was switched back just before (S9NAJUB.d).
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId("S9NAJUB")
+    ReallyForceSpellRES("S9TSTOP",Myself)
+    SmallWait(8)
+    ForceSpell(Player1,DRYAD_TELEPORT)
+    ReallyForceSpell(Player2,DRYAD_TELEPORT)
+    ReallyForceSpell(Player3,DRYAD_TELEPORT)
+    ReallyForceSpell(Player4,DRYAD_TELEPORT)
+    ReallyForceSpell(Player5,DRYAD_TELEPORT)
+    ReallyForceSpell(Player6,DRYAD_TELEPORT)
+END
+
+IF
+  True()
+THEN
+  RESPONSE #100
+    CutSceneId(Player1)
+    SmallWait(70)
+    FadeToColor([20.0],0)
+    SmallWait(24)
+    RestorePartyLocations()
+    MultiPlayerSync()
+    SetGlobal("S9_NAJKU_TRIPBACK","GLOBAL",1)
+    MoveViewObject(Player1,INSTANT)
+    CreateVisualEffectObject("spdimndr",Player1)
+    CreateVisualEffectObject("spdimndr",Player2)
+    CreateVisualEffectObject("spdimndr",Player3)
+    CreateVisualEffectObject("spdimndr",Player4)
+    CreateVisualEffectObject("spdimndr",Player5)
+    CreateVisualEffectObject("spdimndr",Player6)
+    SmallWait(24)
+    FadeFromColor([20.0],0)
+    Wait(2)
+    EndCutSceneMode()
+END

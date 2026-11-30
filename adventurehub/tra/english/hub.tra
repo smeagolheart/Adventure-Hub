@@ -129,3 +129,52 @@
 @943 = ~Send me again.~
 @944 = ~Well. Shall I send you again, then?~
 @946 = ~You again. Still familiar. Still can't place you.~
+
+// Najim in Kuldahar, in human form (crossing component, S9NAJKU). Shares some lines
+// with Najim in Ulgoth's Beard (@9xx above). Not recorded yet.
+@950 = ~Hm? Oh. Hello, stranger. Cold enough for you? I keep meaning to find somewhere warmer, and I keep ending up here.~
+@951 = ~What brings you to Kuldahar?~
+@952 = ~The tree. Have you seen it? Something that old and that warm, in all this ice... Places like this are thin; you can feel the rest of the world pressing through. I like to sit near the seams.~
+@953 = ~You look a little green for where this might take you. I'd wait, if I were you. But I'm not you. Shall I?~
+@954 = ~Then take these first. Sea charts, from a counting house on the Sword Coast. Don't ask how I came by them. You might need them. I have a feeling.~
+@955 = ~And I'll be coming along, in my own way. If you need anything, I'll meet you at the tavern. Hold still.~
+@956 = ~You're alive. Good. I was... elsewhere. I'm told it was bad.~
+@957 = ~Where were you when the town was attacked?~
+@958 = ~Not here. I don't fight other people's fights. I've been made to, once, and I won't be again. It isn't kindness, I know. But it's the one rule I keep.~
+@959 = ~You could have saved people.~
+@960 = ~Maybe. Or I'd have made it worse. Power draws power, and I'd rather not find out what mine would have drawn here.~
+@961 = ~Back already? Good. I've only just got back myself.~
+@988 = ~Back again, stranger? Mind the ice.~
+@989 = ~I see.~
+
+// Najim in Ulgoth's Beard's tavern, for a party from Icewind Dale: the one who came
+// along with them. Not recorded yet.
+@962 = ~There you are. I wondered when you'd find your way in here. What can I do for you?~
+@963 = ~Take us home.~
+@964 = ~Send us to Durlag's Tower.~
+@965 = ~Not with that dagger. I can feel it from here. Whatever it is, it belongs to this place, and I won't carry it anywhere else. Leave it behind, and we'll go.~
+@966 = ~What's wrong with it?~
+@967 = ~I don't know. That's what worries me.~
+@968 = ~Can you help us with this?~
+@969 = ~I can get you there, and I can get you back. What happens in between is yours. That's the bargain I keep with everyone. It's kept me out of trouble for a long time.~
+@970 = ~There are cultists in the village. Can you help?~
+@971 = ~Cultists. Of course there are. No, I'm sorry. I don't fight other people's fights; I've been made to before, and I won't be again. But I'll be here when it's over.~
+@972 = ~So you'll just sit here?~
+@973 = ~That's not nothing. Someone has to be here when you get back.~
+@974 = ~Home, then. Hold still.~
+@976 = ~Durlag's Tower. Hold still. When you're done there, I'll find you.~
+@977 = ~I can do that. But people like that don't stop looking. Whatever they're after, they'll keep coming for it. Better to finish it here, where you know who they are.~
+@978 = ~You're right. We'll finish it.~
+@979 = ~Then get us out of here.~
+@986 = ~Back again? What can I do for you?~
+@987 = ~There you are. Sorry about earlier. It couldn't wait.~
+
+// Najim at Durlag's Tower (S9NAJDT). Not recorded yet.
+@975 = ~I'll meet you at the tavern again. There's just something I need to do first. Hold still.~
+@980 = ~Done? Good. You look like you've earned a rest.~
+@981 = ~Still at it? Take your time. When you're ready to go back, I'll be here.~
+@982 = ~Take us back to Ulgoth's Beard.~
+@983 = ~Hold still. I'll see you at the tavern.~
+@984 = ~Not yet.~
+@985 = ~I'll be here.~
+@990 = ~Back to Ulgoth's Beard, then.~

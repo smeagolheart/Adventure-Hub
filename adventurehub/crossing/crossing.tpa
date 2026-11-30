@@ -1,0 +1,55 @@
+// Component 21: the crossing from Icewind Dale to Ulgoth's Beard.
+// Najim in Kuldahar (S9NAJKU, outside Hjollder's hut) sends an Icewind Dale party to
+// Ulgoth's Beard: a quiet, locked, empty house (BG1007; nothing there is changed, the
+// party is only moved in), with Mendas' sea charts. The world map is off for the visit
+// (SoD's map, BGMAP, has neither Ulgoth's Beard nor Durlag's Tower), so the party
+// can't wander off into BG1. In the village they can do Ice Island (Shandalar, as
+// is), Werewolf Island (Mendas, with the charts) and Durlag's Tower (Najim in the
+// village tavern sends them, S9NAJUB.d, once they've heard of it; Najim at the
+// tower, S9NAJDT, brings them back). Najim in the tavern also sends them home to
+// Kuldahar (RestorePartyLocations(), and the world map back on: WORLDMAP, which EET's
+// BG1, IWD1, IWD2 and SoA campaigns all use).
+// The dialogue for the village tavern's Najim is in the main component (S9NAJUB.d,
+// the S9_IWD_VISIT states); this component adds everything else.
+
+OUTER_TEXT_SPRINT house_area ~BG1007~
+OUTER_SET house_x1 = 380  OUTER_SET house_y1 = 300
+OUTER_SET house_x2 = 340  OUTER_SET house_y2 = 312
+OUTER_SET house_x3 = 300  OUTER_SET house_y3 = 330
+OUTER_SET house_x4 = 280  OUTER_SET house_y4 = 360
+OUTER_SET house_x5 = 260  OUTER_SET house_y5 = 340
+OUTER_SET house_x6 = 320  OUTER_SET house_y6 = 300
+// Outside Durlag's Tower's door (BG0500, by where the tower lets you out, Exit0502).
+OUTER_SET tower_x1 = 2667 OUTER_SET tower_y1 = 2330
+OUTER_SET tower_x2 = 2620 OUTER_SET tower_y2 = 2350
+OUTER_SET tower_x3 = 2710 OUTER_SET tower_y3 = 2350
+OUTER_SET tower_x4 = 2640 OUTER_SET tower_y4 = 2390
+OUTER_SET tower_x5 = 2690 OUTER_SET tower_y5 = 2390
+OUTER_SET tower_x6 = 2600 OUTER_SET tower_y6 = 2400
+OUTER_SET ndt_x = 2540    OUTER_SET ndt_y = 2330    // Najim at the tower
+OUTER_SET nku_x = 2840    OUTER_SET nku_y = 1400    // Najim outside Hjollder's hut (ID2109's door)
+OUTER_SET nub_x = 610     OUTER_SET nub_y = 560     // Najim in the village tavern (as hub/beard/beard.tpa)
+
+ACTION_IF NOT (FILE_EXISTS_IN_GAME ~ID2100.BCS~ AND FILE_EXISTS_IN_GAME ~BG0500.BCS~ AND
+               FILE_EXISTS_IN_GAME ~BG1001.BCS~ AND FILE_EXISTS_IN_GAME ~BG1007.ARE~ AND
+               FILE_EXISTS_IN_GAME ~BGMAP.WMP~ AND FILE_EXISTS_IN_GAME ~S9NAJUB.CRE~) BEGIN
+  FAIL ~Adventure Hub: the crossing needs Kuldahar (ID2100), Ulgoth's Beard and Durlag's Tower, SoD's world map, and Najim in Ulgoth's Beard (the main component).~
+END
+
+// The two other Najims, copies of the one in Ulgoth's Beard.
+COPY_EXISTING ~S9NAJUB.CRE~ ~override/S9NAJKU.CRE~
+  WRITE_ASCIIE 0x280 ~S9NAJKU~ #32
+  WRITE_ASCIIE 0x2cc ~S9NAJKU~ #8
+COPY_EXISTING ~S9NAJUB.CRE~ ~override/S9NAJDT.CRE~
+  WRITE_ASCIIE 0x280 ~S9NAJDT~ #32
+  WRITE_ASCIIE 0x2cc ~S9NAJDT~ #8
+
+COMPILE EVALUATE_BUFFER ~adventurehub/crossing/S9NAJKU.d~
+                         ~adventurehub/crossing/S9NAJDT.d~
+                         ~adventurehub/crossing/baf~
+
+EXTEND_BOTTOM ~ID2100.BCS~ ~adventurehub/crossing/S9ID2100.baf~ EVALUATE_BUFFER
+EXTEND_BOTTOM ~BG0500.BCS~ ~adventurehub/crossing/S9BG0500.baf~ EVALUATE_BUFFER
+EXTEND_BOTTOM ~BG1001.BCS~ ~adventurehub/crossing/S9BG1001X.baf~ EVALUATE_BUFFER
+
+PRINT ~Adventure Hub: Najim waits in Kuldahar at [%nku_x%.%nku_y%]; an Icewind Dale party lands in %house_area%.~

@@ -1,0 +1,38 @@
+// Added to Ulgoth's Beard's tavern (BG1001), for an Icewind Dale party (crossing.tpa):
+// Najim is out on "something he needs to do" after bringing a party back from
+// Durlag's Tower with the Soultaker (S9_NAJUB_AWAY, set in S9NAJDT.d), so nobody asks
+// him for help with the cult's attack. He is back once the cult's wizard
+// (CultWizard2) is dead, or a day later.
+//   S9_NAJUB_GONE  1 while his creature is removed.
+
+IF
+  Global("S9_NAJUB_AWAY","GLOBAL",1)
+  OR(2)
+    Dead("CultWizard2")
+    GlobalTimerExpired("S9_NAJUB_AWAYT","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJUB_AWAY","GLOBAL",0)
+    SetGlobal("S9_NAJUB_WASAWAY","GLOBAL",1)
+    Continue()
+END
+
+IF
+  Global("S9_NAJUB_AWAY","GLOBAL",0)
+  Global("S9_NAJUB_GONE","GLOBAL",1)
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJUB_GONE","GLOBAL",0)
+    CreateCreature("S9NAJUB",[%nub_x%.%nub_y%],S)
+    Continue()
+END
+
+IF
+  Global("S9_NAJUB_AWAY","GLOBAL",1)
+  Exists("S9NAJUB")
+THEN
+  RESPONSE #100
+    SetGlobal("S9_NAJUB_GONE","GLOBAL",1)
+    ActionOverride("S9NAJUB",DestroySelf())
+    Continue()
+END

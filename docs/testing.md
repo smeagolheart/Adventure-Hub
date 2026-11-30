@@ -144,23 +144,55 @@ first visit. The lines aren't recorded yet.
       where they stood, with the flash.
 - [ ] Najim in Ulgoth's Beard then says "Back already?", and can send you again.
 
-## To test once built: crossing from Icewind Dale
+## Component 21: the crossing from Icewind Dale
 
-An IWD1 party sent to Ulgoth's Beard by Najim in Kuldahar gets SoD's world map
-(`SetWorldmap()`), which has neither Ulgoth's Beard nor Durlag's Tower on it, so the
-world map is off for the visit. Coming home switches back to WORLDMAP.
+Install 0, 11 and 21. Start in Easthaven, play (or console) your way to Kuldahar.
+All the new lines are unrecorded drafts.
 
+Kuldahar
+- [ ] Najim (human mage) stands outside Hjollder's hut ([2840.1400]).
+- [ ] First talk: the questions; "You keep looking at me..." after one of them. With
+      Player1 under 36000 XP, the offer starts with "You look a little green...".
+- [ ] "Do it": he hands over the sea charts first (only if the party doesn't have them
+      and hasn't given them to Mendas), then "I'll meet you at the tavern. Hold still."
+      Time stops, the flashes, and the party lands inside the locked, empty house in
+      Ulgoth's Beard (BG1007).
+
+The world map (an Icewind Dale party's visit)
 - [ ] The world map button says the map is disabled, in the village and at Durlag's.
 - [ ] Walking to the edge of the map is blocked too: no travel cursor, or nothing
       happens on click. Try Ulgoth's Beard's right side and Durlag's top-left corner.
       (If the edges still work, the switch alone isn't enough.)
 - [ ] Shandalar's Ice Island trip, Mendas' boat to Werewolf Island, and Najim's
       Durlag's portals all go and come back without the world map.
-- [ ] Home to Kuldahar: the world map works again, as it did before the trip.
-- [ ] A BG1 party (started in Candlekeep) in Ulgoth's Beard travels as normal.
-- [ ] Carrying the Soultaker Dagger (DAGG10), Najim won't send the party home ("Not
-      with that dagger"); without it, he will. Try it with the dagger inside a bag
-      of holding too: if he doesn't notice it there, it would slip through.
+
+Ulgoth's Beard
+- [ ] Walking out of the house works (its street door is locked from outside only).
+- [ ] Najim in the tavern greets you as the one who came along ("There you are..."),
+      not "Hello, stranger".
+- [ ] Mendas takes the charts and hires the boat; Shandalar sends you to Ice Island.
+- [ ] "Send us to Durlag's Tower" shows only after Hurgan or Ike has told you of it.
+- [ ] At the tower, Najim waits by the door. "Still at it?" before the end; "Done?"
+      once the Demon Knight is dead or you carry the Soultaker.
+- [ ] Back with the Soultaker: you land in the house and he leaves ("something I need
+      to do first"). Stepping out starts the cult's attack. He is not in the tavern
+      until the cult's wizard is dead (or a day later); then "Sorry about earlier."
+- [ ] While the cult is about, "There are cultists in the village. Can you help?" gets
+      his refusal; "Then get us out of here" gets his warning.
+- [ ] "Take us home" carrying the Soultaker: "Not with that dagger." Try it with the
+      dagger inside a bag of holding too: if he doesn't notice it there, it would slip
+      through.
+
+Home
+- [ ] "Take us home": the party lands back in Kuldahar where it stood, and the world map
+      works again, as before the trip. Najim there: "Back already? Good. I've only just
+      got back myself."
+- [ ] Rest in Ulgoth's Beard during the trip first, then go home: still lands in Kuldahar.
+- [ ] Kuldahar's attack (after Yxunomei): Najim is gone while it's on, back once it's
+      over, with "You're alive. Good. I was... elsewhere." and "Where were you when the
+      town was attacked?" from then on.
+- [ ] A BG1 party (started in Candlekeep) in Ulgoth's Beard travels as normal, and its
+      Najim there is the stranger.
 
 ## Still to build: the campaign entry
 

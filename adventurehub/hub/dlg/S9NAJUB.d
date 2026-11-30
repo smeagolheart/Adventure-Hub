@@ -11,11 +11,104 @@
 //                           (StorePartyLocations() has their places).
 //   "You're a djinni, aren't you?" only for a party that knows him from the hub
 //   (S9_NAJIM_MET): he laughs it off, a little too loudly.
+//   S9_IWD_VISIT            1 during an Icewind Dale party's visit: the states just
+//                           below take over (see there).
 //   S9_NAJIM_BACK           0 lets the held Najim greet a party he met before as
 //                           returning; a party that never met him gets his first
 //                           meeting instead.
 
 BEGIN S9NAJUB
+
+// An Icewind Dale party's visit (S9_IWD_VISIT 1; set by Najim in Kuldahar, in the
+// crossing component, crossing/S9NAJKU.d). This Najim is the one who came along with
+// them: he knows them. He sends them home (to Kuldahar, RestorePartyLocations()) or to
+// Durlag's Tower once they've heard of it (Hurgan or Ike reveal it). He won't carry the
+// Soultaker out of this world. His rule for everything else: he gets you there and
+// back; what happens in between is yours. Nothing names the demon.
+// These states come first, so they take over for the whole visit.
+
+IF ~Global("S9_IWD_VISIT","GLOBAL",1) Global("S9_NAJUB_WASAWAY","GLOBAL",1)~ THEN BEGIN njub_iwd_back
+  SAY @987
+  IF ~~ THEN DO ~SetGlobal("S9_NAJUB_WASAWAY","GLOBAL",0) SetGlobal("S9_NJUB_IWDMET","GLOBAL",1)~ GOTO njub_iwd_menu
+END
+
+IF ~Global("S9_IWD_VISIT","GLOBAL",1) Global("S9_NJUB_IWDMET","GLOBAL",0)~ THEN BEGIN njub_iwd_hello
+  SAY @962
+  IF ~PartyHasItem("DAGG10")~ THEN REPLY @963 DO ~SetGlobal("S9_NJUB_IWDMET","GLOBAL",1)~ GOTO njub_iwd_dagger
+  IF ~!PartyHasItem("DAGG10")~ THEN REPLY @963 DO ~SetGlobal("S9_NJUB_IWDMET","GLOBAL",1)~ GOTO njub_iwd_home
+  IF ~OR(2) GlobalGT("Hurganquest","GLOBAL",0) GlobalGT("ike","GLOBAL",0)~ THEN REPLY @964 DO ~SetGlobal("S9_NJUB_IWDMET","GLOBAL",1)~ GOTO njub_iwd_dt
+  IF ~~ THEN REPLY @968 DO ~SetGlobal("S9_NJUB_IWDMET","GLOBAL",1)~ GOTO njub_iwd_help
+  IF ~Global("Cult3Spawn","GLOBAL",1) !Dead("CultWizard2")~ THEN REPLY @970 DO ~SetGlobal("S9_NJUB_IWDMET","GLOBAL",1)~ GOTO njub_iwd_cult
+  IF ~~ THEN REPLY @905 DO ~SetGlobal("S9_NJUB_IWDMET","GLOBAL",1)~ GOTO njub_bye
+END
+
+IF ~Global("S9_IWD_VISIT","GLOBAL",1) Global("S9_NJUB_IWDMET","GLOBAL",1)~ THEN BEGIN njub_iwd_menu
+  SAY @986
+  IF ~PartyHasItem("DAGG10")~ THEN REPLY @963 GOTO njub_iwd_dagger
+  IF ~!PartyHasItem("DAGG10")~ THEN REPLY @963 GOTO njub_iwd_home
+  IF ~OR(2) GlobalGT("Hurganquest","GLOBAL",0) GlobalGT("ike","GLOBAL",0)~ THEN REPLY @964 GOTO njub_iwd_dt
+  IF ~~ THEN REPLY @968 GOTO njub_iwd_help
+  IF ~Global("Cult3Spawn","GLOBAL",1) !Dead("CultWizard2")~ THEN REPLY @970 GOTO njub_iwd_cult
+  IF ~~ THEN REPLY @905 GOTO njub_bye
+END
+
+IF ~~ THEN BEGIN njub_iwd_more
+  SAY @915
+  IF ~PartyHasItem("DAGG10")~ THEN REPLY @963 GOTO njub_iwd_dagger
+  IF ~!PartyHasItem("DAGG10")~ THEN REPLY @963 GOTO njub_iwd_home
+  IF ~OR(2) GlobalGT("Hurganquest","GLOBAL",0) GlobalGT("ike","GLOBAL",0)~ THEN REPLY @964 GOTO njub_iwd_dt
+  IF ~~ THEN REPLY @968 GOTO njub_iwd_help
+  IF ~Global("Cult3Spawn","GLOBAL",1) !Dead("CultWizard2")~ THEN REPLY @970 GOTO njub_iwd_cult
+  IF ~~ THEN REPLY @905 GOTO njub_bye
+END
+
+// Home. Not with the Soultaker ("Take us home" goes here or to the send-off).
+IF ~~ THEN BEGIN njub_iwd_dagger
+  SAY @965
+  IF ~~ THEN REPLY @966 GOTO njub_iwd_dagger2
+  IF ~~ THEN REPLY @989 GOTO njub_iwd_more
+END
+
+IF ~~ THEN BEGIN njub_iwd_dagger2
+  SAY @967
+  IF ~~ THEN GOTO njub_iwd_more
+END
+
+IF ~~ THEN BEGIN njub_iwd_home
+  SAY @974
+  IF ~~ THEN DO ~SetGlobal("S9_IWD_VISIT","GLOBAL",0) SetWorldmap("WORLDMAP")
+    ClearAllActions() StartCutSceneMode() StartCutSceneEx("S9GOHOME",TRUE)~ EXIT
+END
+
+IF ~~ THEN BEGIN njub_iwd_dt
+  SAY @976
+  IF ~~ THEN DO ~ClearAllActions() StartCutSceneMode() StartCutSceneEx("S9GODT",TRUE)~ EXIT
+END
+
+IF ~~ THEN BEGIN njub_iwd_help
+  SAY @969
+  IF ~~ THEN GOTO njub_iwd_more
+END
+
+// The cult's attack is on (its wizard has turned up and lives).
+IF ~~ THEN BEGIN njub_iwd_cult
+  SAY @971
+  IF ~~ THEN REPLY @972 GOTO njub_iwd_cult2
+  IF ~~ THEN REPLY @979 GOTO njub_iwd_out
+  IF ~~ THEN REPLY @989 GOTO njub_iwd_more
+END
+
+IF ~~ THEN BEGIN njub_iwd_cult2
+  SAY @973
+  IF ~~ THEN GOTO njub_iwd_more
+END
+
+IF ~~ THEN BEGIN njub_iwd_out
+  SAY @977
+  IF ~PartyHasItem("DAGG10")~ THEN REPLY @963 GOTO njub_iwd_dagger
+  IF ~!PartyHasItem("DAGG10")~ THEN REPLY @963 GOTO njub_iwd_home
+  IF ~~ THEN REPLY @978 EXIT
+END
 
 // After a trip: the first time, and later times.
 IF ~Global("S9_NAJUB_SENT","GLOBAL",1) Global("S9_NJUB_AFTER","LOCALS",0)~ THEN BEGIN njub_after

@@ -34,6 +34,12 @@ REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~IW1000.ARE~ @28
 OUTER_SET s9_door = 12
 INCLUDE ~adventurehub/hub/portal.tpa~
 
+// Component 21: the crossing from Icewind Dale to Ulgoth's Beard (Najim in Kuldahar).
+BEGIN @24 DESIGNATED 21
+REQUIRE_COMPONENT ~adventurehub.tp2~ ~0~ @8
+REQUIRE_PREDICATE FILE_EXISTS_IN_GAME ~ID2100.ARE~ @29
+INCLUDE ~adventurehub/crossing/crossing.tpa~
+
 // Component 1: the Nameless One in the tavern, an optional easter egg.
 BEGIN @7 DESIGNATED 1
 REQUIRE_COMPONENT ~adventurehub.tp2~ ~0~ @8
