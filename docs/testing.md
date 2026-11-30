@@ -144,6 +144,21 @@ first visit. The lines aren't recorded yet.
       where they stood, with the flash.
 - [ ] Najim in Ulgoth's Beard then says "Back already?", and can send you again.
 
+## To test once built: crossing from Icewind Dale
+
+An IWD1 party sent to Ulgoth's Beard by Najim in Kuldahar gets SoD's world map
+(`SetWorldmap()`), which has neither Ulgoth's Beard nor Durlag's Tower on it, so the
+world map is off for the visit. Coming home switches back to WORLDMAP.
+
+- [ ] The world map button says the map is disabled, in the village and at Durlag's.
+- [ ] Walking to the edge of the map is blocked too: no travel cursor, or nothing
+      happens on click. Try Ulgoth's Beard's right side and Durlag's top-left corner.
+      (If the edges still work, the switch alone isn't enough.)
+- [ ] Shandalar's Ice Island trip, Mendas' boat to Werewolf Island, and Najim's
+      Durlag's portals all go and come back without the world map.
+- [ ] Home to Kuldahar: the world map works again, as it did before the trip.
+- [ ] A BG1 party (started in Candlekeep) in Ulgoth's Beard travels as normal.
+
 ## Still to build: the campaign entry
 
 A new campaign on EET needs more than a `CAMPAIGN.2DA` row. The new-game screen is
