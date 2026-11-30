@@ -158,9 +158,9 @@ world map is off for the visit. Coming home switches back to WORLDMAP.
       Durlag's portals all go and come back without the world map.
 - [ ] Home to Kuldahar: the world map works again, as it did before the trip.
 - [ ] A BG1 party (started in Candlekeep) in Ulgoth's Beard travels as normal.
-- [ ] Going home carrying the Soultaker Dagger (DAGG10): Najim warns first, the dagger
-      is gone on arrival, and his "Huh. Something stayed behind" shows. Try it with
-      the dagger in a bag of holding too.
+- [ ] Carrying the Soultaker Dagger (DAGG10), Najim won't send the party home ("Not
+      with that dagger"); without it, he will. Try it with the dagger inside a bag
+      of holding too: if he doesn't notice it there, it would slip through.
 
 ## Still to build: the campaign entry
 
