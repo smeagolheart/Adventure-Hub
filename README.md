@@ -91,3 +91,9 @@ adventurehub/
   tra/english/           all player-facing text
 docs/testing.md          how to test each milestone in game
 ```
+
+## Credits
+
+- **SubtleDoctor:** the Dragon's Eye door (component 22) builds on his
+  IWD_EET_Integration (its easter-egg mode and variables), and the planned Black Pits I
+  door builds on his BP_in_BG.
